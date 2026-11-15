@@ -241,3 +241,6 @@ print(pd.DataFrame(rows).to_string(index=False))
 <form class="bf-quiz pp-quiz"><fieldset><legend>辐射馈线最后一条线路退出后，net.converged 仍为 True，应如何判断？</legend><label><input type="radio" name="pp-answer" value="safe">整个馈线已满足安全要求。</label><label><input type="radio" name="pp-answer" value="zero">孤岛负荷处于有效的 0 pu 电压运行点。</label><label><input type="radio" name="pp-answer" value="supply">先检查未供电节点和运行限值，再赋予安全标签。</label><button type="submit" class="btn">检查答案</button><p data-quiz-feedback role="status" aria-live="polite"></p></fieldset></form>
 
 通过可展开的 Python 源码把 API 与方程逐项对应，再以 Notebook 为起点扩展自己的馈线和课程例题。
+
+
+[下一模块：AI 入门——理解神经网络如何从样本中训练]({{ '/zh/teaching/physics-informed-gnn/ai-preliminary/' | relative_url }})

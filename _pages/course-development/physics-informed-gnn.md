@@ -3,12 +3,12 @@ title: "Physics-informed GNN for microgrid N-1 security prediction"
 permalink: /teaching/physics-informed-gnn/
 layout: course
 course_title: "Microgrids · Distribution systems"
-description: "Interactive balanced, unbalanced, and real pandapower power-flow lessons for physics-informed GNN security prediction."
+description: "Interactive power-flow and neural-network foundations for physics-informed GNN security prediction."
 redirect_from:
   - "/teaching/course-development/physics-informed-gnn/"
 ---
 
-This course builds power-flow foundations for physics-informed graph neural networks and microgrid N-1 security prediction. Start with Balanced Power Flow, explore the four-wire Unbalanced Power Flow lesson, then build and solve real pandapower networks in your browser.
+This course builds power-flow and machine-learning foundations for physics-informed graph neural networks and microgrid N-1 security prediction. Start with Balanced Power Flow, explore the four-wire Unbalanced Power Flow lesson, build real pandapower networks, then learn how a small neural network trains from examples.
 
 ## Balanced Power Flow
 {: #balanced-power-flow }
@@ -36,3 +36,12 @@ Derive a three-phase, four-wire feeder model and explore unequal loads, single-p
 Build balanced and three-phase networks, change parameters, run editable Python, inspect result tables, and screen line outages. Download a self-contained Notebook for further experiments.
 
 [Open PandaPower-based Implementation →]({{ '/teaching/physics-informed-gnn/pandapower-based-implementation/' | relative_url }})
+
+## AI Preliminary · Neural Network Basics
+{: #ai-preliminary }
+
+**Interactive lesson · Module 4 / Supervised learning**
+
+Start with a single-neuron slider experiment, derive a one-hidden-layer MLP and its gradients, train and replay a sine-regression model, and connect the workflow to grid data. Includes editable Python, original slides, and a self-contained Notebook.
+
+[Open AI Preliminary →]({{ '/teaching/physics-informed-gnn/ai-preliminary/' | relative_url }})

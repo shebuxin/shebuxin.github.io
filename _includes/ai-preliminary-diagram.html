@@ -1,0 +1,32 @@
+{% assign ai_zh = false %}{% if page.lang == 'zh' %}{% assign ai_zh = true %}{% endif %}
+{% if include.kind == 'path' %}
+<figure class="ai-diagram">
+  <ol class="ai-path">
+    <li><strong>1 · {% if ai_zh %}物理与数据{% else %}Physics &amp; data{% endif %}</strong><span>{% if ai_zh %}潮流计算生成运行工况与电压标签。{% else %}Power flow produces operating cases and voltage labels.{% endif %}</span></li>
+    <li><strong>2 · {% if ai_zh %}可训练函数{% else %}Trainable function{% endif %}</strong><span>{% if ai_zh %}本章用 sin(x) 拆解 MLP 的组成。{% else %}Unpack an MLP using the small sin(x) example here.{% endif %}</span></li>
+    <li><strong>3 · {% if ai_zh %}训练与验证{% else %}Train &amp; validate{% endif %}</strong><span>{% if ai_zh %}优化参数，并检查未参与更新的数据。{% else %}Optimize parameters and evaluate data excluded from updates.{% endif %}</span></li>
+    <li><strong>4 · {% if ai_zh %}走向 GNN{% else %}Toward a GNN{% endif %}</strong><span>{% if ai_zh %}后续显式加入节点、线路与物理约束。{% else %}Later, encode buses, lines, and physical constraints explicitly.{% endif %}</span></li>
+  </ol>
+  <figcaption class="bf-caption">{% if ai_zh %}本章聚焦第 2、3 步：先理解一个函数如何学习，再讨论电网拓扑。{% else %}This chapter focuses on steps 2 and 3: understand how a function learns before introducing grid topology.{% endif %}</figcaption>
+</figure>
+{% elsif include.kind == 'network' %}
+<figure class="ai-diagram">
+  <svg viewBox="0 0 680 245" role="img" aria-label="{% if ai_zh %}一个输入、一个含 H 个神经元的隐藏层和一个线性输出{% else %}One input, H hidden neurons, and one linear output{% endif %}">
+    <g stroke="#c4d5e0" stroke-width="1.7"><path d="M112 118L305 40M112 118L305 90M112 118L305 140M112 118L305 190M335 40L540 118M335 90L540 118M335 140L540 118M335 190L540 118"/></g>
+    <g fill="#e5f2ee" stroke="#187568" stroke-width="2"><circle cx="90" cy="118" r="24"/><circle cx="320" cy="40" r="20"/><circle cx="320" cy="90" r="20"/><circle cx="320" cy="140" r="20"/><circle cx="320" cy="190" r="20"/></g>
+    <circle cx="565" cy="118" r="25" fill="#e9e5f5" stroke="#7950a0" stroke-width="2"/>
+    <g text-anchor="middle"><text x="90" y="123">x</text><text x="320" y="45">h₁</text><text x="320" y="95">h₂</text><text x="320" y="145">…</text><text x="320" y="195">hH</text><text x="565" y="123">ŷ</text><text x="198" y="28">W₁, b₁</text><text x="442" y="28">W₂, b₂</text><text x="90" y="234">{% if ai_zh %}输入{% else %}Input{% endif %}</text><text x="320" y="234">{% if ai_zh %}非线性特征{% else %}Nonlinear features{% endif %} · σ</text><text x="565" y="234">{% if ai_zh %}线性输出{% else %}Linear output{% endif %}</text></g>
+  </svg>
+  <figcaption class="bf-caption">{% if ai_zh %}每条连接都有权重，每个隐藏单元和输出都有偏置。这里只画出部分隐藏单元；一维输入、一维输出共 3H + 1 个参数。{% else %}Connections carry weights; every hidden unit and the output has a bias. Only part of the hidden layer is drawn. With scalar input and output, there are 3H + 1 parameters.{% endif %}</figcaption>
+</figure>
+{% elsif include.kind == 'loop' %}
+<figure class="ai-diagram">
+  <ol class="ai-loop">
+    <li><strong>① {% if ai_zh %}前向传播{% else %}Forward{% endif %}</strong><span>X → Z → H → Ŷ</span></li>
+    <li><strong>② {% if ai_zh %}计算损失{% else %}Loss{% endif %}</strong><span>Ŷ, Y → L</span></li>
+    <li><strong>③ {% if ai_zh %}反向传播{% else %}Backward{% endif %}</strong><span>L → ∇θL</span></li>
+    <li><strong>④ {% if ai_zh %}更新参数{% else %}Update{% endif %}</strong><span>θ ← θ − η∇θL ↺</span></li>
+  </ol>
+  <figcaption class="bf-caption">{% if ai_zh %}前向时保存 Z、H，反向时复用它们计算梯度；算完所有梯度后才更新参数。下一轮再用新参数预测。{% else %}Cache Z and H during the forward pass, reuse them for gradients, and update only after all gradients are computed. Predict again with the new parameters.{% endif %}</figcaption>
+</figure>
+{% endif %}

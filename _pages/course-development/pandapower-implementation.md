@@ -240,3 +240,6 @@ For a future GNN dataset, retain bus demand/generation and voltage bases as node
 <form class="bf-quiz pp-quiz"><fieldset><legend>If a radial feeder's last line trips and net.converged is True, what should you conclude?</legend><label><input type="radio" name="pp-answer" value="safe">The entire feeder is secure.</label><label><input type="radio" name="pp-answer" value="zero">The isolated load has a valid 0 pu voltage.</label><label><input type="radio" name="pp-answer" value="supply">Check unsupplied buses and operating limits before assigning a security label.</label><button type="submit" class="btn">Check answer</button><p data-quiz-feedback role="status" aria-live="polite"></p></fieldset></form>
 
 Use the expandable Python source to connect each API call to its equation, then keep the Notebook as the starting point for your own feeder and course examples.
+
+
+[Next module: AI Preliminary — learn how a neural network trains from examples]({{ '/teaching/physics-informed-gnn/ai-preliminary/' | relative_url }})

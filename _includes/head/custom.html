@@ -63,3 +63,9 @@
 {% if page.pandapower_implementation %}
 <link rel="stylesheet" href="{{ '/assets/css/pandapower-implementation.css' | relative_url }}">
 {% endif %}
+{% if page.ai_preliminary %}
+<link rel="stylesheet" href="{{ '/assets/css/balanced-power-flow.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/ai-preliminary.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+{% endif %}

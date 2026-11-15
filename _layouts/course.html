@@ -8,6 +8,6 @@ layout: default
       <p class="course-eyebrow">{{ page.course_title | default: 'ECE 685 · Power System Design' }}</p>
       <h1>{{ page.title }}</h1>
     </header>
-    <section class="page__content{% if page.balanced_power_flow or page.unbalanced_power_flow or page.pandapower_implementation %} balanced-lesson{% endif %}{% if page.unbalanced_power_flow %} unbalanced-lesson{% endif %}{% if page.pandapower_implementation %} pandapower-lesson{% endif %}">{{ content }}</section>
+    <section class="page__content{% if page.balanced_power_flow or page.unbalanced_power_flow or page.pandapower_implementation or page.ai_preliminary %} balanced-lesson{% endif %}{% if page.unbalanced_power_flow %} unbalanced-lesson{% endif %}{% if page.pandapower_implementation %} pandapower-lesson{% endif %}{% if page.ai_preliminary %} ai-lesson{% endif %}">{{ content }}</section>
   </article>
 </div>

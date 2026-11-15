@@ -57,6 +57,9 @@ jobs:
           node --check assets/js/pandapower-worker.js
           node --check assets/js/pandapower-implementation-lesson.js
           node --check assets/js/ibr-modeling-lesson.js
+          node --check assets/js/ai-preliminary-model.js
+          node --check assets/js/ai-preliminary-worker.js
+          node --check assets/js/ai-preliminary-lesson.js
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -89,6 +92,11 @@ jobs:
 
       - name: Verify four-wire unbalanced power flow
         run: node --test tests/unbalanced_power_flow_test.cjs
+
+      - name: Verify AI preliminary learning model and Notebook
+        run: |
+          node --test tests/ai_preliminary_test.cjs
+          python scripts/build_ai_preliminary_notebook.py --check
 
       - name: Verify ECE 685 chat interactions
         run: node --test tests/ece685_chat_test.cjs
