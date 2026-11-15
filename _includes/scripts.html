@@ -65,5 +65,11 @@
   <script defer src="{{ '/assets/js/gnn-preliminary-lesson.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endif %}
 
+{% if page.physics_informed_gnn %}
+  <script defer src="{{ '/assets/js/physics-informed-gnn-model.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script defer src="{{ '/assets/js/course-python-runner.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script defer src="{{ '/assets/js/physics-informed-gnn-lesson.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% endif %}
+
 {% include analytics.html %}
 {% include /comments-providers/scripts.html %}

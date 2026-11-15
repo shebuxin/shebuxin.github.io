@@ -198,6 +198,8 @@ A larger model could replace the scalar update with MLPs, add generator/device f
 ## 9. Download and continue reading
 {: #resources }
 
+Next: [Physics-informed GNN · Microgrid N-1 Security]({{ '/teaching/physics-informed-gnn/physics-informed-gnn-security/' | relative_url }}), combining full AC residuals with learning and contingency screening.
+
 - [Self-contained GNN Notebook]({{ '/assets/code/gnn_preliminary.ipynb' | relative_url }}) — complete source, plots, training, locality, permutation, and gradient checks. The model needs only the standard library; figures use Matplotlib.
 - [Complete Python model]({{ '/assets/code/gnn_preliminary.py' | relative_url }}) — the same source as the expandable editor; download a snapshot from the panel to include current inputs and main.
 - [Gilmer et al.: Message Passing Neural Networks](https://proceedings.mlr.press/v70/gilmer17a.html) and [PyG: Creating Message Passing Networks](https://pytorch-geometric.readthedocs.io/en/latest/tutorial/create_gnn.html) — original framework and implementation conventions.

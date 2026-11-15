@@ -3,12 +3,12 @@ title: "Physics-informed GNN for microgrid N-1 security prediction"
 permalink: /teaching/physics-informed-gnn/
 layout: course
 course_title: "Microgrids · Distribution systems"
-description: "Interactive power-flow, neural-network, and graph message-passing foundations for physics-informed GNN security prediction."
+description: "Six interactive modules connect power flow, neural networks, graph message passing, and physics-informed GNN microgrid N-1 security screening."
 redirect_from:
   - "/teaching/course-development/physics-informed-gnn/"
 ---
 
-This course builds power-flow and machine-learning foundations for physics-informed graph neural networks and microgrid N-1 security prediction. Start with balanced and unbalanced power flow, build real pandapower networks, then learn MLP training and graph message passing through interactive microgrid experiments.
+This course connects power flow and machine learning to physics-informed graph neural networks and microgrid N-1 security prediction. Start with balanced and unbalanced power flow, build real pandapower networks, learn MLP training and graph message passing, then train a GNN with AC residuals and screen individual line outages.
 
 ## Balanced Power Flow
 {: #balanced-power-flow }
@@ -54,3 +54,12 @@ Start with a single-neuron slider experiment, derive a one-hidden-layer MLP and 
 Encode a five-bus microgrid with node and edge features, inspect adjacency and computational arcs, step through message passing, and train a small end-to-end GNN. Change loads and switches, compare a linear voltage reference, and run editable Python or the self-contained Notebook.
 
 [Open GNN Preliminary →]({{ '/teaching/physics-informed-gnn/gnn-preliminary/' | relative_url }})
+
+## Physics-informed GNN · Microgrid N-1 Security
+{: #physics-informed-gnn-security }
+
+**Interactive lesson · Module 6 / AC physics and graph learning**
+
+Derive AC mismatch and a normalized joint loss, inspect voltage perturbations, train matched data-only and physics-informed GNNs, and screen line outages for supply, voltage, and current violations. Includes raw-versus-corrected comparisons, editable Python, and a standalone Notebook.
+
+[Open Physics-informed GNN →]({{ '/teaching/physics-informed-gnn/physics-informed-gnn-security/' | relative_url }})

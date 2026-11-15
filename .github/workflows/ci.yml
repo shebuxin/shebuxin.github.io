@@ -63,6 +63,9 @@ jobs:
           node --check assets/js/gnn-preliminary-model.js
           node --check assets/js/gnn-preliminary-worker.js
           node --check assets/js/gnn-preliminary-lesson.js
+          node --check assets/js/physics-informed-gnn-model.js
+          node --check assets/js/physics-informed-gnn-worker.js
+          node --check assets/js/physics-informed-gnn-lesson.js
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -109,6 +112,12 @@ jobs:
       - name: Verify ECE 685 chat interactions
         run: node --test tests/ece685_chat_test.cjs
 
+      - name: Verify physics-informed GNN gradients, training, and artifacts
+        run: |
+          node --test tests/physics_informed_gnn_test.cjs
+          python scripts/build_physics_informed_gnn_weights.py --check
+          python scripts/build_physics_informed_gnn_notebook.py --check
+
       - name: Verify ECE 685 slide citation navigation
         run: node --test tests/ece685_slides_test.cjs
 
@@ -116,6 +125,7 @@ jobs:
         run: |
           python -m pip install -r assets/code/requirements-pandapower.txt
           python tests/pandapower_implementation_test.py
+          python tests/physics_informed_gnn_pandapower_test.py
           node --test tests/power_flow_code_examples_test.cjs
 
       - name: Set up Ruby

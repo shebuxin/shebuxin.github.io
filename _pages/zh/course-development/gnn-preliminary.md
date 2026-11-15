@@ -199,6 +199,8 @@ Mean 聚合得到 [0.077451, 0.094276, 0.171521]。代入 h₂⁽⁰⁾ = x₂ =
 ## 9. 下载与继续阅读
 {: #resources }
 
+下一章：[Physics-informed GNN · 微电网 N-1 安全预测]({{ '/zh/teaching/physics-informed-gnn/physics-informed-gnn-security/' | relative_url }})，把完整 AC 方程加入 loss，并进行故障筛查。
+
 - [独立 GNN Notebook]({{ '/assets/code/gnn_preliminary.ipynb' | relative_url }})：包含全部源码、绘图、训练、局部性、置换和梯度检查。模型仅依赖标准库，绘图使用 Matplotlib。
 - [完整 Python 模型]({{ '/assets/code/gnn_preliminary.py' | relative_url }})：与折叠编辑器一致；在面板下载实验快照，可同时保存当前输入与主程序。
 - [Gilmer 等：Message Passing Neural Networks](https://proceedings.mlr.press/v70/gilmer17a.html)、[PyG：Creating Message Passing Networks](https://pytorch-geometric.readthedocs.io/en/latest/tutorial/create_gnn.html)：原始框架与实现约定。
