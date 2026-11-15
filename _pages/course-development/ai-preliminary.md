@@ -198,3 +198,5 @@ This webpage reorganizes the supplied **33-slide Neural Network Basics deck and 
 {% include ai-preliminary-resources.html %}
 
 Further reading: [D2L: MLPs and activations](https://d2l.ai/chapter_multilayer-perceptrons/mlp.html), [PyTorch: automatic differentiation](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html), and [Google ML Crash Course: training, validation, and test sets](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets).
+
+[Next module: GNN Preliminary — graphs, features, and microgrid message passing →]({{ '/teaching/physics-informed-gnn/gnn-preliminary/' | relative_url }})

@@ -59,5 +59,11 @@
   <script defer src="{{ '/assets/js/ai-preliminary-lesson.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endif %}
 
+{% if page.gnn_preliminary %}
+  <script defer src="{{ '/assets/js/gnn-preliminary-model.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script defer src="{{ '/assets/js/course-python-runner.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script defer src="{{ '/assets/js/gnn-preliminary-lesson.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% endif %}
+
 {% include analytics.html %}
 {% include /comments-providers/scripts.html %}

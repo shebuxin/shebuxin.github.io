@@ -4,12 +4,12 @@ permalink: /zh/teaching/physics-informed-gnn/
 layout: course
 lang: zh
 course_title: "微电网 · 配电系统"
-description: "面向物理信息 GNN 安全预测的潮流分析与神经网络基础交互教材。"
+description: "面向物理信息 GNN 安全预测的潮流、神经网络与图消息传递基础交互教材。"
 redirect_from:
   - "/zh/teaching/course-development/physics-informed-gnn/"
 ---
 
-本课程为物理信息图神经网络与微电网 N-1 安全预测建立潮流与机器学习基础。先学习 Balanced Power Flow，再通过 Unbalanced Power Flow 探索三相四线模型，建立真实 pandapower 网络，随后学习小型神经网络如何从样本中训练。
+本课程为物理信息图神经网络与微电网 N-1 安全预测建立潮流与机器学习基础。先学习平衡、不平衡潮流和真实 pandapower 实现，再通过交互实验学习 MLP 训练，以及微电网图上的消息传递。
 
 ## Balanced Power Flow
 {: #balanced-power-flow }
@@ -46,3 +46,12 @@ redirect_from:
 从单个神经元滑块出发，推导一层隐藏层 MLP 与梯度，训练并回放正弦回归模型，再衔接电网数据学习。包含可编辑 Python、原始 slides 和独立 Notebook。
 
 [打开 AI 入门 →]({{ '/zh/teaching/physics-informed-gnn/ai-preliminary/' | relative_url }})
+
+## GNN 入门 · 图、特征与消息传递
+{: #gnn-preliminary }
+
+**交互教材 · 第 5 模块 / 图学习**
+
+将五节点微电网编码为节点与边特征，检查邻接矩阵、计算弧和逐层消息，再训练小型端到端 GNN。改变负荷与开关，对照线性电压参考，并运行可编辑 Python 或独立 Notebook。
+
+[打开 GNN 入门 →]({{ '/zh/teaching/physics-informed-gnn/gnn-preliminary/' | relative_url }})

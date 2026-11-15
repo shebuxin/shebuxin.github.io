@@ -60,6 +60,9 @@ jobs:
           node --check assets/js/ai-preliminary-model.js
           node --check assets/js/ai-preliminary-worker.js
           node --check assets/js/ai-preliminary-lesson.js
+          node --check assets/js/gnn-preliminary-model.js
+          node --check assets/js/gnn-preliminary-worker.js
+          node --check assets/js/gnn-preliminary-lesson.js
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -97,6 +100,11 @@ jobs:
         run: |
           node --test tests/ai_preliminary_test.cjs
           python scripts/build_ai_preliminary_notebook.py --check
+
+      - name: Verify GNN message passing, training, and Notebook
+        run: |
+          node --test tests/gnn_preliminary_test.cjs
+          python scripts/build_gnn_preliminary_notebook.py --check
 
       - name: Verify ECE 685 chat interactions
         run: node --test tests/ece685_chat_test.cjs

@@ -199,3 +199,5 @@ redirect_from:
 {% include ai-preliminary-resources.html %}
 
 补充阅读：[D2L：MLP 与激活函数](https://d2l.ai/chapter_multilayer-perceptrons/mlp.html)、[PyTorch：自动微分](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html)、[Google：训练集、验证集与测试集](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets)。
+
+[下一模块：GNN 入门——图、特征与微电网消息传递 →]({{ '/zh/teaching/physics-informed-gnn/gnn-preliminary/' | relative_url }})
