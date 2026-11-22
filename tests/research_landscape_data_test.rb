@@ -140,10 +140,10 @@ class ResearchLandscapeDataTest < Minitest::Test
     assert_equal ["engineering-agents"], pfbench.fetch("theme_ids")
 
     smr_cogeneration = @publications.find { |publication| publication.fetch("id") == "WRK-069" }
-    assert_equal "Techno-Economic Boundary Analysis of Small Modular Reactor Cogeneration for Hyperscale Data Center IT and Cooling Loads", smr_cogeneration.fetch("title")
-    assert_equal "2026", smr_cogeneration.fetch("year")
-    assert_equal "arXiv preprint", smr_cogeneration.fetch("venue")
-    assert_equal "https://arxiv.org/abs/2608.10999", smr_cogeneration.fetch("url")
+    assert_equal "Techno-economic boundary analysis of small modular reactor cogeneration for hyperscale data center IT and cooling loads", smr_cogeneration.fetch("title")
+    assert_equal "2027", smr_cogeneration.fetch("year")
+    assert_equal "Energy Conversion and Management", smr_cogeneration.fetch("venue")
+    assert_equal "https://doi.org/10.1016/j.enconman.2026.122376", smr_cogeneration.fetch("url")
     assert_equal %w[ai-infrastructure dynamic-decisions], smr_cogeneration.fetch("theme_ids")
 
     security_operation = @publications.find { |publication| publication.fetch("id") == "WRK-084" }

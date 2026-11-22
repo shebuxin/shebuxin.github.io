@@ -15,6 +15,7 @@ Selected invited talks, panels, and conference presentations.
 * **Date**: October 22, 2026
 * **Duration**: 45 minutes
 * **Slides**: [View PDF](/files/pdf/nuclear_dc_45min.pdf)
+* **Related paper**: [Energy Conversion and Management, vol. 372, 122376 (2027)](https://doi.org/10.1016/j.enconman.2026.122376)
 
 ---
 
@@ -25,6 +26,7 @@ Selected invited talks, panels, and conference presentations.
 * **Date**: October 16, 2026
 * **Duration**: 15 minutes
 * **Slides**: [View PDF](/files/pdf/Nuclear_DC_Buxin.pdf)
+* **Related paper**: [Energy Conversion and Management, vol. 372, 122376 (2027)](https://doi.org/10.1016/j.enconman.2026.122376)
 
 ---
 

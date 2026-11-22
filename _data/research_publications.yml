@@ -1,6 +1,16 @@
 # Generated from ResearchOS and curated public additions by scripts/export_research_publications.rb.
 # This public snapshot intentionally excludes internal lifecycle/status fields.
 ---
+- id: WRK-069
+  title: Techno-economic boundary analysis of small modular reactor cogeneration for
+    hyperscale data center IT and cooling loads
+  title_language: en
+  year: '2027'
+  venue: Energy Conversion and Management
+  url: https://doi.org/10.1016/j.enconman.2026.122376
+  theme_ids:
+  - ai-infrastructure
+  - dynamic-decisions
 - id: WRK-001
   title: Graph-Theoretic Meter Encoding for Detecting False Data Injection Attacks
     in Partially Measured Transmission Systems
@@ -54,16 +64,6 @@
   venue: Renewable Energy Focus
   url: https://www.sciencedirect.com/science/article/abs/pii/S1755008425001280
   theme_ids:
-  - dynamic-decisions
-- id: WRK-069
-  title: Techno-Economic Boundary Analysis of Small Modular Reactor Cogeneration for
-    Hyperscale Data Center IT and Cooling Loads
-  title_language: en
-  year: '2026'
-  venue: arXiv preprint
-  url: https://arxiv.org/abs/2608.10999
-  theme_ids:
-  - ai-infrastructure
   - dynamic-decisions
 - id: WRK-074
   title: Power-Flow Benchmark for LLM-based Power System Agent Evaluation (PFBench)

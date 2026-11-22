@@ -17,6 +17,7 @@ description: "佘步鑫的特邀报告、专题讨论与学术会议报告。"
 * **日期**：2026 年 10 月 22 日
 * **时长**：45 分钟
 * **幻灯片**：[查看 PDF](/files/pdf/nuclear_dc_45min.pdf)
+* **相关论文**：[Energy Conversion and Management，第 372 卷，122376（2027 年）](https://doi.org/10.1016/j.enconman.2026.122376)
 
 ---
 
@@ -27,6 +28,7 @@ description: "佘步鑫的特邀报告、专题讨论与学术会议报告。"
 * **日期**：2026 年 10 月 16 日
 * **时长**：15 分钟
 * **幻灯片**：[查看 PDF](/files/pdf/Nuclear_DC_Buxin.pdf)
+* **相关论文**：[Energy Conversion and Management，第 372 卷，122376（2027 年）](https://doi.org/10.1016/j.enconman.2026.122376)
 
 ---
 

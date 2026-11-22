@@ -53,7 +53,7 @@ PUBLICATION_YEAR_OVERRIDES = {
   "WRK-033" => "2023",
   "WRK-034" => "2023",
   "WRK-040" => "2022",
-  "WRK-069" => "2026",
+  "WRK-069" => "2027",
   "WRK-074" => "2026",
   "WRK-084" => "2026"
 }.freeze
@@ -62,7 +62,7 @@ VENUE_OVERRIDES = {
   "WRK-004" => "arXiv preprint",
   "WRK-017" => "arXiv preprint",
   "WRK-027" => "U.S. Patent",
-  "WRK-069" => "arXiv preprint",
+  "WRK-069" => "Energy Conversion and Management",
   "WRK-074" => "IEEE DataPort",
   "WRK-084" => "arXiv preprint"
 }.freeze
@@ -77,14 +77,14 @@ TITLE_OVERRIDES = {
   "WRK-057" => "部分元件 N-1 下的配电网供电能力与安全域",
   "WRK-058" => "配电网安全域的 N×N 形式维度",
   "WRK-060" => "配电网的供电能力分布",
-  "WRK-069" => "Techno-Economic Boundary Analysis of Small Modular Reactor Cogeneration for Hyperscale Data Center IT and Cooling Loads",
+  "WRK-069" => "Techno-economic boundary analysis of small modular reactor cogeneration for hyperscale data center IT and cooling loads",
   "WRK-074" => "Power-Flow Benchmark for LLM-based Power System Agent Evaluation (PFBench)",
   "WRK-084" => "Security-Constrained Operation of IBR-Dominated Power Systems: Static and Dynamic Security Across Preventive and Corrective Decisions"
 }.freeze
 
 URL_OVERRIDES = {
   "WRK-063" => "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qqcJQ4UAAAAJ&cstart=20&pagesize=80&citation_for_view=qqcJQ4UAAAAJ:M3NEmzRMIkIC",
-  "WRK-069" => "https://arxiv.org/abs/2608.10999",
+  "WRK-069" => "https://doi.org/10.1016/j.enconman.2026.122376",
   "WRK-084" => "https://arxiv.org/abs/2608.12609"
 }.freeze
 
