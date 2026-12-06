@@ -56,3 +56,16 @@ test('L18 distinguishes its nominal slide-17 ratio from the web tap extension',(
   assert.match(tapped,/Tap extension: τ = 1\.050/);
   assert.match(tapped,/τe<tspan/);
 });
+
+test('course figure labels use real indices in static and live per-unit diagrams',()=>{
+  for(const lang of ['en','zh']){
+    const baseline=diagrams.standalone('per-unit',model.solve('per-unit'),lang);
+    const changed=diagrams.render('per-unit',model.solve('per-unit',{s_base_mva:50}),lang).markup;
+    for(const svg of [baseline,changed]){
+      assert.match(svg,/Z<tspan baseline-shift="sub"[^>]*>b,L<\/tspan>/);
+      assert.match(svg,/z<tspan baseline-shift="sub"[^>]*>pu<\/tspan>/);
+      assert.doesNotMatch(svg,/_\{|ZB,L|Vbase,LL/);
+    }
+    assert.notEqual(changed,diagrams.render('per-unit',model.solve('per-unit'),lang).markup);
+  }
+});

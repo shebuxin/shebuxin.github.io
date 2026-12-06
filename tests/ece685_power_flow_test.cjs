@@ -108,7 +108,8 @@ test('rendered diagrams preserve bus connections, complete matrix and conditiona
   if(kind==='power-flow-ybus')assert.equal((base.markup.match(/data-ybus-entry=/g)||[]).length,9);
   const off=diagrams.render(kind,model.solve(kind,{branch23:0}),lang);assert.match(off.markup,/data-network-open="2-3"/);
   const updated=diagrams.render(kind,model.solve(kind,{tap12:1.05,charging23_pu:.04,shunt3_pu:-.12}),lang);
-  assert.match(updated.markup,/t12/);assert.match(updated.markup,/jbc\/2/);assert.match(updated.markup,/y3,sh/);
+  const labels=updated.markup.replace(/<[^>]+>/g,'');
+  assert.match(labels,/t12/);assert.match(labels,/jbc\/2/);assert.match(labels,/y3,sh/);
  }
  for(const p of [{tap12:0},{impedance_scale:0},{charging23_pu:-.1},{branch23:2},{shift12_deg:31},{v3_re:0}])assert.throws(()=>solve(p));
 });
@@ -165,7 +166,7 @@ test('L34 refuses unsupported or nonconverged inputs instead of fabricating a so
  for(const lang of ['en','zh']){
   const d=diagrams.render('power-flow-operating',model.solve('power-flow-operating'),lang).markup;
   assert.ok(!d.includes('Trial-voltage'));assert.match(d,/Slack 1 \/ PV 2 \/ PQ 3/);
-  assert.match(d,/Q2 = -16\.1649/);assert.ok(d.includes(lang==='zh'?'独立的两端无损线路':'Separate two-terminal lossless line'));
+  assert.match(d.replace(/<[^>]+>/g,''),/Q2 = -16\.1649/);assert.ok(d.includes(lang==='zh'?'独立的两端无损线路':'Separate two-terminal lossless line'));
  }
 });
 

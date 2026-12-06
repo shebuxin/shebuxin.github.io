@@ -1,0 +1,7 @@
+<ol class="stage-worked">
+  {% for step in stage_module.worked %}
+  <li>{{ step[ece_lang] }}{% if step.formula %}
+    <div class="stage-math" data-stage-math="{{ step.formula | escape }}">{{ step.fallback }}</div>
+  {% endif %}</li>
+  {% endfor %}
+</ol>

@@ -20,10 +20,36 @@
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt=(n,d=3)=>n===null?words('未定义 / 无唯一值','Undefined / no unique value'):(Math.abs(n)<.5*10**-d?0:n).toLocaleString(zh?'zh-CN':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
   const text=b=>b[zh?'zh':'en'];
+  // Only course-authored notation is parsed here. Python output and student input stay plain text.
+  function courseText(value) {
+    const fragment=document.createDocumentFragment(), stack=[fragment];
+    for(const token of value.split(/(<\/?(?:var|sub|sup)>)/g)) {
+      if(/^<(var|sub|sup)>$/.test(token)) {
+        const element=document.createElement(token.slice(1,-1));
+        stack.at(-1).append(element);
+        stack.push(element);
+      } else if(stack.length>1 && token==='</'+stack.at(-1).localName+'>') {
+        stack.pop();
+      } else {
+        stack.at(-1).append(token);
+      }
+    }
+    return fragment;
+  }
   const colors=['#67359b','#087e75','#c26713','#306bb2','#bd4469','#566476'];
   let state={...model.defaults[kind]},result,runner,numericPassed=false,quizPassed=false;
   all('[data-stage-math]').forEach(el=>{if(window.katex)window.katex.render(el.dataset.stageMath,el,{displayMode:true,throwOnError:false});});
 
+  // Plot names are shared with the Python API. Typeset their published symbols at the view boundary.
+  const plotSymbols = {
+    Sbase:'S_{b}', Zpu:'z_{pu}', Va:'V_{a}', Vb:'V_{b}', Vc:'V_{c}',
+    Ia:'I_{a}', Ib:'I_{b}', Ic:'I_{c}', QC:'Q_{C}', P3:'P_{3}', Q3:'Q_{3}',
+    V3:'V_{3}', Vk:'V_{k}', Pmax:'P_{max}', Qik:'Q_{ik}', Qki:'Q_{ki}',
+    log10:'log_{10}', ohm:'Ω', delta:'δ', tau:'τ'
+  };
+  function plotLabel(value) {
+    return String(value).replace(/\b[A-Za-z][A-Za-z0-9]*\b/g, word=>Object.hasOwn(plotSymbols,word)?plotSymbols[word]:word);
+  }
   function chart(svg,p){
     const allX=p.curves.flatMap(c=>c.x||p.x),xMin=Math.min(...allX),xMax=Math.max(...allX),flat=p.curves.flatMap(c=>c.values);
     let low=p.zero_base===false?Math.min(...flat):Math.min(0,...flat),high=p.zero_base===false?Math.max(...flat):Math.max(0,...flat);if(high===low)high=low+1;
@@ -39,11 +65,17 @@
     }).join('');
     const markers=(Array.isArray(p.markers)?p.markers:[]).filter(m=>m&&Number.isFinite(m.x)&&Number.isFinite(m.y)&&m.x>=xMin&&m.x<=xMax&&m.y>=low&&m.y<=high).map(m=>`<g data-plot-marker><title>${esc(m.label||'Selected point')}</title><circle cx="${x(m.x)}" cy="${y(m.y)}" r="5" fill="#67359b" stroke="#fff" stroke-width="2"/></g>`).join('');
     svg.setAttribute('viewBox','0 0 600 320');
-    svg.innerHTML=`<title>${esc(p.y_unit)} ${words('随','versus')} ${esc(p.x_unit)}</title><g class="stage-svg-text">${grid}<text x="62" y="24">${esc(p.y_unit)}</text><text x="568" y="310" text-anchor="end">${esc(p.x_unit)}</text></g><path d="M62 46V263H568" class="stage-axis"/>${paths}${markers}`;
+    svg.innerHTML=`<title>${esc(p.y_unit)} ${words('随','versus')} ${esc(p.x_unit)}</title><g class="stage-svg-text">${grid}<text x="62" y="24">${window.ECE685StageDiagrams.labelText(plotLabel(p.y_unit))}</text><text x="568" y="310" text-anchor="end">${window.ECE685StageDiagrams.labelText(plotLabel(p.x_unit))}</text></g><path d="M62 46V263H568" class="stage-axis"/>${paths}${markers}`;
   }
   function legend(el,p){
     el.replaceChildren(...p.curves.map((curve,i)=>{
-      const item=document.createElement('span');item.className='stage-curve-key';item.textContent=curve.name;
+      const item=document.createElement('span');item.className='stage-curve-key';const label=plotLabel(curve.name);
+      for(const part of label.split(/([A-Za-z]+_\{[A-Za-z0-9]+\})/)) {
+        const symbol=part.match(/^([A-Za-z]+)_\{([A-Za-z0-9]+)\}$/);
+        if(!symbol){item.append(part);continue;}
+        const variable=document.createElement('var'),index=document.createElement('sub');
+        index.textContent=symbol[2];variable.append(symbol[1],index);item.append(variable);
+      }
       item.style.setProperty('--curve-color',curve.color||colors[i%colors.length]);
       if(curve.dash)item.classList.add('stage-curve-key--dashed');
       return item;
@@ -112,7 +144,7 @@
         const differences=Object.keys(model.defaults[kind]).filter(k=>r.parameters[k]!==state[k]).map(k=>k+'='+r.parameters[k]);
         summary.textContent=words('实线：上次 Python；同色虚线：当前参考。','Solid: last Python run; same-color dashed: current reference.')+' '+
           (!compatible?(ref?words('单位不同，图中只绘制 Python 结果。','Units differ; this plot shows only Python. '):words('当前输入未产生有效参考，图中只绘制 Python 结果。','Current inputs have no valid reference; this plot shows only Python. ')):'')+
-          config.metrics.slice(0,3).map(m=>text(m.label)+' = '+fmt(r.metrics[m.key],m.digits)+' '+m.unit).join(' · ')+' '+
+          config.metrics.slice(0,3).map(m=>courseText(text(m.label)).textContent+' = '+fmt(r.metrics[m.key],m.digits)+' '+m.unit).join(' · ')+' '+
           words('输入差异：','Input differences: ')+(differences.length?differences.join(', '):words('无','none'));
       }});
     new MutationObserver(()=>{summary.hidden=codeRoot.querySelector('.bf-code-result').hidden;}).observe(codeRoot.querySelector('.bf-code-result'),{attributes:true,attributeFilter:['hidden']});
@@ -127,7 +159,7 @@
     progress();find('[data-stage-completion]').textContent=words('数值与理解检查均已通过。继续解释模型假设与代码改动，再进入下一讲。','Numerical and understanding checks passed. Explain the assumptions and code edit, then continue to the next lecture.')+
       (!canSave?words(' 当前浏览器无法保存记录。',' This browser cannot save the record.'):'');
   }
-  function feedback(form,message,correct){const el=form.querySelector('[data-stage-feedback]');el.textContent=message;el.dataset.correct=String(correct);}
+  function feedback(form,message,correct){const el=form.querySelector('[data-stage-feedback]');el.replaceChildren(message);el.dataset.correct=String(correct);}
   const expected=model.solve(kind).metrics;
   find('[data-stage-practice]').addEventListener('submit',event=>{
     event.preventDefault();const form=event.currentTarget,data=new FormData(form);let count=0;
@@ -135,9 +167,9 @@
     // the rendered config as a string. Normalize before adding roundoff slack.
     config.practice.forEach(item=>{const raw=data.get(item.key),value=Number(raw),tolerance=Number(item.tolerance),ok=raw!==null&&raw.trim()!==''&&Number.isFinite(value)&&Number.isFinite(tolerance)&&tolerance>=0&&Math.abs(value-expected[item.key])<=tolerance+1e-12;if(ok)count++;
       form.querySelector(`[name="${item.key}"]`).setAttribute('aria-invalid',String(!ok));
-      find(`[data-stage-answer-feedback="${item.key}"]`).textContent=ok?words('正确','Correct'):text(item.hint);});
+      find(`[data-stage-answer-feedback="${item.key}"]`).replaceChildren(ok?words('正确','Correct'):courseText(text(item.hint)));});
     numericPassed=count===config.practice.length;feedback(form,`${count} / ${config.practice.length} `+words('正确。','correct. ')+(numericPassed?words('再完成理解检查。','Complete the understanding check.'):words('按提示修正；分步解答已解锁。','Revise using the hints; worked steps are available.')),numericPassed);
     find('[data-stage-solution]').hidden=false;completion();
   });
-  find('[data-stage-quiz]').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget,value=new FormData(form).get('stage-quiz');quizPassed=value===config.quiz.correct;feedback(form,text(config.quiz.feedback[Number(value)]),quizPassed);completion();});
+  find('[data-stage-quiz]').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget,value=new FormData(form).get('stage-quiz');quizPassed=value===config.quiz.correct;feedback(form,courseText(text(config.quiz.feedback[Number(value)])),quizPassed);completion();});
 })();
