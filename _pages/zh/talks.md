@@ -38,6 +38,7 @@ description: "佘步鑫的特邀报告、专题讨论与学术会议报告。"
 * **日期**：2026 年 10 月 12 日
 * **奖项**：Best Oral Presentation Award（最佳口头报告奖），2026 年 10 月 15 日公布。[查看证书](/files/certificates/NAPS_2026_Oral_Award_Paper_266.pdf)
 * **幻灯片**：[查看 PDF](/files/pdf/Drift_Aware_VIS_NAPS_2026.pdf)
+* **相关论文**：[2026 年第 58 届北美电力研讨会（NAPS）](https://doi.org/10.1109/NAPS73692.2026.11799977)
 
 ---
 

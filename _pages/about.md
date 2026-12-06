@@ -118,7 +118,7 @@ For a complete list, see the [publications page](/publications/).
 {: #award}
 
 * **[IEEE PES Prize Paper Award](https://ieee-pes.org/news/just-announced-2026-ieee-power-energy-society-award-recipients/)** for "Virtual Inertia Scheduling (VIS) for Real-Time Economic Dispatch of IBR-Penetrated Power Systems", 2026. [Certificate](/files/certificates/PES_Prize_Paper_Award_2026.jpg)
-* [Best Oral Presentation Award, North American Power Symposium (NAPS)](/talks/#2026-naps-presentation) for "Drift-Aware False-Secure Mitigation in DNN-Assisted Virtual Inertia Scheduling (VIS) of PV-Dominated Microgrids", 2026. [Certificate](/files/certificates/NAPS_2026_Oral_Award_Paper_266.pdf)
+* [Best Oral Presentation Award, North American Power Symposium (NAPS)](/talks/#2026-naps-presentation) for "[Drift-Aware False-Secure Mitigation in DNN-Assisted Virtual Inertia Scheduling (VIS) of PV-Dominated Microgrids](https://ieeexplore.ieee.org/document/11799977)", 2026. [Certificate](/files/certificates/NAPS_2026_Oral_Award_Paper_266.pdf)
 * K-State ADVANCE Distinguished Lecture Series Award, 2026.
 * PNNL Outstanding Performance Award for leadership of the DOE OE Energy Storage program, 2025.
 * Excellent Reviewer of *IEEE Transactions on Sustainable Energy*, 2025.

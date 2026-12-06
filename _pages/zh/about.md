@@ -116,7 +116,7 @@ author_profile: true
 {: #award}
 
 * **[IEEE PES Prize Paper Award](https://ieee-pes.org/news/just-announced-2026-ieee-power-energy-society-award-recipients/)**，获奖论文为 “Virtual Inertia Scheduling (VIS) for Real-Time Economic Dispatch of IBR-Penetrated Power Systems”，2026 年。[查看证书](/files/certificates/PES_Prize_Paper_Award_2026.jpg)
-* [北美电力研讨会（NAPS）最佳口头报告奖](/zh/talks/#2026-naps-学术报告)，获奖论文为 “Drift-Aware False-Secure Mitigation in DNN-Assisted Virtual Inertia Scheduling (VIS) of PV-Dominated Microgrids”，2026 年。[查看证书](/files/certificates/NAPS_2026_Oral_Award_Paper_266.pdf)
+* [北美电力研讨会（NAPS）最佳口头报告奖](/zh/talks/#2026-naps-学术报告)，获奖论文为 “[Drift-Aware False-Secure Mitigation in DNN-Assisted Virtual Inertia Scheduling (VIS) of PV-Dominated Microgrids](https://ieeexplore.ieee.org/document/11799977)”，2026 年。[查看证书](/files/certificates/NAPS_2026_Oral_Award_Paper_266.pdf)
 * K-State ADVANCE Distinguished Lecture Series Award，2026 年。
 * PNNL Outstanding Performance Award（表彰其在美国能源部电力办公室储能项目中的领导工作），2025 年。
 * *IEEE Transactions on Sustainable Energy* 优秀审稿人，2025 年。

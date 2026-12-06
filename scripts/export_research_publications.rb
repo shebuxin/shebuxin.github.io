@@ -22,7 +22,7 @@ THEME_KEYS = {
 }.freeze
 
 PUBLIC_WORK_IDS = ((1..60).map { |number| format("WRK-%03d", number) } +
-  %w[WRK-063 WRK-069 WRK-074 WRK-084]).freeze
+  %w[WRK-063 WRK-069 WRK-074 WRK-075 WRK-076 WRK-077 WRK-084]).freeze
 
 # This export mirrors the entries currently listed on the website's
 # Publications page and adds explicitly requested public research outputs.
@@ -55,6 +55,9 @@ PUBLICATION_YEAR_OVERRIDES = {
   "WRK-040" => "2022",
   "WRK-069" => "2027",
   "WRK-074" => "2026",
+  "WRK-075" => "2026",
+  "WRK-076" => "2026",
+  "WRK-077" => "2026",
   "WRK-084" => "2026"
 }.freeze
 
@@ -64,6 +67,9 @@ VENUE_OVERRIDES = {
   "WRK-027" => "U.S. Patent",
   "WRK-069" => "Energy Conversion and Management",
   "WRK-074" => "IEEE DataPort",
+  "WRK-075" => "58th North American Power Symposium (NAPS)",
+  "WRK-076" => "58th North American Power Symposium (NAPS)",
+  "WRK-077" => "58th North American Power Symposium (NAPS)",
   "WRK-084" => "arXiv preprint"
 }.freeze
 
@@ -79,12 +85,16 @@ TITLE_OVERRIDES = {
   "WRK-060" => "配电网的供电能力分布",
   "WRK-069" => "Techno-economic boundary analysis of small modular reactor cogeneration for hyperscale data center IT and cooling loads",
   "WRK-074" => "Power-Flow Benchmark for LLM-based Power System Agent Evaluation (PFBench)",
+  "WRK-077" => "Inertia-Aware Planning of Grid-Forming Energy Storage and Firm Capacity Under Thermal Retirement",
   "WRK-084" => "Security-Constrained Operation of IBR-Dominated Power Systems: Static and Dynamic Security Across Preventive and Corrective Decisions"
 }.freeze
 
 URL_OVERRIDES = {
   "WRK-063" => "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qqcJQ4UAAAAJ&cstart=20&pagesize=80&citation_for_view=qqcJQ4UAAAAJ:M3NEmzRMIkIC",
   "WRK-069" => "https://doi.org/10.1016/j.enconman.2026.122376",
+  "WRK-075" => "https://doi.org/10.1109/NAPS73692.2026.11800352",
+  "WRK-076" => "https://doi.org/10.1109/NAPS73692.2026.11799977",
+  "WRK-077" => "https://doi.org/10.1109/NAPS73692.2026.11799904",
   "WRK-084" => "https://arxiv.org/abs/2608.12609"
 }.freeze
 

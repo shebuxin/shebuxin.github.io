@@ -33,6 +33,12 @@ author_profile: true
 ## 2026
 {: #2026}
 
+* **Buxin She**, Honglin Li, Guangxu Feng, Qiwei Zhang, "[Inertia-Aware Planning of Grid-Forming Energy Storage and Firm Capacity Under Thermal Retirement](https://ieeexplore.ieee.org/document/11799904)", *2026 58th North American Power Symposium (NAPS)*, pp. 1–6, 2026, doi: [10.1109/NAPS73692.2026.11799904](https://doi.org/10.1109/NAPS73692.2026.11799904).
+
+* Md. Sajid Hasan, **Buxin She**, "[Drift-Aware False-Secure Mitigation in DNN-Assisted Virtual Inertia Scheduling (VIS) of PV-Dominated Microgrids](https://ieeexplore.ieee.org/document/11799977)", *2026 58th North American Power Symposium (NAPS)*, pp. 1–6, 2026, doi: [10.1109/NAPS73692.2026.11799977](https://doi.org/10.1109/NAPS73692.2026.11799977). -- ***[Best Oral Presentation Award](/files/certificates/NAPS_2026_Oral_Award_Paper_266.pdf)***.
+
+* Honglin Li, **Buxin She**, "[Quantifying the Cost of Delayed Energization (CoDE) for AI Data Centers](https://ieeexplore.ieee.org/document/11800352)", *2026 58th North American Power Symposium (NAPS)*, pp. 1–6, 2026, doi: [10.1109/NAPS73692.2026.11800352](https://doi.org/10.1109/NAPS73692.2026.11800352).
+
 * Junjie Yin, **Buxin She**, Jinning Wang, Fangxing Li, "[Encoding Frequency Dynamics into Economic Operation of IBR-Penetrated Power Systems: Quantification, Integration, and Validation](https://ieeexplore.ieee.org/document/11783485)", *IEEE Transactions on Smart Grid*, 2026, doi: [10.1109/TSG.2026.3752129](https://doi.org/10.1109/TSG.2026.3752129).
 
 * **Buxin She**, "[Security-Constrained Operation of IBR-Dominated Power Systems: Static and Dynamic Security Across Preventive and Corrective Decisions](https://arxiv.org/abs/2608.12609)", arXiv preprint arXiv:2608.12609, 2026.

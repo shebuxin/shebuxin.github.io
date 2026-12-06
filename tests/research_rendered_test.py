@@ -87,14 +87,14 @@ class ResearchRenderedPagesTest(unittest.TestCase):
     }
 
     publication_counts = {
-        "ibr-dynamics": 18,
-        "operating-boundaries": 24,
-        "dynamic-decisions": 15,
+        "ibr-dynamics": 19,
+        "operating-boundaries": 25,
+        "dynamic-decisions": 18,
         "resilience-security": 8,
         "trustworthy-ai": 7,
         "engineering-agents": 3,
         "decision-intelligence": 6,
-        "ai-infrastructure": 3,
+        "ai-infrastructure": 4,
     }
 
     @classmethod
@@ -152,7 +152,7 @@ class ResearchRenderedPagesTest(unittest.TestCase):
             )
             self.assertEqual(
                 {f"WRK-{number:03d}" for number in range(1, 61)}
-                | {"WRK-063", "WRK-069", "WRK-074", "WRK-084", "WRK-085"},
+                | {"WRK-063", "WRK-069", "WRK-074", "WRK-075", "WRK-076", "WRK-077", "WRK-084", "WRK-085"},
                 {work_id for work_ids in page.theme_publications.values() for work_id in work_ids},
             )
             self.assertEqual(

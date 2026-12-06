@@ -73,6 +73,35 @@
   url: https://doi.org/10.21227/jnrm-q720
   theme_ids:
   - engineering-agents
+- id: WRK-075
+  title: Quantifying the Cost of Delayed Energization (CoDE) for AI Data Centers
+  title_language: en
+  year: '2026'
+  venue: 58th North American Power Symposium (NAPS)
+  url: https://doi.org/10.1109/NAPS73692.2026.11800352
+  theme_ids:
+  - dynamic-decisions
+  - operating-boundaries
+  - ai-infrastructure
+- id: WRK-076
+  title: Drift-Aware False-Secure Mitigation in DNN-Assisted Virtual Inertia Scheduling
+    (VIS) of PV-Dominated Microgrids
+  title_language: en
+  year: '2026'
+  venue: 58th North American Power Symposium (NAPS)
+  url: https://doi.org/10.1109/NAPS73692.2026.11799977
+  theme_ids:
+  - dynamic-decisions
+  - ibr-dynamics
+- id: WRK-077
+  title: Inertia-Aware Planning of Grid-Forming Energy Storage and Firm Capacity Under
+    Thermal Retirement
+  title_language: en
+  year: '2026'
+  venue: 58th North American Power Symposium (NAPS)
+  url: https://doi.org/10.1109/NAPS73692.2026.11799904
+  theme_ids:
+  - dynamic-decisions
 - id: WRK-084
   title: 'Security-Constrained Operation of IBR-Dominated Power Systems: Static and
     Dynamic Security Across Preventive and Corrective Decisions'

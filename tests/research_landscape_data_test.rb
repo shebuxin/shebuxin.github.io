@@ -19,14 +19,14 @@ class ResearchLandscapeDataTest < Minitest::Test
   }.freeze
 
   EXPECTED_THEME_COUNTS = {
-    "ibr-dynamics" => 18,
-    "operating-boundaries" => 24,
-    "dynamic-decisions" => 15,
+    "ibr-dynamics" => 19,
+    "operating-boundaries" => 25,
+    "dynamic-decisions" => 18,
     "resilience-security" => 8,
     "trustworthy-ai" => 7,
     "engineering-agents" => 3,
     "decision-intelligence" => 6,
-    "ai-infrastructure" => 3
+    "ai-infrastructure" => 4
   }.freeze
 
   PUBLICATION_PAGE_YEARS = {
@@ -92,9 +92,9 @@ class ResearchLandscapeDataTest < Minitest::Test
   end
 
   def test_all_website_publications_are_classified_without_lifecycle_fields
-    assert_equal 65, @publications.size
+    assert_equal 68, @publications.size
     expected_ids = (1..60).map { |number| format("WRK-%03d", number) } +
-      %w[WRK-063 WRK-069 WRK-074 WRK-084 WRK-085]
+      %w[WRK-063 WRK-069 WRK-074 WRK-075 WRK-076 WRK-077 WRK-084 WRK-085]
     assert_equal expected_ids.sort, @publications.map { |work| work.fetch("id") }.sort
 
     @publications.each do |work|

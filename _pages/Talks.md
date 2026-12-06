@@ -36,6 +36,7 @@ Selected invited talks, panels, and conference presentations.
 * **Date**: October 12, 2026
 * **Award**: Best Oral Presentation Award (announced October 15, 2026). [Certificate](/files/certificates/NAPS_2026_Oral_Award_Paper_266.pdf)
 * **Slides**: [View PDF](/files/pdf/Drift_Aware_VIS_NAPS_2026.pdf)
+* **Related paper**: [2026 58th North American Power Symposium (NAPS)](https://doi.org/10.1109/NAPS73692.2026.11799977)
 
 ---
 
