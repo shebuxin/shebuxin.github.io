@@ -12,7 +12,13 @@ author_profile: true
 
 ## 项目负责人 / 共同项目负责人
 
-我曾在 PNNL 主持两项实验室自主研究与开发（Laboratory Directed Research and Development, LDRD）项目，并共同负责一项由美国能源部风能技术办公室（Wind Energy Technologies Office, WETO）资助的项目。
+我在堪萨斯州立大学担任 Secure Energy Initiative 种子基金项目的负责人（PI）。我还曾在 PNNL 主持两项实验室自主研究与开发（Laboratory Directed Research and Development, LDRD）项目，并共同负责一项由美国能源部风能技术办公室（Wind Energy Technologies Office, WETO）资助的项目。
+
+* **K-State Secure Energy Initiative (SEI) -- Secure Power for Kansas Data Centers: Socio-Techno-Economic Pathways for SMR Deployment and Grid Integration** [\$ 100k]
+
+  **职责：**项目负责人（PI）。**状态：**已获资助。**项目期：**2027 年 1-12 月。
+
+  本项目结合社区与政策分析、核能-热能-电力系统耦合建模及不确定性规划，研究面向堪萨斯州数据中心的小型模块化反应堆（SMR）部署与电网接入方案。研究涵盖选址、容量配置和分阶段部署，同时考虑供电与冷却可靠性、全生命周期成本以及社区需求。
 
 * **PNNL-LDRD -- Resilience Metrics for Cyber-physical (Power) Systems** [\$ 140k]
 
