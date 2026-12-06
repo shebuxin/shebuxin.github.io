@@ -72,6 +72,9 @@ test('group splitting and label masks preserve the same inputs; unlabeled voltag
   sparse.samples.forEach((s,i)=>assert.deepEqual(s.graph,full.samples[i].graph));
   const signatures=new Set(sparse.samples.map(s=>JSON.stringify(s.graph.case)));assert.ok(val.samples.every(s=>!signatures.has(JSON.stringify(s.graph.case))));
   const sample=sparse.samples.find(s=>!s.observed),theta=m.initialize(),a=m.lossGradient(sample,theta),b=m.lossGradient({...sample,truth:[[99,99]]},theta);assert.deepEqual(a,b);
+  const untrained=m.trainModel({epochs:0});
+  assert.equal(untrained.trained,false);
+  assert.equal(m.screen({}, {physics:untrained}).summary.physics,'unknown');
   const noSignal=m.trainModel({epochs:2,label_fraction:0,lambda:0});assert.equal(noSignal.trained,false);assert.deepEqual(noSignal.weights,m.initialize());
 });
 

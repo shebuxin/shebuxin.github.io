@@ -30,7 +30,7 @@
   <section class="teaching-course" aria-labelledby="gnn-course-title">
     <p class="teaching-course__meta">{% if teaching_zh %}微电网 · 配电系统{% else %}Microgrids · Distribution systems{% endif %}</p>
     <h3 id="gnn-course-title"><a href="{{ gnn_path | relative_url }}">Physics-informed GNN for microgrid N-1 security prediction</a></h3>
-    <p>{% if teaching_zh %}从交互式潮流分析与代码实验，逐步扩展到物理信息图神经网络。{% else %}Interactive power-flow lessons and code experiments, extending toward physics-informed graph neural networks.{% endif %}</p>
+    <p>{% if teaching_zh %}六个交互模块从潮流计算讲到图神经网络训练，最后用五节点平衡交流模型筛查单条线路退出后的供电、电压和电流。{% else %}Six interactive modules lead from power flow to GNN training. The final lab screens supply, voltage and current after individual line outages on a balanced five-bus AC network.{% endif %}</p>
     <ul class="teaching-course__modules">
       <li><a href="{{ gnn_path | append: 'balanced-power-flow/' | relative_url }}">Balanced Power Flow</a><span class="teaching-course__status teaching-course__status--live">{% if teaching_zh %}交互教材{% else %}Interactive lesson{% endif %}</span></li>
       <li><a href="{{ gnn_path | append: 'unbalanced-power-flow/' | relative_url }}">Unbalanced Power Flow</a><span class="teaching-course__status teaching-course__status--live">{% if teaching_zh %}交互教材{% else %}Interactive lesson{% endif %}</span></li>
@@ -48,7 +48,7 @@
     <p>{% if teaching_zh %}三门核心课程连接 GFL、GFM 与 hybrid 建模、稳定性与降阶、Physics-informed Neural ODE；两个进阶专题扩展到辨识与多 IBR 网络动态。{% else %}Three core courses connect GFL, GFM, and hybrid modeling, stability and reduction, and physics-informed Neural ODEs. Two advanced topics extend the path to identification and multi-IBR network dynamics.{% endif %}</p>
     <ul class="teaching-course__modules">
       {% for item in site.data.ibr_courses.courses %}
-      <li><a href="{{ ibr_path | append: item.slug | append: '/' | relative_url }}">{% if teaching_zh %}{{ item.title.zh }}{% else %}{{ item.title.en }}{% endif %}</a><span class="teaching-course__status">{% if item.role == 'core' %}{% if teaching_zh %}核心课程 · 框架{% else %}Core course · Framework{% endif %}{% else %}{% if teaching_zh %}进阶专题 · 框架{% else %}Advanced topic · Framework{% endif %}{% endif %}</span></li>
+      <li><a href="{{ ibr_path | append: item.slug | append: '/' | relative_url }}">{% if teaching_zh %}{{ item.title.zh }}{% else %}{{ item.title.en }}{% endif %}</a><span class="teaching-course__status">{% if item.role == 'core' %}{% if teaching_zh %}核心课程{% else %}Core course{% endif %}{% else %}{% if teaching_zh %}进阶专题{% else %}Advanced topic{% endif %}{% endif %} · {% if item.status == 'lessons' %}{% if teaching_zh %}{{ item.modules.size }} 个交互单元{% else %}{{ item.modules.size }} interactive lessons{% endif %}{% else %}{% if teaching_zh %}模块提纲{% else %}Module outlines{% endif %}{% endif %}</span></li>
       {% endfor %}
     </ul>
   </section>

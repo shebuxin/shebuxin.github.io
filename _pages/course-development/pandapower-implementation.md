@@ -195,11 +195,11 @@ The Notebook embeds the model source, so it is self-contained. It includes insta
 ## 6. From operating points to N-1 labels
 {: #security }
 
-An N-1 screen solves the base operating point and each selected single-component outage. A label should include **supply status**, not only `net.converged`. In this teaching network:
+An N-1 screen solves the base operating point and each selected single-component outage. A label should include **supply status**, not only `net.converged`. For a fully supplied, converged case the teaching limits give
 
-<div class="bf-equation" data-math="\mathrm{secure}=\mathrm{converged}\ \land\ \mathrm{all\ buses\ supplied}\ \land\ (0.95\leq|V|\leq1.05)\ \land\ (L_{line}\leq100\%)\ \land\ (\mathrm{VUF}\leq2\%\text{, if 3ph})"></div>
+<div class="bf-equation" data-math="\mathrm{secure}=(\forall i,\ 0.95\leq|V_i|\leq1.05)\ \land\ (L_{\max}\leq100\%)\ \land\ (\mathrm{VUF}_{\max}\leq2\%\text{, if 3ph})"></div>
 
-These are chosen teaching limits. This static screen does not assess protection, transient stability, harmonics, or islanded control. Solver failure is a separate outcome; it does not establish physical infeasibility.
+These are chosen teaching limits. This static screen does not assess protection, transient stability, harmonics, or islanded control. Known loss of supply gives `secure=False` even if the solver fails. If all buses are connected and the solver fails, the label is unknown (`secure=None`).
 
 {% include power-flow-illustration.html kind="screening" %}
 
@@ -209,7 +209,10 @@ Paste this into the Python editor. A closed tie gives an alternate supply path; 
 import pandas as pd
 base = dict(case, tie=True, trip12=False, trip23=False, trip13=False)
 rows = []
-for outage in (None, "trip12", "trip23", "trip13"):
+outages = [None, "trip12", "trip23"]
+if base["tie"]:
+    outages.append("trip13")
+for outage in outages:
     trial = dict(base)
     if outage:
         trial[outage] = True
@@ -220,7 +223,7 @@ for outage in (None, "trip12", "trip23", "trip13"):
         "unsupplied": solved.get("unsupplied", []),
         "min_v_pu": solved.get("min_voltage"),
         "max_loading_pct": solved.get("max_loading"),
-        "secure": solved.get("secure", False),
+        "secure": solved["secure"],
     })
     if solved["ok"]:
         result = solved

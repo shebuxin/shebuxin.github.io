@@ -9,7 +9,7 @@ redirect_from:
   - "/zh/teaching/course-development/physics-informed-gnn/"
 ---
 
-本课程将潮流与机器学习连接到物理信息图神经网络和微电网 N-1 安全预测。先学习平衡、不平衡潮流和真实 pandapower 实现，再学习 MLP 训练与图消息传递，最后把 AC 残差加入 GNN 训练并筛查单线路故障。
+本课程将潮流与机器学习连接到物理信息图神经网络和微电网 N-1 安全预测。先学习平衡、不平衡潮流和真实 pandapower 实现，再学习 MLP 训练与图消息传递，最后把 AC 残差加入 GNN 训练并筛查单条线路退出后的稳态运行情况。
 
 ## Balanced Power Flow
 {: #balanced-power-flow }

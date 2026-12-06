@@ -164,7 +164,7 @@ Train once, then change the physical sliders while retaining learned weights. Ch
 
 ### What remains before N-1 security prediction?
 
-A complete security task needs an explicit definition of supplied operation and voltage/current limits, accurate labels, appropriate scenario/contingency splits, and evaluation of errors near limits. Closing ties or tripping lines here demonstrates how the graph and outputs change; those topologies were not included in this training distribution. A GNN can be equivariant and still be inaccurate. It also does not automatically satisfy Kirchhoff's laws. Later physics-informed training can add specified AC residuals and constraints after their variables and units are defined.
+A complete security task needs an explicit definition of supplied operation and voltage/current limits, accurate labels, appropriate scenario/contingency splits, and evaluation of errors near limits. Closing ties or tripping lines here demonstrates how the graph and outputs change; those topologies were not included in this training distribution. A GNN can be equivariant and still be inaccurate. It also does not automatically satisfy Kirchhoff's laws. The next module adds AC power-balance residuals to training and checks voltage and current limits after inference.
 
 ## 7. Inspect and edit the Python experiment
 {: #code-lab }

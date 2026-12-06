@@ -4,7 +4,9 @@
 <style>text{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif} .small{font-size:17px} .label{font-size:20px;font-weight:600} .note{font-size:18px} .title{font-size:26px;font-weight:600}</style>
 <rect width="520" height="485" rx="18" fill="#fbfcfc"/>
 <text x="30" y="47" font-size="18" fill="#2f7095" text-anchor="start" font-weight="600">IBR / DYNAMICS</text>
-<path d="M85 147L445 147" fill="none" stroke="#17374b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M137 147L168 147" fill="none" stroke="#17374b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M221 147L323 147" fill="none" stroke="#17374b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M376 147L432 147" fill="none" stroke="#17374b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="45" y="112" width="92" height="72" rx="10" fill="#f0f5f7" stroke="#2f7095"/>
 <text x="91" y="156" font-size="24" fill="#2f7095" text-anchor="middle" font-weight="600">VSC</text>
 <path d="M168 147 c0 -22 13.25 -22 13.25 0 c0 -22 13.25 -22 13.25 0 c0 -22 13.25 -22 13.25 0 c0 -22 13.25 -22 13.25 0" fill="none" stroke="#17374b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -13,7 +15,10 @@
 <path d="M274 147L274 201" fill="none" stroke="#17374b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M259 201L289 201" fill="none" stroke="#17374b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M259 211L289 211" fill="none" stroke="#17374b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M274 211L274 238" fill="none" stroke="#17374b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M274 211L274 226" fill="none" stroke="#17374b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262 226L286 226" fill="none" stroke="#17374b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M266 231L282 231" fill="none" stroke="#17374b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270 236L278 236" fill="none" stroke="#17374b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="299" y="211" font-size="19" fill="#377e70" text-anchor="start" font-weight="400">C</text>
 <path d="M323 147 c0 -22 13.25 -22 13.25 0 c0 -22 13.25 -22 13.25 0 c0 -22 13.25 -22 13.25 0 c0 -22 13.25 -22 13.25 0" fill="none" stroke="#17374b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="351" y="110" font-size="19" fill="#17374b" text-anchor="middle" font-weight="400">L₂</text>

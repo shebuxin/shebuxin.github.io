@@ -110,6 +110,7 @@ class PandapowerLessonTests(unittest.TestCase):
             r = lesson.solve(dict(mode=mode, trip12=True))
             self.assertFalse(r["ok"])
             self.assertEqual(r["reason"], "island")
+            self.assertIs(r["secure"], False)
             self.assertEqual(r["unsupplied"], [1, 2])
             r = lesson.solve(dict(mode=mode, tie=True, trip12=True))
             self.assertTrue(r["ok"])
@@ -123,6 +124,7 @@ class PandapowerLessonTests(unittest.TestCase):
         failed = lesson.solve(dict(load_scale=20))
         self.assertFalse(failed["ok"])
         self.assertEqual(failed["reason"], "nonconvergence")
+        self.assertIsNone(failed["secure"])
 
     def test_downloaded_notebook_is_current_and_runs(self):
         stored = json.loads((ROOT/"assets/code/pandapower_implementation.ipynb").read_text())

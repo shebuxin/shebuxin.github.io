@@ -39,7 +39,7 @@
     const groups={abc:['va','vb','vc'],dq:['vd','vq'],power:['p','q'],lcl:['i2d','vcd','vcq'],compare:['gfl','droop','vsm','parallel'],branch:['p','p_gfl','p_gfm']};
     const keys=groups[selection]||[selection];
     const data=keys.filter(k=>r.traces[k]).map(k=>({key:k,values:r.traces[k]}));
-    if(selection==='frequency'&&r.traces.frequency){const c=r.case||snapshot();data.push({key:'grid_frequency',values:r.time.map(t=>50+(t>=1&&c.event==='f'?c.step:0))});}
+    if(selection==='frequency'&&r.traces.frequency){const c=r.case||snapshot();data.push({key:'grid_frequency',values:r.time.map((t,i)=>50+(c.event==='f'&&(t>1||(t===1&&r.time[i-1]===1))?c.step:0))});}
     return data;
   }
   const ns='http://www.w3.org/2000/svg';
@@ -64,6 +64,7 @@
     return data;
   }
   function render(r) {
+    describeCase(r);
     const data=draw(find('[data-lab-chart]'),r);
     const legend=find('[data-lab-legend]');legend.replaceChildren();
     data.forEach((d,i)=>{const e=document.createElement('span');e.textContent=labelMap[d.key]||d.key;e.style.setProperty('--trace-color',colors[i]);legend.append(e);});
@@ -76,13 +77,31 @@
         title.textContent=name+' · '+label;number.textContent=fmt(value)+' '+unit;card.append(title,number);metrics.append(card);
       });
     }
-    const c=r.case;find('[data-chart-caption]').textContent=r.mode==='frame'?(zh?'坐标偏差：':'Frame offset: ')+c.angle+'°':(zh?'当前曲线参数：':'Parameters used in this plot: ')+'SCR '+c.scr+', '+c.event+' '+c.step+(c.event==='f'?' Hz':' pu')+', mₚ '+c.mp+', M '+c.inertia+' s';
-    const auditName=r.mode==='lcl'?(zh?'能量变化率':'Energy-rate identity'):(zh?'网络残差':'Network residual');
-    find('[data-audit-summary]').textContent=(zh?'状态数：':'State count: ')+(r.mode==='compare'?'4 / 3 / 4 / 7':r.state_count)+'. '+(zh?'初始残差：':'Initial residual: ')+fmt(r.initial_residual)+'. '+auditName+': '+fmt(r.network_residual)+(r.reset_error!==null?'. '+(zh?'切换连续性残差：':'Switch continuity residual: ')+fmt(r.reset_error):'');
     find('[data-audit-commands]').textContent=JSON.stringify(r.runs||{state_names:r.state_names,commands:r.final_commands},null,2);
     const table=document.createElement('table'),head=document.createElement('tr');['t (s)',...data.map(d=>labelMap[d.key]||d.key)].forEach(s=>{const th=document.createElement('th');th.textContent=s;head.append(th);});const thead=document.createElement('thead');thead.append(head);table.append(thead);const tbody=document.createElement('tbody');
     const indices=new Set([0,r.time.length-1]);for(let i=1;i<r.time.length;i++)if(r.time[i]===r.time[i-1]){indices.add(i-1);indices.add(i);}for(let i=1;i<=4;i++)indices.add(Math.round((r.time.length-1)*i/5));
     [...indices].sort((a,b)=>a-b).forEach(i=>{const tr=document.createElement('tr');[r.time[i],...data.map(d=>d.values[i])].forEach(v=>{const td=document.createElement('td');td.textContent=fmt(v);tr.append(td);});tbody.append(tr);});table.append(tbody);find('[data-sample-table]').replaceChildren(table);
+  }
+  function describeCase(r) {
+    const c=r.case;
+    const caption=find('[data-chart-caption]'), audit=find('[data-audit-summary]');
+    if(r.mode==='frame'){
+      caption.textContent=(zh?'坐标偏差 ':'Frame offset ')+c.angle+'°';
+      audit.textContent=(zh?'最大 abc 与 dq 有功功率差 ':'Maximum abc–dq active power difference ')+fmt(r.initial_residual)+' pu';
+      return;
+    }
+    if(r.mode==='lcl'){
+      caption.textContent=(zh?'10 ms 时的变流器 d 轴电压阶跃 ':'Converter d-axis voltage step at 10 ms ')+c.step+' pu · SCR '+c.scr;
+    } else {
+      const eventNames={p:'ΔP*',q:'ΔQ*',v:'Δ|V_grid|',f:'Δf_grid'};
+      const parameters=['SCR '+c.scr, eventNames[c.event]+' '+c.step+(c.event==='f'?' Hz':' pu')];
+      if(r.mode!=='gfl')parameters.push('mₚ '+c.mp);
+      if(['compare','switch','vsm'].includes(r.mode))parameters.push('M '+c.inertia+' s');
+      if(['compare','switch','gfl','parallel'].includes(r.mode))parameters.push('PLL fₙ '+c.bandwidth+' Hz');
+      caption.textContent=parameters.join(' · ');
+    }
+    const auditName=r.mode==='lcl'?(zh?'能量变化率平衡残差':'Energy-rate balance residual'):(zh?'网络残差':'Network residual');
+    audit.textContent=(zh?'状态数：':'State count: ')+(r.mode==='compare'?'4 / 3 / 4 / 7':r.state_count)+'. '+(zh?'初始残差：':'Initial residual: ')+fmt(r.initial_residual)+'. '+auditName+': '+fmt(r.network_residual)+(r.reset_error!==null?'. '+(zh?'切换连续性残差：':'Switch continuity residual: ')+fmt(r.reset_error):'');
   }
   plot.addEventListener('change',()=>{if(result)render(result);if(python)python.redraw();});
   function finish() {clearTimeout(timer);running=false;run.disabled=false;stop.disabled=true;}

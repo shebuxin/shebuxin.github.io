@@ -59,7 +59,7 @@
     kinds.forEach(kind=>{$('[data-summary="'+kind+'"]').innerHTML=badge({status:screen.summary[kind]});});
     ['label','column','legend'].forEach(key=>{$('[data-physics-'+key+']').textContent=correct?'PI + 1 Newton':'PI-GNN · raw';});
     const outside=[['load_scale',.6,1.5],['bus5_kw',60,160],['pv4_kw',0,100],['z_scale',.8,1.2]].filter(([key,lo,hi])=>operating[key]<lo||operating[key]>hi).map(([key])=>key);
-    $('[data-screen-status]').textContent=tr('所有列使用相同输入和故障后 Ybus。模型判断需要参考校核；总判据中任一工况不通过即不通过。','All columns use identical inputs and post-outage Ybus. Model criteria require reference verification; any failed case fails the aggregate.')+(operating.topology!=='looped'?tr(' 当前基准拓扑组合未进入训练分布。',' This base-topology combination is outside the training distribution.'):'')+(outside.length?tr(' 超出训练数值范围：',' Outside training-value ranges: ')+outside.join(', ')+'.':'');
+    $('[data-screen-status]').textContent=tr('所有列使用相同输入和故障后 Ybus。模型判断需要参考校核；总判据中任一工况不通过即不通过。','All columns use identical inputs and post-outage Ybus. Model criteria require reference verification; any failed case fails the aggregate.')+(r.graph.edges.filter(edge=>!edge.active).length>1?tr(' 所选工况有多条线路断开，训练集没有这一拓扑。',' The selected case has multiple lines open, a topology absent from training.'):'')+(outside.length?tr(' 超出训练数值范围：',' Outside training-value ranges: ')+outside.join(', ')+'.':'');
     $('[data-case-rows]').innerHTML=screen.cases.map(r=>'<tr data-selected="'+(r.outage===selected)+'"><td><button type="button" data-outage="'+r.outage+'" aria-pressed="'+(r.outage===selected)+'">'+caseName(r.outage)+'</button></td>'+kinds.map(k=>'<td>'+badge(r[k],k!=='reference'?r.reference:null)+'</td>').join('')+'<td>'+fmt(r.reference?.min_v)+'</td><td>'+fmt(r.reference?.max_loading,1)+(r.reference?.v?'%':'')+'</td><td>'+sci(r.physics?.residual?.rms_pu)+'</td></tr>').join('');
     $('[data-selected-title]').textContent=caseName(selected);network(r);voltageChart($('[data-voltage-chart]'),r);
     chart($('[data-current-chart]'),r.graph.edges.map(e=>e.id[0]+'–'+e.id[1]),kinds.map(k=>({name:names[k],color:colors[k],values:r[k]?.branches?.map(e=>e.loading_pct)})),{zero:true,bounds:[100],percent:true,minPad:2});
@@ -78,7 +78,7 @@
     for(const [key,value] of Object.entries({data:r.reference?.v?loss.data:null,physics:loss.physics,weighted:settings.lambda*loss.physics,total:loss.total}))$('[data-loss-metric="'+key+'"]').textContent=sci(value);
     chart($('[data-residual-chart]'),['2','3','4','5'],[{name:'ΔP',color:'#7950a0',values:loss.residual.rp},{name:'ΔQ',color:colors.data,values:loss.residual.rq}],{symmetric:true});
     $('[data-loss-status]').textContent=caseName(selected)+' · '+names[lossSource]+' · '+tr('显示固定输出上的 loss；λ 不会直接修改当前权重。','Loss at a fixed output; λ does not directly change the active weights.')+(!r.reference?.v?tr(' 无 AC 标签，Ldata 不参与。',' No AC label: data term omitted.'):'');
-    $('[data-loss-readout]').textContent=[tr('正确故障后 Ybus：','Correct post-outage Ybus:'),'  RMS ΔS = '+sci(loss.residual.rms_pu)+' pu',tr('误用基准 Ybus：','Stale base-case Ybus:'),'  RMS ΔS = '+sci(stale.rms_pu)+' pu','','dL / dRe(V5) = '+sci(loss.gradient[4][0]),'dL / dIm(V5) = '+sci(loss.gradient[4][1]),'mask = PQ buses 2,3,4,5','V scale = 0.05 pu; S scale = 0.2 pu','V1 = 1+j0; slack P/Q excluded'].join('\n');
+    $('[data-loss-readout]').textContent=[tr('正确故障后 Ybus：','Correct post-outage Ybus:'),'  RMS ΔS = '+sci(loss.residual.rms_pu)+' pu',tr('使用基准 Ybus：','Using base-case Ybus:'),'  RMS ΔS = '+sci(stale.rms_pu)+' pu','','dL / dRe(V5) = '+sci(loss.gradient[4][0]),'dL / dIm(V5) = '+sci(loss.gradient[4][1]),'mask = PQ buses 2,3,4,5','V scale = 0.05 pu; S scale = 0.2 pu','V1 = 1+j0; slack P/Q excluded'].join('\n');
     root.dataset.loss=JSON.stringify({data:loss.data,physics:loss.physics,total:loss.total,residual_rms_pu:loss.residual.rms_pu,stale_rms_pu:stale.rms_pu});
   }
   function syncSettings(){
@@ -92,8 +92,9 @@
     syncSettings();if(!models)return;
     const a=models.data,b=models.physics;
     const metrics=[['Voltage MAE · pu',v=>fmt(v.voltage_mae_pu,6)],['Residual RMS · pu',v=>fmt(v.residual_rms_pu,6)],[tr('误判安全 / AC 不安全','False-safe / AC unsafe'),v=>v.false_safe+' / '+v.unsafe],[tr('危险工况检出率','Unsafe-case recall'),v=>v.unsafe?fmt(100*(v.unsafe-v.false_safe)/v.unsafe,1)+'%':'—'],[tr('判断正确 / 全部','Correct / all cases'),v=>v.correct+' / '+v.cases]];
-    $('[data-validation-rows]').innerHTML=metrics.map(([name,read])=>'<tr><td>'+name+'</td><td>'+read(a.validation)+'</td><td>'+read(b.validation)+'</td></tr>').join('');
-    for(const [selector,key] of [['[data-mae-chart]','voltage_mae_pu'],['[data-physics-chart]','residual_rms_pu']])chart($(selector),a.history.map(v=>v.epoch),['data','physics'].map(k=>({name:names[k],color:colors[k],values:models[k].history.map(v=>v.validation[key])})),{zero:true});
+    const metricCell=(fit,read)=>fit.trained?read(fit.validation):tr('未训练','Untrained');
+    $('[data-validation-rows]').innerHTML=metrics.map(([name,read])=>'<tr><td>'+name+'</td><td>'+metricCell(a,read)+'</td><td>'+metricCell(b,read)+'</td></tr>').join('');
+    for(const [selector,key] of [['[data-mae-chart]','voltage_mae_pu'],['[data-physics-chart]','residual_rms_pu']])chart($(selector),a.history.map(v=>v.epoch),['data','physics'].filter(k=>models[k].trained).map(k=>({name:names[k],color:colors[k],values:models[k].history.map(v=>v.validation[key])})),{zero:true});
     $('[data-training-history]').textContent=JSON.stringify({data:a.history,physics:b.history},null,2);
     $('[data-model-preview]').textContent=JSON.stringify(Object.fromEntries(['data','physics'].map(k=>[k,{config:models[k].config,weights:models[k].weights,trained:models[k].trained}])),null,2);
     trainRoot.dataset.validation=JSON.stringify({data:a.validation,physics:b.validation});
@@ -112,7 +113,7 @@
       const d=event.data;
       if(d.type==='progress'){$('[data-training-status]').textContent=names[d.kind]+': '+d.epoch+' / '+d.total+' epochs';return;}
       stopTraining();if(d.type==='error'){$('[data-training-status]').textContent=tr('训练失败：','Training failed: ')+d.error;return;}
-      installModels(d.models,tr('两组训练已完成，已替换当前权重。','Both runs completed; active weights replaced.')+(d.models.data.trained?'':tr(' 纯数据组没有标签与训练信号，保留“未知”判断。',' The data-only run had no labels or training signal; its criteria remain unknown.')));
+      installModels(d.models,tr('两组训练已完成，已替换当前权重。','Both runs completed; active weights replaced.')+(['data','physics'].filter(k=>!d.models[k].trained).map(k=>' '+names[k]+tr(' 未训练，预测判据为未知。',' is untrained. Its prediction is unknown.')).join('')));
     };worker.onerror=event=>{stopTraining();$('[data-training-status]').textContent=tr('训练失败：','Training failed: ')+event.message;};worker.postMessage(requested);}
     catch(error){stopTraining();$('[data-training-status]').textContent=error.message;}
   });

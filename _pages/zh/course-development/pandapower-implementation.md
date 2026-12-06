@@ -196,11 +196,11 @@ Notebook 内嵌模型源码，可以独立使用，包含依赖安装、DataFram
 ## 6. 从运行点生成 N-1 标签
 {: #security }
 
-N-1 筛查分别求解基准运行点及选定设备的单一退出工况。标签需要包含**供电状态**，不能只检查 `net.converged`。本例的教学定义是：
+N-1 筛查分别求解基准运行点及选定设备的单一退出工况。标签需要包含**供电状态**，不能只检查 `net.converged`。对全网供电且潮流收敛的工况，按以下教学限值判定。
 
-<div class="bf-equation" data-math="\mathrm{secure}=\mathrm{converged}\ \land\ \mathrm{all\ buses\ supplied}\ \land\ (0.95\leq|V|\leq1.05)\ \land\ (L_{line}\leq100\%)\ \land\ (\mathrm{VUF}\leq2\%\text{, if 3ph})"></div>
+<div class="bf-equation" data-math="\mathrm{secure}=(\forall i,\ 0.95\leq|V_i|\leq1.05)\ \land\ (L_{\max}\leq100\%)\ \land\ (\mathrm{VUF}_{\max}\leq2\%\text{, if 3ph})"></div>
 
-这些限值用于教学。静态筛查不评估保护、暂态稳定、谐波或孤岛控制。求解失败也应单独记录，不能据此直接证明物理不可行。
+这些限值用于教学。静态筛查不评估保护、暂态稳定、谐波或孤岛控制。已知有节点失供时，标签为 `secure=False`。若所有节点均连通，但潮流未收敛，则标签为未知（`secure=None`）。
 
 将以下代码放入编辑器。闭合联络线后存在替代供电路径，每个退出工况都从相同的基准开始：
 
@@ -210,7 +210,10 @@ N-1 筛查分别求解基准运行点及选定设备的单一退出工况。标�
 import pandas as pd
 base = dict(case, tie=True, trip12=False, trip23=False, trip13=False)
 rows = []
-for outage in (None, "trip12", "trip23", "trip13"):
+outages = [None, "trip12", "trip23"]
+if base["tie"]:
+    outages.append("trip13")
+for outage in outages:
     trial = dict(base)
     if outage:
         trial[outage] = True
@@ -221,7 +224,7 @@ for outage in (None, "trip12", "trip23", "trip13"):
         "unsupplied": solved.get("unsupplied", []),
         "min_v_pu": solved.get("min_voltage"),
         "max_loading_pct": solved.get("max_loading"),
-        "secure": solved.get("secure", False),
+        "secure": solved["secure"],
     })
     if solved["ok"]:
         result = solved

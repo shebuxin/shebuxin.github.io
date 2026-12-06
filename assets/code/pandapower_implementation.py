@@ -184,13 +184,14 @@ def solve(case=None):
     net = build_network(c)
     if len(supplied_buses(net)) == 1:
         # runpp_3ph cannot solve an empty set of supplied PQ buses in 3.2.1.
-        return dict(ok=False, mode=c["mode"], reason="island",
+        return dict(ok=False, mode=c["mode"], reason="island", secure=False,
                     message="No load bus is connected to the source.", unsupplied=[1, 2])
     try:
         run_network(net, c)
     except pp.LoadflowNotConverged as error:
+        unsupplied = sorted(set(map(int, net.bus.index)) - supplied_buses(net))
         return dict(ok=False, mode=c["mode"], reason="nonconvergence", message=str(error),
-                    unsupplied=sorted(set(map(int, net.bus.index))-supplied_buses(net)))
+                    unsupplied=unsupplied, secure=False if unsupplied else None)
     return collect_results(net, c)
 
 

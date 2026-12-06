@@ -164,7 +164,7 @@ A useful project workflow is to define the label and security criterion, generat
 
 </div>
 
-A graph-aware architecture is a useful structural choice; it does not automatically enforce Kirchhoff's laws or guarantee transfer to every topology. A later **physics-informed** objective may combine a data-fit term with a precisely defined AC residual and constraint terms. The variables, sign conventions, normalization, and relative weighting of those terms must be stated. This chapter trains only a supervised MLP.
+A graph-aware architecture is a useful structural choice; it does not automatically enforce Kirchhoff's laws or guarantee transfer to every topology. In module 6, the **physics-informed** objective combines a data-fit term with AC power-balance residuals. Voltage and current limits are checked after inference. The variables, sign conventions, normalization, and relative weighting of those terms must be stated. This chapter trains only a supervised MLP.
 
 <details markdown="1">
 <summary>Extension from the supplied slides: Neural ODE and GFM models</summary>

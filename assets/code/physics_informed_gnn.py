@@ -447,7 +447,7 @@ def train_model(options=None, progress=None):
     return dict(ok=True, weights=theta, config=c, history=history, validation=evaluate(validation, theta),
                 training_cases=n, labeled_cases=nlabel, training_groups=8, validation_groups=3,
                 failed_labels=training["failed"]+validation["failed"], parameter_count=sum(SIZES.values()),
-                trained=c["lambda"] > 0 or nlabel > 0)
+                trained=c["epochs"] > 0 and (c["lambda"] > 0 or nlabel > 0))
 
 
 def screen(parameters=None, models=None, include_reference=True, correct_physics=False):

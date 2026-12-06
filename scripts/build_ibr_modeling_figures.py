@@ -207,10 +207,10 @@ def curve(lang,name,case,keys,title,unit='pu',labels=None,increments=False):
 def hero(lang):
     d=Drawing('course-map',lang,tr(lang,'A learning path from physics to model judgment','从物理电路走向模型判断的学习路径'),w=520,h=485)
     d.text(30,47,'IBR / DYNAMICS',18,BLUE,weight=600)
-    d.line(85,147,445,147,color=INK,width=2)
+    for a,b in [(137,168),(221,323),(376,432)]:d.line(a,147,b,147,color=INK,width=2)
     d.rect(45,112,92,72,'#f0f5f7',BLUE);d.text(91,156,'VSC',24,BLUE,'middle',600)
     d.coil(168,147,53);d.text(194,110,'L₁',19,INK,'middle')
-    d.node(274,147);d.line(274,147,274,201);d.line(259,201,289,201,width=3);d.line(259,211,289,211,width=3);d.line(274,211,274,238);d.text(299,211,'C',19,TEAL)
+    d.node(274,147);d.line(274,147,274,201);d.line(259,201,289,201,width=3);d.line(259,211,289,211,width=3);d.line(274,211,274,226);d.line(262,226,286,226);d.line(266,231,282,231);d.line(270,236,278,236);d.text(299,211,'C',19,TEAL)
     d.coil(323,147,53);d.text(351,110,'L₂',19,INK,'middle');d.circle(454,147,22);d.text(454,155,'~',24,INK,'middle');d.text(454,200,tr(lang,'grid','电网'),16,MUTED,'middle')
     d.rect(31,280,140,112,'#f0f5f7',BLUE);d.rect(190,280,140,112,'#f0f6f3',TEAL);d.rect(349,280,140,112,'#fbf5ee',GOLD)
     for x,title,sub,c in [(101,'GFL',tr(lang,'follow the angle','跟踪电压角度'),BLUE),(260,'GFM',tr(lang,'form the voltage','建立电压与角度'),TEAL),(419,'HYBRID',tr(lang,'couple / switch','并联 / 模式切换'),GOLD)]:d.text(x,321,title,24,c,'middle',600);d.text(x,357,sub,16,MUTED,'middle')

@@ -62,14 +62,14 @@ def notebook():
                  'run_network(net, case)\ndisplay(net.res_bus)\n'),
             cell("markdown", "## 6. N-1 screen / 线路 N-1 筛查\n\n"
                  "Each trial starts from the same base. Supply and limits must be checked in addition to convergence. "
-                 "A fixed-PQ inverter cannot supply an isolated network without a modeled grid-forming source.\n"),
+                 "A known supply loss fails the screen. A connected case with a failed solve has an unknown security label (None).\n"),
             cell("code", 'base = dict(case, tie=True, trip12=False, trip23=False, trip13=False)\nrows = []\n'
-                 'for outage in (None, "trip12", "trip23", "trip13"):\n'
+                 'outages = [None, "trip12", "trip23"]\nif base["tie"]:\n    outages.append("trip13")\nfor outage in outages:\n'
                  '    trial = dict(base)\n    if outage:\n        trial[outage] = True\n'
                  '    solved = solve(trial)\n'
                  '    rows.append({"outage": outage or "base", "converged": solved["ok"],\n'
                  '                 "unsupplied": solved.get("unsupplied", []), "min_v_pu": solved.get("min_voltage"),\n'
-                 '                 "max_loading_pct": solved.get("max_loading"), "secure": solved.get("secure", False)})\n'
+                 '                 "max_loading_pct": solved.get("max_loading"), "secure": solved["secure"]})\n'
                  'display(pd.DataFrame(rows))\n'),
             cell("markdown", "## 7. Exercises / 练习\n\n"
                  "- Compare `nr` and `bfsw` on the balanced feeder.\n"
