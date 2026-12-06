@@ -76,13 +76,14 @@ He serves as Chair of the IEEE Task Force on [*Virtual Inertia Scheduling and Co
 ## Selected Publications
 {: #pub}
 
-For a complete list, see the [publications page](/publications/).
+For a complete list, see the [publications page](/publications/). An asterisk (\*) identifies a corresponding author.
 
 * **Buxin She**, Fangxing Li\*, Hantao Cui, Jinning Wang, Qiwei Zhang, Rui Bo, "[Virtual Inertia Scheduling (VIS) for Real-Time Economic Dispatch of IBR-Penetrated Power Systems](https://ieeexplore.ieee.org/abstract/document/10264213)", *IEEE Transactions on Sustainable Energy*, 2023, doi: 10.1109/TSTE.2023.3319307. -- ***[2026 IEEE PES Prize Paper Award](https://ieee-pes.org/news/just-announced-2026-ieee-power-energy-society-award-recipients/) + Popular Paper on TSTE***.
 * **Buxin She**, Fangxing Li\*, Jinning Wang, Hantao Cui, Xiaofei Wang, Rui Bo, "[Virtual Inertia Scheduling (VIS) for Microgrids with Static and Dynamic Security Constraints](https://ieeexplore.ieee.org/abstract/document/10729702)", *IEEE Transactions on Sustainable Energy*, 2024, doi: [10.1109/TSTE.2024.3481239](https://doi.org/10.1109/TSTE.2024.3481239). -- ***Popular Paper on TSTE***.
-* Junjie Yin, **Buxin She**, Jinning Wang, Fangxing Li, "[Encoding Frequency Dynamics into Economic Operation of IBR-Penetrated Power Systems: Quantification, Integration, and Validation](https://ieeexplore.ieee.org/document/11783485)", *IEEE Transactions on Smart Grid*, 2026, doi: [10.1109/TSG.2026.3752129](https://doi.org/10.1109/TSG.2026.3752129).
+* Junjie Yin, **Buxin She**\*, Jinning Wang, Fangxing Li\*, "[Encoding Frequency Dynamics into Economic Operation of IBR-Penetrated Power Systems: Quantification, Integration, and Validation](https://ieeexplore.ieee.org/document/11783485)", *IEEE Transactions on Smart Grid*, 2026, doi: [10.1109/TSG.2026.3752129](https://doi.org/10.1109/TSG.2026.3752129).
 * **Buxin She**, Fangxing Li\*, Hantao Cui, Hang Shuai, Oroghene Oboreh Snapps, Rui Bo, Nattapat Praisuwanna, Jingxin Wang, Leon M. Tolbert, "[Inverter PQ Control with Trajectory Tracking Capability for Microgrids Based on Physics-informed Reinforcement Learning](https://ieeexplore.ieee.org/abstract/document/10128154)", *IEEE Transactions on Smart Grid*, 2023, doi: 10.1109/TSG.2023.3277330. -- ***ESI Highly Cited Paper + Popular Paper on TSG***.
-* **Buxin She**, Brian Chen, Luanzheng Guo, Fangxing Li, "[PFAgent: A Tractable and Self-Evolving Power-Flow Agent for Interactive Grid Analysis](https://arxiv.org/abs/2604.10846)", arXiv preprint arXiv:2604.10846, 2026.
+* **Buxin She**\*, Brian Chen, Luanzheng Guo, Fangxing Li, "[PFAgent: A Tractable and Self-Evolving Power-Flow Agent for Interactive Grid Analysis](https://arxiv.org/abs/2604.10846)", arXiv preprint arXiv:2604.10846, 2026.
+  PFAgent runs power-flow studies from natural-language instructions, checks for voltage violations, and simulates individual line outages.
 
 ---
 
