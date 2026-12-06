@@ -324,7 +324,22 @@
     b+=t(400,590,w('分裂导线数改变每相参数；物理回路数改变支路并联关系。','Bundle count changes phase parameters; circuit count changes parallel branches.'),'ed-small');
     return{height:613,body:b};
   }
-  const handlers={overview,generation,'single-phase':singlePhase,'three-phase':threePhase,transformers,'per-unit':perUnit,'transformer-banks':banks,'exam-review':review,'line-conductor':lineConductor,'line-inductance':lineInductance,'line-capacitance':lineCapacitance,'line-bundles':lineBundles};
+  function lineTerminal(result, c) {
+    const {w, t, f} = c;
+    const m = result.metrics;
+    const circuit = piCircuit(c, {top: 95, R: m.resistance_ohm, X: m.reactance_ohm,
+      B: m.susceptance_ms, left: 'Vs', right: 'Vr'});
+    const readings = [
+      [145, w('短线路', 'Short line'), m.short_kv],
+      [400, w('标称 π', 'Nominal π'), m.nominal_pi_kv],
+      [655, w('分布参数', 'Distributed line'), m.distributed_kv]
+    ];
+    const values = readings.map(([x, label, voltage]) =>
+      t(x, 285, label, 'ed-label') + t(x, 312, f(voltage, 3) + ' kV')).join('');
+    return {height: 340, body: t(400, 30, w('空载标称 π 电路', 'Open-circuit nominal π model'), 'ed-heading')
+      + circuit + t(400, 252, w('同一送端电压下的受端线电压', 'Receiving line voltages at the same sending voltage'), 'ed-heading') + values};
+  }
+  const handlers={'line-terminal':lineTerminal,overview,generation,'single-phase':singlePhase,'three-phase':threePhase,transformers,'per-unit':perUnit,'transformer-banks':banks,'exam-review':review,'line-conductor':lineConductor,'line-inductance':lineInductance,'line-capacitance':lineCapacitance,'line-bundles':lineBundles};
   function powerFlowNetwork(r,c,solved=false,caption=null){
     const {w,f,t,line,path,arrow,node,component,complex}=c,p={tap12:1,shift12_deg:0,branch23:1,charging23_pu:0,shunt3_pu:0,...r.parameters},n=r.network;
     let b=t(400,28,w('三母线网络：端点、设备与参考方向','Three-bus network: terminals, devices and references'),'ed-heading');

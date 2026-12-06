@@ -4,8 +4,8 @@ ece685: true
 ece685_slides: true
 ece685_lab: true
 lang: zh
-title: "L22 · 输电线路参数 I"
-description: "区分材料面积、温度和回流几何，计算单根导线与整个回路的阻抗。"
+title: "L22 · 输电线路建模 I · 串联电阻与磁通"
+description: "从导线电阻和磁链建立串联支路，分析温度和间距对压降的影响。"
 lecture_id: L22
 permalink: /zh/teaching/ece685/l22-line-parameters-i/
 redirect_from:

@@ -4,8 +4,8 @@ ece685: true
 ece685_slides: true
 ece685_lab: true
 lang: zh
-title: "L23 · 输电线路参数 II"
-description: "计算实际互距和几何平均距离，复现换位线路的每相电感。"
+title: "L23 · 输电线路建模 II · 相间几何与串联电感"
+description: "从换位线路的 GMD 与 GMR 求取每相串联电感和电抗。"
 lecture_id: L23
 permalink: /zh/teaching/ece685/l23-line-parameters-ii/
 redirect_from:

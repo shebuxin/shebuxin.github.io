@@ -4,7 +4,7 @@ ece685: true
 lang: en
 title: "Power Systems Design"
 permalink: /teaching/ece685/
-description: "ECE 685 Power Systems Design: the complete lecture sequence with finalized slides, experiments, Python and practice."
+description: "A standalone lecture course in power systems design, from generation and AC circuits to transmission line modeling and power flow."
 redirect_from:
   - "/teaching/ece685/lecture-01/"
   - "/teaching/course-development/ece685/"

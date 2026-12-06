@@ -21,9 +21,9 @@
   <section class="teaching-course" aria-labelledby="ece685-course-title">
     <p class="teaching-course__meta">{% if teaching_zh %}堪萨斯州立大学{% else %}Kansas State University{% endif %}</p>
     <h3 id="ece685-course-title"><a href="{{ teaching_prefix | append: '/teaching/ece685/' | relative_url }}">ECE 685 — Power Systems Design</a></h3>
-    <p>{% if teaching_zh %}按照 lecture slides 学习发电规划、交流电路、变压器、输电线路与潮流分析。{% else %}Follow the lecture slides through generation planning, AC circuits, transformers, transmission lines, and power flow.{% endif %}</p>
+    <p>{% if teaching_zh %}通过独立讲次学习发电规划、交流电路、变压器、输电线路建模与潮流分析。{% else %}An interactive lecture course covering generation planning, AC circuits, transformers, transmission line modeling and power flow.{% endif %}</p>
     <ul class="teaching-course__modules">
-      <li><a href="{{ teaching_prefix | append: '/teaching/ece685/' | relative_url }}">{% if teaching_zh %}查看全部 {{ site.data.ece685.lectures.size }} 讲{% else %}Explore all {{ site.data.ece685.lectures.size }} lectures{% endif %}</a><span class="teaching-course__status">{% if teaching_zh %}课程框架{% else %}Course framework{% endif %}</span></li>
+      <li><a href="{{ teaching_prefix | append: '/teaching/ece685/' | relative_url }}">{% if teaching_zh %}查看全部 {{ site.data.ece685.lectures.size }} 讲{% else %}Explore all {{ site.data.ece685.lectures.size }} lectures{% endif %}</a><span class="teaching-course__status">{% if teaching_zh %}完整课程{% else %}Complete course{% endif %}</span></li>
     </ul>
   </section>
 

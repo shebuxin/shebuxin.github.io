@@ -53,9 +53,9 @@ class LectureShellTest(unittest.TestCase):
     def test_one_complete_navigation_and_release_states(self):
         ids = [lecture["id"] for lecture in MANIFEST["lectures"]]
         released = [lecture for lecture in MANIFEST["lectures"] if lecture["status"] == "live"]
-        self.assertEqual(len(ids), 31)
-        self.assertEqual(len(released), 28)
-        self.assertEqual(len(MANIFEST["groups"]), 10)
+        self.assertEqual(len(ids), 29)
+        self.assertEqual(len(released), len(ids))
+        self.assertEqual(len(MANIFEST["groups"]), 9)
         self.assertEqual(set(SLIDES), {lecture["id"] for lecture in released})
         for prefix in ("", "zh/"):
             course = SITE / prefix / "teaching/ece685"
@@ -72,6 +72,8 @@ class LectureShellTest(unittest.TestCase):
             overview = (course / "index.html").read_text()
             self.assertNotIn('course-python-runner.js', overview)
             self.assertNotIn('Lecture 01', overview)
+            for alias in ("l27-transmission-line-models-ii", "l28-transmission-line-models-iii"):
+                self.assertIn("/teaching/ece685/l26-transmission-line-models-i/", (course / alias / "index.html").read_text())
             for lecture in MANIFEST["lectures"]:
                 html = (course / lecture["slug"] / "index.html").read_text()
                 if lecture["status"] != "live":

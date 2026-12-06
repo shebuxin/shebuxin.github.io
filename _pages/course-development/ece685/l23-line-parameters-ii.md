@@ -4,8 +4,8 @@ ece685: true
 ece685_slides: true
 ece685_lab: true
 lang: en
-title: "L23 · Transmission-Line Parameters II"
-description: "Compute actual mutual distances and the geometric mean, then reproduce the transposed per-phase inductance."
+title: "L23 · Transmission Line Modeling II · Phase Geometry and Series Inductance"
+description: "Use transposition, GMD and GMR to calculate the series inductance and reactance of one phase."
 lecture_id: L23
 permalink: /teaching/ece685/l23-line-parameters-ii/
 redirect_from:

@@ -51,17 +51,10 @@
       }
     },
     {
-      "id": "line-parameters",
+      "id": "transmission-lines",
       "title": {
-        "en": "Transmission-line parameters",
-        "zh": "输电线路参数"
-      }
-    },
-    {
-      "id": "line-models",
-      "title": {
-        "en": "Transmission-line models",
-        "zh": "输电线路模型"
+        "en": "Transmission Line Modeling",
+        "zh": "输电线路建模"
       }
     },
     {
@@ -2903,10 +2896,10 @@
       "interactive_model": "transformer-network"
     },
     {
-      "group": "line-parameters",
+      "group": "transmission-lines",
       "summary": {
-        "en": "Separate material area, temperature and return geometry, then recover one-conductor and loop impedance.",
-        "zh": "区分材料面积、温度和回流几何，计算单根导线与整个回路的阻抗。"
+        "en": "Start the series branch with conductor resistance and flux linkage. Predict how temperature and spacing affect voltage drop.",
+        "zh": "从导线电阻和磁链建立串联支路，分析温度和间距对压降的影响。"
       },
       "lab_focus": {
         "en": "Conductor resistance and flux linkage",
@@ -2917,8 +2910,8 @@
       "id": "L22",
       "slug": "l22-line-parameters-i",
       "title": {
-        "en": "Transmission-Line Parameters I",
-        "zh": "输电线路参数 I"
+        "en": "Transmission Line Modeling I · Series Resistance and Magnetic Flux",
+        "zh": "输电线路建模 I · 串联电阻与磁通"
       },
       "source_directory": "L22_line_parameters_i",
       "source_file": "L22_line_parameters_i.pdf",
@@ -3074,10 +3067,10 @@
       "interactive_model": "line-conductor"
     },
     {
-      "group": "line-parameters",
+      "group": "transmission-lines",
       "summary": {
-        "en": "Compute actual mutual distances and the geometric mean, then reproduce the transposed per-phase inductance.",
-        "zh": "计算实际互距和几何平均距离，复现换位线路的每相电感。"
+        "en": "Use transposition, GMD and GMR to calculate the series inductance and reactance of one phase.",
+        "zh": "从换位线路的 GMD 与 GMR 求取每相串联电感和电抗。"
       },
       "lab_focus": {
         "en": "Three-phase GMD, GMR and transposition",
@@ -3088,8 +3081,8 @@
       "id": "L23",
       "slug": "l23-line-parameters-ii",
       "title": {
-        "en": "Transmission-Line Parameters II",
-        "zh": "输电线路参数 II"
+        "en": "Transmission Line Modeling II · Phase Geometry and Series Inductance",
+        "zh": "输电线路建模 II · 相间几何与串联电感"
       },
       "source_directory": "L23_line_parameters_ii",
       "source_file": "L23_line_parameters_ii.pdf",
@@ -3225,10 +3218,10 @@
       "interactive_model": "line-inductance"
     },
     {
-      "group": "line-parameters",
+      "group": "transmission-lines",
       "summary": {
-        "en": "Use physical radius to find capacitance, split a nominal π shunt and check phase current against three-phase reactive supply.",
-        "zh": "用实际半径计算电容，拆分标称 π 的并联电纳，并核对相电流与三相无功供给。"
+        "en": "Calculate phase capacitance from conductor geometry and place the resulting charging admittance at the terminals of a nominal π circuit.",
+        "zh": "从导线几何计算每相电容，把充电导纳分配到标称 π 电路两端。"
       },
       "lab_focus": {
         "en": "Capacitance and charging power",
@@ -3239,8 +3232,8 @@
       "id": "L24",
       "slug": "l24-line-parameters-iii",
       "title": {
-        "en": "Transmission-Line Parameters III",
-        "zh": "输电线路参数 III"
+        "en": "Transmission Line Modeling III · Capacitance and Shunt Charging",
+        "zh": "输电线路建模 III · 线路电容与并联充电"
       },
       "source_directory": "L24_line_parameters_iii",
       "source_file": "L24_line_parameters_iii.pdf",
@@ -3380,10 +3373,10 @@
       "interactive_model": "line-capacitance"
     },
     {
-      "group": "line-parameters",
+      "group": "transmission-lines",
       "summary": {
-        "en": "Prepare one phase GMD and two bundle self-distances, then calculate parameter rates, route totals and a per-unit line branch.",
-        "zh": "先确定共同的相间 GMD 与磁、电分裂自距离，再计算单位长度参数、全线总量和标幺线路支路。"
+        "en": "Combine bundle geometry, route length and system bases to build the branch used in the next lecture.",
+        "zh": "将分裂导线几何、线路长度和系统基准组合成下一讲使用的线路支路。"
       },
       "lab_focus": {
         "en": "One phase GMD, two bundle self-distances",
@@ -3394,8 +3387,8 @@
       "id": "L25",
       "slug": "l25-line-parameters-iv",
       "title": {
-        "en": "Transmission-Line Parameters IV",
-        "zh": "输电线路参数 IV"
+        "en": "Transmission Line Modeling IV · Bundles and the Per-Unit Branch",
+        "zh": "输电线路建模 IV · 分裂导线与标幺支路"
       },
       "source_directory": "L25_line_parameters_iv",
       "source_file": "L25_line_parameters_iv.pdf",
@@ -3567,38 +3560,38 @@
       "interactive_model": "line-bundles"
     },
     {
-      "group": "line-models",
+      "group": "transmission-lines",
       "summary": {
-        "en": "Construct the short-line model with declared terminal-current reference directions.",
-        "zh": "在明确的端口电流参考方向下建立短线路模型。"
+        "en": "Use one 500 kV line to compare three terminal models. Trace no-load voltage rise from the shunt charging path to the receiving bus.",
+        "zh": "在同一条 500 kV 线路上比较三种端口模型，沿并联充电支路解释空载受端电压升高。"
       },
       "lab_focus": {
-        "en": "Vary the short line's series impedance and receiving-end load to inspect terminal quantities.",
-        "zh": "调整短线路串联阻抗与受端负荷，观察端口量。"
+        "en": "Short, Nominal π and Distributed Lines",
+        "zh": "短线路、标称 π 与分布参数模型"
       },
-      "released": false,
-      "frozen_source": false,
+      "released": true,
+      "frozen_source": true,
       "id": "L26",
       "slug": "l26-transmission-line-models-i",
       "title": {
-        "en": "Transmission-Line Models I",
-        "zh": "输电线路模型 I"
+        "en": "Transmission Line Modeling V · Short, Nominal π and Distributed Lines",
+        "zh": "输电线路建模 V · 短线路、标称 π 与分布参数模型"
       },
       "source_directory": "L26_transmission_line_models_i",
-      "source_file": "L26_transmission_line_models_i.pdf",
-      "slide_count": 28,
+      "source_file": "L26_line_modeling_synthesis.pdf",
+      "slide_count": 32,
       "slide_outline": [
         {
           "slide": 1,
-          "title": "Lecture outline"
+          "title": "From three phases to one phase"
         },
         {
           "slide": 2,
-          "title": "Starting problem"
+          "title": "Terminal quantities"
         },
         {
           "slide": 3,
-          "title": "Physical line record"
+          "title": "Physical line parameters"
         },
         {
           "slide": 4,
@@ -3606,7 +3599,7 @@
         },
         {
           "slide": 5,
-          "title": "Short-line current"
+          "title": "Short-line phase circuit"
         },
         {
           "slide": 6,
@@ -3614,380 +3607,164 @@
         },
         {
           "slide": 7,
-          "title": "Short-line equations"
-        },
-        {
-          "slide": 8,
-          "title": "Three-phase conversion"
-        },
-        {
-          "slide": 9,
           "title": "Receiving complex power"
         },
         {
-          "slide": 10,
+          "slide": 8,
+          "title": "Short-line equations"
+        },
+        {
+          "slide": 9,
           "title": "Sending-end voltage"
         },
         {
-          "slide": 11,
+          "slide": 10,
           "title": "Voltage regulation"
         },
         {
+          "slide": 11,
+          "title": "Why retain a shunt path?"
+        },
+        {
           "slide": 12,
-          "title": "Sending-end power"
-        },
-        {
-          "slide": 13,
-          "title": "Example: complete input data"
-        },
-        {
-          "slide": 14,
-          "title": "Example: solution route"
-        },
-        {
-          "slide": 15,
-          "title": "Example: phase-voltage reference"
-        },
-        {
-          "slide": 16,
-          "title": "Example: receiving power"
-        },
-        {
-          "slide": 17,
-          "title": "Example: load current"
-        },
-        {
-          "slide": 18,
-          "title": "Example: route impedance"
-        },
-        {
-          "slide": 19,
-          "title": "Example: complex voltage drop"
-        },
-        {
-          "slide": 20,
-          "title": "Example: sending voltage"
-        },
-        {
-          "slide": 21,
-          "title": "Example: sending power"
-        },
-        {
-          "slide": 22,
-          "title": "Example: real-power efficiency"
-        },
-        {
-          "slide": 23,
-          "title": "Example: voltage regulation"
-        },
-        {
-          "slide": 24,
-          "title": "Example: checks"
-        },
-        {
-          "slide": 25,
-          "title": "Practice: model and calculation"
-        },
-        {
-          "slide": 26,
-          "title": "Practice: solution"
-        },
-        {
-          "slide": 27,
-          "title": "Summary"
-        },
-        {
-          "slide": 28,
-          "title": "Closing check"
-        }
-      ],
-      "status": "unreleased"
-    },
-    {
-      "group": "line-models",
-      "summary": {
-        "en": "Build the nominal-π circuit from series impedance and split shunt admittance.",
-        "zh": "利用串联阻抗与两端分配的并联导纳建立标称 π 型电路。"
-      },
-      "lab_focus": {
-        "en": "Compare nominal-π terminal results as line charging and load change.",
-        "zh": "改变线路充电与负荷，比较标称 π 模型的端口结果。"
-      },
-      "released": false,
-      "frozen_source": false,
-      "id": "L27",
-      "slug": "l27-transmission-line-models-ii",
-      "title": {
-        "en": "Transmission-Line Models II",
-        "zh": "输电线路模型 II"
-      },
-      "source_directory": "L27_transmission_line_models_ii",
-      "source_file": "L27_transmission_line_models_ii.pdf",
-      "slide_count": 30,
-      "slide_outline": [
-        {
-          "slide": 1,
-          "title": "Lecture outline"
-        },
-        {
-          "slide": 2,
-          "title": "Starting problem"
-        },
-        {
-          "slide": 3,
           "title": "Nominal-π circuit"
         },
         {
-          "slide": 4,
+          "slide": 13,
           "title": "Reference arrows"
         },
         {
-          "slide": 5,
-          "title": "Total shunt and terminal halves"
-        },
-        {
-          "slide": 6,
+          "slide": 14,
           "title": "Receiving shunt current"
         },
         {
-          "slide": 7,
+          "slide": 15,
           "title": "Series branch"
         },
         {
-          "slide": 8,
+          "slide": 16,
           "title": "Series KVL"
         },
         {
-          "slide": 9,
+          "slide": 17,
           "title": "Sending terminal"
         },
         {
-          "slide": 10,
+          "slide": 18,
           "title": "ABCD constants"
         },
         {
-          "slide": 11,
-          "title": "ABCD cascade"
+          "slide": 19,
+          "title": "Nominal-π ABCD constants"
         },
         {
-          "slide": 12,
-          "title": "Nominal- π ABCD constants"
-        },
-        {
-          "slide": 13,
+          "slide": 20,
           "title": "No-load voltage and regulation"
         },
         {
-          "slide": 14,
-          "title": "ABCD checks"
-        },
-        {
-          "slide": 15,
-          "title": "Example setup"
-        },
-        {
-          "slide": 16,
-          "title": "Example: solution route"
-        },
-        {
-          "slide": 17,
-          "title": "Example: receiving load current"
-        },
-        {
-          "slide": 18,
-          "title": "Example: receiving shunt current"
-        },
-        {
-          "slide": 19,
-          "title": "Example: series current"
-        },
-        {
-          "slide": 20,
-          "title": "Example: sending voltage"
-        },
-        {
           "slide": 21,
-          "title": "Example: sending current"
+          "title": "No-load rise in the nominal-pi model"
         },
         {
           "slide": 22,
-          "title": "Example: sending complex power"
-        },
-        {
-          "slide": 23,
-          "title": "Example: real-power balance"
-        },
-        {
-          "slide": 24,
-          "title": "Example: reactive-power balance"
-        },
-        {
-          "slide": 25,
-          "title": "Example: ABCD constants"
-        },
-        {
-          "slide": 26,
-          "title": "Example: cross-check"
-        },
-        {
-          "slide": 27,
-          "title": "Practice: model and calculation"
-        },
-        {
-          "slide": 28,
-          "title": "Practice: solution"
-        },
-        {
-          "slide": 29,
-          "title": "Summary"
-        },
-        {
-          "slide": 30,
-          "title": "Closing check"
-        }
-      ],
-      "status": "unreleased"
-    },
-    {
-      "group": "line-models",
-      "summary": {
-        "en": "Derive distributed long-line equations, propagation constants, and terminal relationships.",
-        "zh": "推导长线路分布参数方程、传播常数和端口关系。"
-      },
-      "lab_focus": {
-        "en": "Explore line length and loading while comparing distributed and lumped models.",
-        "zh": "调整线路长度与负载，比较分布参数和集中参数模型。"
-      },
-      "released": false,
-      "frozen_source": false,
-      "id": "L28",
-      "slug": "l28-transmission-line-models-iii",
-      "title": {
-        "en": "Transmission-Line Models III",
-        "zh": "输电线路模型 III"
-      },
-      "source_directory": "L28_transmission_line_models_iii",
-      "source_file": "L28_transmission_line_models_iii.pdf",
-      "slide_count": 29,
-      "slide_outline": [
-        {
-          "slide": 1,
-          "title": "Lecture outline"
-        },
-        {
-          "slide": 2,
-          "title": "Starting problem"
-        },
-        {
-          "slide": 3,
           "title": "Spatial coordinate"
         },
         {
-          "slide": 4,
-          "title": "Segment KVL"
-        },
-        {
-          "slide": 5,
-          "title": "Segment KCL"
-        },
-        {
-          "slide": 6,
-          "title": "Coupled first-order equations"
-        },
-        {
-          "slide": 7,
-          "title": "Propagation constant"
-        },
-        {
-          "slide": 8,
-          "title": "Characteristic impedance"
-        },
-        {
-          "slide": 9,
-          "title": "General spatial solution"
-        },
-        {
-          "slide": 10,
-          "title": "Apply receiving-end conditions"
-        },
-        {
-          "slide": 11,
-          "title": "Exact ABCD constants"
-        },
-        {
-          "slide": 12,
-          "title": "Shared physical data"
-        },
-        {
-          "slide": 13,
-          "title": "Exact equivalent-π"
-        },
-        {
-          "slide": 14,
-          "title": "Surge-impedance loading"
-        },
-        {
-          "slide": 15,
-          "title": "Example setup"
-        },
-        {
-          "slide": 16,
-          "title": "Example: solution route"
-        },
-        {
-          "slide": 17,
-          "title": "Example: total line data"
-        },
-        {
-          "slide": 18,
-          "title": "Example: propagation and impedance"
-        },
-        {
-          "slide": 19,
-          "title": "Example: exact ABCD constants"
-        },
-        {
-          "slide": 20,
-          "title": "Example: exact sending quantities"
-        },
-        {
-          "slide": 21,
-          "title": "Example: equivalent-pi parameters"
-        },
-        {
-          "slide": 22,
-          "title": "Example: nominal-pi solution"
-        },
-        {
           "slide": 23,
-          "title": "Example: short-line solution"
+          "title": "One distributed line slice"
         },
         {
           "slide": 24,
-          "title": "Example: output comparison"
+          "title": "Second-order line equations"
         },
         {
           "slide": 25,
-          "title": "Model selection"
+          "title": "Propagation constant"
         },
         {
           "slide": 26,
-          "title": "Practice: model and calculation"
+          "title": "Characteristic impedance"
         },
         {
           "slide": 27,
-          "title": "Practice: solution"
+          "title": "Exact ABCD constants"
         },
         {
           "slide": 28,
-          "title": "Summary"
+          "title": "Exact equivalent-π"
         },
         {
           "slide": 29,
-          "title": "Closing check"
+          "title": "When the exact pi becomes nominal pi"
+        },
+        {
+          "slide": 30,
+          "title": "Compare terminal maps on the same basis"
+        },
+        {
+          "slide": 31,
+          "title": "No-load voltage rise"
+        },
+        {
+          "slide": 32,
+          "title": "Model selection"
         }
       ],
-      "status": "unreleased"
+      "status": "live",
+      "lesson": "integrated",
+      "interactive_model": "line-terminal",
+      "slide_sources": [
+        {
+          "directory": "L26_transmission_line_models_i",
+          "file": "L26_transmission_line_models_i.pdf",
+          "pages": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            12,
+            13,
+            14,
+            16
+          ]
+        },
+        {
+          "directory": "L27_transmission_line_models_ii",
+          "file": "L27_transmission_line_models_ii.pdf",
+          "pages": [
+            4,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            14,
+            16,
+            19,
+            20
+          ]
+        },
+        {
+          "directory": "L28_transmission_line_models_iii",
+          "file": "L28_transmission_line_models_iii.pdf",
+          "pages": [
+            5,
+            6,
+            9,
+            11,
+            12,
+            15,
+            17,
+            18,
+            19,
+            22,
+            23
+          ]
+        }
+      ]
     },
     {
       "group": "power-flow",

@@ -50,17 +50,10 @@
       }
     },
     {
-      "id": "line-parameters",
+      "id": "transmission-lines",
       "title": {
-        "en": "Transmission-line parameters",
-        "zh": "输电线路参数"
-      }
-    },
-    {
-      "id": "line-models",
-      "title": {
-        "en": "Transmission-line models",
-        "zh": "输电线路模型"
+        "en": "Transmission Line Modeling",
+        "zh": "输电线路建模"
       }
     },
     {
@@ -328,11 +321,11 @@
       "frozen_source": true
     },
     "L22": {
-      "group": "line-parameters",
-      "title_zh": "输电线路参数 I",
+      "group": "transmission-lines",
+      "title_zh": "输电线路建模 I · 串联电阻与磁通",
       "summary": {
-        "en": "Separate material area, temperature and return geometry, then recover one-conductor and loop impedance.",
-        "zh": "区分材料面积、温度和回流几何，计算单根导线与整个回路的阻抗。"
+        "en": "Start the series branch with conductor resistance and flux linkage. Predict how temperature and spacing affect voltage drop.",
+        "zh": "从导线电阻和磁链建立串联支路，分析温度和间距对压降的影响。"
       },
       "lab_focus": {
         "en": "Conductor resistance and flux linkage",
@@ -341,14 +334,15 @@
       "released": true,
       "frozen_source": true,
       "lesson": "integrated",
-      "interactive_model": "line-conductor"
+      "interactive_model": "line-conductor",
+      "title_en": "Transmission Line Modeling I · Series Resistance and Magnetic Flux"
     },
     "L23": {
-      "group": "line-parameters",
-      "title_zh": "输电线路参数 II",
+      "group": "transmission-lines",
+      "title_zh": "输电线路建模 II · 相间几何与串联电感",
       "summary": {
-        "en": "Compute actual mutual distances and the geometric mean, then reproduce the transposed per-phase inductance.",
-        "zh": "计算实际互距和几何平均距离，复现换位线路的每相电感。"
+        "en": "Use transposition, GMD and GMR to calculate the series inductance and reactance of one phase.",
+        "zh": "从换位线路的 GMD 与 GMR 求取每相串联电感和电抗。"
       },
       "lab_focus": {
         "en": "Three-phase GMD, GMR and transposition",
@@ -357,14 +351,15 @@
       "released": true,
       "frozen_source": true,
       "lesson": "integrated",
-      "interactive_model": "line-inductance"
+      "interactive_model": "line-inductance",
+      "title_en": "Transmission Line Modeling II · Phase Geometry and Series Inductance"
     },
     "L24": {
-      "group": "line-parameters",
-      "title_zh": "输电线路参数 III",
+      "group": "transmission-lines",
+      "title_zh": "输电线路建模 III · 线路电容与并联充电",
       "summary": {
-        "en": "Use physical radius to find capacitance, split a nominal π shunt and check phase current against three-phase reactive supply.",
-        "zh": "用实际半径计算电容，拆分标称 π 的并联电纳，并核对相电流与三相无功供给。"
+        "en": "Calculate phase capacitance from conductor geometry and place the resulting charging admittance at the terminals of a nominal π circuit.",
+        "zh": "从导线几何计算每相电容，把充电导纳分配到标称 π 电路两端。"
       },
       "lab_focus": {
         "en": "Capacitance and charging power",
@@ -373,14 +368,15 @@
       "released": true,
       "frozen_source": true,
       "lesson": "integrated",
-      "interactive_model": "line-capacitance"
+      "interactive_model": "line-capacitance",
+      "title_en": "Transmission Line Modeling III · Capacitance and Shunt Charging"
     },
     "L25": {
-      "group": "line-parameters",
-      "title_zh": "输电线路参数 IV",
+      "group": "transmission-lines",
+      "title_zh": "输电线路建模 IV · 分裂导线与标幺支路",
       "summary": {
-        "en": "Prepare one phase GMD and two bundle self-distances, then calculate parameter rates, route totals and a per-unit line branch.",
-        "zh": "先确定共同的相间 GMD 与磁、电分裂自距离，再计算单位长度参数、全线总量和标幺线路支路。"
+        "en": "Combine bundle geometry, route length and system bases to build the branch used in the next lecture.",
+        "zh": "将分裂导线几何、线路长度和系统基准组合成下一讲使用的线路支路。"
       },
       "lab_focus": {
         "en": "One phase GMD, two bundle self-distances",
@@ -389,49 +385,8 @@
       "released": true,
       "frozen_source": true,
       "lesson": "integrated",
-      "interactive_model": "line-bundles"
-    },
-    "L26": {
-      "group": "line-models",
-      "title_zh": "输电线路模型 I",
-      "summary": {
-        "en": "Construct the short-line model with declared terminal-current reference directions.",
-        "zh": "在明确的端口电流参考方向下建立短线路模型。"
-      },
-      "lab_focus": {
-        "en": "Vary the short line's series impedance and receiving-end load to inspect terminal quantities.",
-        "zh": "调整短线路串联阻抗与受端负荷，观察端口量。"
-      },
-      "released": false,
-      "frozen_source": false
-    },
-    "L27": {
-      "group": "line-models",
-      "title_zh": "输电线路模型 II",
-      "summary": {
-        "en": "Build the nominal-π circuit from series impedance and split shunt admittance.",
-        "zh": "利用串联阻抗与两端分配的并联导纳建立标称 π 型电路。"
-      },
-      "lab_focus": {
-        "en": "Compare nominal-π terminal results as line charging and load change.",
-        "zh": "改变线路充电与负荷，比较标称 π 模型的端口结果。"
-      },
-      "released": false,
-      "frozen_source": false
-    },
-    "L28": {
-      "group": "line-models",
-      "title_zh": "输电线路模型 III",
-      "summary": {
-        "en": "Derive distributed long-line equations, propagation constants, and terminal relationships.",
-        "zh": "推导长线路分布参数方程、传播常数和端口关系。"
-      },
-      "lab_focus": {
-        "en": "Explore line length and loading while comparing distributed and lumped models.",
-        "zh": "调整线路长度与负载，比较分布参数和集中参数模型。"
-      },
-      "released": false,
-      "frozen_source": false
+      "interactive_model": "line-bundles",
+      "title_en": "Transmission Line Modeling IV · Bundles and the Per-Unit Branch"
     },
     "L32": {
       "group": "power-flow",
@@ -569,11 +524,87 @@
         "zh": "查看状态0、1、2，比较f与重建J。将epsilon收紧至1e−8，或把上限设为1，分别解释方程接受与PV能力。"
       },
       "title_zh": "潮流分析 VI"
+    },
+    "L26": {
+      "group": "transmission-lines",
+      "title_zh": "输电线路建模 V · 短线路、标称 π 与分布参数模型",
+      "summary": {
+        "en": "Use one 500 kV line to compare three terminal models. Trace no-load voltage rise from the shunt charging path to the receiving bus.",
+        "zh": "在同一条 500 kV 线路上比较三种端口模型，沿并联充电支路解释空载受端电压升高。"
+      },
+      "lab_focus": {
+        "en": "Short, Nominal π and Distributed Lines",
+        "zh": "短线路、标称 π 与分布参数模型"
+      },
+      "released": true,
+      "frozen_source": true,
+      "lesson": "integrated",
+      "interactive_model": "line-terminal",
+      "redirect_slugs": [
+        "l27-transmission-line-models-ii",
+        "l28-transmission-line-models-iii"
+      ],
+      "slide_sources": [
+        {
+          "directory": "L26_transmission_line_models_i",
+          "file": "L26_transmission_line_models_i.pdf",
+          "pages": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            12,
+            13,
+            14,
+            16
+          ]
+        },
+        {
+          "directory": "L27_transmission_line_models_ii",
+          "file": "L27_transmission_line_models_ii.pdf",
+          "pages": [
+            4,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            14,
+            16,
+            19,
+            20
+          ]
+        },
+        {
+          "directory": "L28_transmission_line_models_iii",
+          "file": "L28_transmission_line_models_iii.pdf",
+          "pages": [
+            5,
+            6,
+            9,
+            11,
+            12,
+            15,
+            17,
+            18,
+            19,
+            22,
+            23
+          ]
+        }
+      ],
+      "title_en": "Transmission Line Modeling V · Short, Nominal π and Distributed Lines"
     }
   },
   "excluded_lectures": [
     "L16",
     "L30",
-    "L41"
+    "L41",
+    "L27",
+    "L28",
+    "L38"
   ]
 }

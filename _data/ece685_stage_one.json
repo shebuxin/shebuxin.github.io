@@ -7967,6 +7967,329 @@
           "zh": "修正过程中的PQ幅值"
         }
       ]
+    },
+    {
+      "id": "line-terminal",
+      "number": 19,
+      "title": {
+        "en": "Short, Nominal π and Distributed Lines",
+        "zh": "短线路、标称 π 与分布参数模型"
+      },
+      "summary": {
+        "en": "Use one 500 kV line to compare three terminal models. Trace no-load voltage rise from the shunt charging path to the receiving bus.",
+        "zh": "在同一条 500 kV 线路上比较三种端口模型，沿并联充电支路解释空载受端电压升高。"
+      },
+      "sources": [
+        "L25",
+        "L26"
+      ],
+      "extension": [],
+      "opening": {
+        "en": "At open circuit the load current is zero. Why can the receiving bus sit above the sending voltage? Use the branch constructed in L25 and change only its length.",
+        "zh": "受端开路时负荷电流为零，为何受端电压可能高于送端？沿用 L25 的支路，每次只改变线路长度。"
+      },
+      "goals": [
+        {
+          "en": "Choose the series and shunt elements for each line representation.",
+          "zh": "判断各模型保留哪些串联和并联元件。"
+        },
+        {
+          "en": "Predict the open-circuit receiving voltage from the same physical line using series-only, nominal π and distributed models.",
+          "zh": "对同一条物理线路，分别用纯串联、标称 π 与分布参数模型预测空载受端电压。"
+        }
+      ],
+      "concepts": [
+        {
+          "title": {
+            "en": "From geometry to the two-port",
+            "zh": "从几何到二端口"
+          },
+          "formula": "Z=(R^\\prime+jX^\\prime)\\ell,\\qquad Y=jB^\\prime\\ell",
+          "body": {
+            "en": "Use one physical circuit and per-phase route totals. Multiply the per-kilometre rates by length. Convert shunt microsiemens to siemens before forming ZY.",
+            "zh": "以一条回路的每相量建模。将每千米参数乘以长度，并将微西门子换算为西门子，再求 ZY。"
+          }
+        },
+        {
+          "title": {
+            "en": "Short line and nominal π",
+            "zh": "短线路与标称 π"
+          },
+          "formula": "V_s=A V_r+B_{ABCD}I_r,\\quad Z=(R^\\prime+j\\omega L^\\prime)\\ell,\\quad Y=j\\omega C^\\prime\\ell",
+          "body": {
+            "en": "Use per-phase phasors, with receiving current directed into the load. The short-line circuit retains Z alone, giving A = 1. Place Y/2 at each end of Z for the nominal π. The sending voltage then has A = 1 + ZY/2 and the current coefficient is Z.",
+            "zh": "采用每相相量，受端电流指向负荷。短线路只计串联阻抗 Z，故 A = 1。标称 π 将 Y/2 分接在 Z 两端，得到 A = 1 + ZY/2，受端电流的系数为 Z。"
+          }
+        },
+        {
+          "title": {
+            "en": "A distributed line at open circuit",
+            "zh": "空载时的分布参数线路"
+          },
+          "formula": "A=\\cosh(\\sqrt{ZY}),\\qquad I_r=0\\ \\Rightarrow\\ |V_r|=|V_s|/|A|",
+          "body": {
+            "en": "For a uniform line the series impedance and shunt admittance act along the entire route. The first two terms of the expansion of cosh(√ZY) give 1 + ZY/2. At fixed sending voltage, line charging can raise the open-circuit receiving voltage. In a balanced system the same voltage ratio applies to line-to-line magnitudes.",
+            "zh": "均匀线路的串联阻抗与并联导纳沿全长分布。cosh(√ZY) 展开的前两项为 1 + ZY/2。送端电压固定时，充电效应可使空载受端电压升高。平衡三相系统的线电压幅值也服从同一比值。"
+          }
+        },
+        {
+          "title": {
+            "en": "Carry the branch into power flow",
+            "zh": "把线路支路接入潮流模型"
+          },
+          "formula": "y_s=1/Z,\\qquad y_{sh}=Y/2",
+          "body": {
+            "en": "For a nominal π branch, add the series admittance and one half-shunt at each bus diagonal of Ybus. Add −1/Z at the two off-diagonal positions. L32–L33 use this network to calculate bus injections.",
+            "zh": "标称 π 支路在两端母线的导纳矩阵对角元上各加串联导纳与半个并联导纳，两个非对角元各加 −1/Z。L32–L33 用这个网络计算母线注入功率。"
+          }
+        }
+      ],
+      "controls": [
+        {
+          "key": "length_km",
+          "label": {
+            "en": "Route length",
+            "zh": "线路长度"
+          },
+          "unit": "km",
+          "min": 0,
+          "max": 400,
+          "step": 0.001,
+          "type": "range",
+          "advanced": false
+        },
+        {
+          "key": "sending_kv",
+          "label": {
+            "en": "Sending voltage",
+            "zh": "送端线电压"
+          },
+          "unit": "kV",
+          "min": 200,
+          "max": 765,
+          "step": 1,
+          "type": "range",
+          "advanced": false
+        },
+        {
+          "key": "r_rate",
+          "label": {
+            "en": "Series resistance",
+            "zh": "串联电阻"
+          },
+          "unit": "Ω/km",
+          "min": 0,
+          "max": 0.1,
+          "step": 1e-05,
+          "type": "range",
+          "advanced": true
+        },
+        {
+          "key": "x_rate",
+          "label": {
+            "en": "Series reactance",
+            "zh": "串联电抗"
+          },
+          "unit": "Ω/km",
+          "min": 0.1,
+          "max": 0.7,
+          "step": 1e-05,
+          "type": "range",
+          "advanced": true
+        },
+        {
+          "key": "b_rate",
+          "label": {
+            "en": "Shunt susceptance",
+            "zh": "并联电纳"
+          },
+          "unit": "µS/km",
+          "min": 0,
+          "max": 8,
+          "step": 1e-05,
+          "type": "range",
+          "advanced": true
+        }
+      ],
+      "metrics": [
+        {
+          "key": "resistance_ohm",
+          "label": {
+            "en": "Route resistance",
+            "zh": "线路总电阻"
+          },
+          "unit": "Ω",
+          "digits": 4
+        },
+        {
+          "key": "reactance_ohm",
+          "label": {
+            "en": "Route reactance",
+            "zh": "线路总电抗"
+          },
+          "unit": "Ω",
+          "digits": 4
+        },
+        {
+          "key": "susceptance_ms",
+          "label": {
+            "en": "Route shunt susceptance",
+            "zh": "线路总并联电纳"
+          },
+          "unit": "mS",
+          "digits": 4
+        },
+        {
+          "key": "short_kv",
+          "label": {
+            "en": "Short line · no-load receiving voltage",
+            "zh": "短线路 · 空载受端电压"
+          },
+          "unit": "kV",
+          "digits": 3
+        },
+        {
+          "key": "nominal_pi_kv",
+          "label": {
+            "en": "Nominal π · no-load receiving voltage",
+            "zh": "标称 π · 空载受端电压"
+          },
+          "unit": "kV",
+          "digits": 3
+        },
+        {
+          "key": "distributed_kv",
+          "label": {
+            "en": "Distributed line · no-load receiving voltage",
+            "zh": "分布参数线路 · 空载受端电压"
+          },
+          "unit": "kV",
+          "digits": 3
+        }
+      ],
+      "given": {
+        "en": "L25 baseline rounded to R′ = 0.01722441 Ω/km, X′ = 0.37027005 Ω/km and B′ = 4.3695 µS/km. Length 128.74752 km, sending line voltage 500 kV, receiving current zero.",
+        "zh": "L25 基准取 R′ = 0.01722441 Ω/km、X′ = 0.37027005 Ω/km、B′ = 4.3695 µS/km。线路长 128.74752 km，送端线电压 500 kV，受端电流为零。"
+      },
+      "worked": [
+        {
+          "en": "Multiply each rate by 128.74752 km. The per-phase series impedance is approximately 2.218 + j47.671 Ω and the total shunt susceptance is 0.563 mS.",
+          "zh": "各单位长度参数乘以 128.74752 km，得到每相串联阻抗约 2.218 + j47.671 Ω，总并联电纳约 0.563 mS。"
+        },
+        {
+          "en": "With Ir = 0, divide the sending voltage magnitude by |A|. The series-only model gives 500.00 kV. The nominal π gives about 506.80 kV and the distributed model about 506.78 kV.",
+          "zh": "取 Ir = 0，将送端电压幅值除以 |A|。纯串联模型给出 500.00 kV，标称 π 约为 506.80 kV，分布参数模型约为 506.78 kV。"
+        }
+      ],
+      "practice": [
+        {
+          "key": "short_kv",
+          "label": {
+            "en": "Short-line receiving voltage",
+            "zh": "短线路受端电压"
+          },
+          "unit": "kV",
+          "tolerance": 0.02,
+          "hint": {
+            "en": "Set A = 1.",
+            "zh": "取 A = 1。"
+          }
+        },
+        {
+          "key": "nominal_pi_kv",
+          "label": {
+            "en": "Nominal π receiving voltage",
+            "zh": "标称 π 受端电压"
+          },
+          "unit": "kV",
+          "tolerance": 0.02,
+          "hint": {
+            "en": "Use A = 1 + ZY/2.",
+            "zh": "用 A = 1 + ZY/2。"
+          }
+        },
+        {
+          "key": "distributed_kv",
+          "label": {
+            "en": "Distributed-line receiving voltage",
+            "zh": "分布参数受端电压"
+          },
+          "unit": "kV",
+          "tolerance": 0.02,
+          "hint": {
+            "en": "Use the magnitude of cosh(√ZY).",
+            "zh": "用 cosh(√ZY) 的幅值。"
+          }
+        }
+      ],
+      "quiz": {
+        "question": {
+          "en": "Which term explains the no-load voltage rise here?",
+          "zh": "本例中什么因素解释了空载电压升高？"
+        },
+        "choices": [
+          {
+            "value": "0",
+            "label": {
+              "en": "Receiving load current",
+              "zh": "受端负荷电流"
+            }
+          },
+          {
+            "value": "1",
+            "label": {
+              "en": "Charging current through series impedance",
+              "zh": "充电电流通过串联阻抗"
+            }
+          },
+          {
+            "value": "2",
+            "label": {
+              "en": "A change of MVA base",
+              "zh": "改变基准容量"
+            }
+          }
+        ],
+        "correct": "1",
+        "feedback": [
+          {
+            "en": "The receiving port is open.",
+            "zh": "受端端口开路。"
+          },
+          {
+            "en": "Correct. The line capacitance still draws current.",
+            "zh": "正确。线路电容仍有充电电流。"
+          },
+          {
+            "en": "These voltages are in physical units.",
+            "zh": "此处电压均以实际单位表示。"
+          }
+        ]
+      },
+      "challenge": {
+        "en": "Vary route length at fixed sending voltage. Explain why the short-line result stays flat and why the nominal π and distributed predictions separate as length increases.",
+        "zh": "保持送端电压，改变线路长度。解释短线路曲线为何保持水平，以及标称 π 与分布参数结果为何随长度增加逐渐分离。"
+      },
+      "limits": {
+        "en": "Balanced sinusoidal steady state, uniform line, fixed sending voltage, open receiving port and zero shunt conductance. Compare the three models at the same frequency and length.",
+        "zh": "采用平衡正弦稳态、均匀线路、固定送端电压、受端开路，并忽略并联电导。在相同频率与线路长度下比较三种模型。"
+      },
+      "code_key": "length_km",
+      "code_values": [
+        50,
+        128.74752,
+        250
+      ],
+      "plot_titles": [
+        {
+          "en": "Open-circuit receiving voltage versus length",
+          "zh": "空载受端电压与线路长度"
+        },
+        {
+          "en": "Approximation error relative to the distributed line",
+          "zh": "相对于分布参数模型的电压偏差"
+        }
+      ]
     }
   ]
 }

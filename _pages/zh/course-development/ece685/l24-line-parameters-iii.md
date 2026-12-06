@@ -4,8 +4,8 @@ ece685: true
 ece685_slides: true
 ece685_lab: true
 lang: zh
-title: "L24 · 输电线路参数 III"
-description: "用实际半径计算电容，拆分标称 π 的并联电纳，并核对相电流与三相无功供给。"
+title: "L24 · 输电线路建模 III · 线路电容与并联充电"
+description: "从导线几何计算每相电容，把充电导纳分配到标称 π 电路两端。"
 lecture_id: L24
 permalink: /zh/teaching/ece685/l24-line-parameters-iii/
 redirect_from:

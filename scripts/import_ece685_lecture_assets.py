@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 from PIL import Image
-from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -35,16 +35,25 @@ def main():
             continue
         if args.lecture and lecture['id'] not in args.lecture:
             continue
-        source = args.package / "01_lectures" / lecture["source_directory"] / lecture["source_file"]
-        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        source_root = args.package / "01_lectures"
         folder = ROOT / "assets/slides/ece685" / lecture["id"].lower()
         folder.mkdir(parents=True, exist_ok=True)
-        destination = folder / source.name
-        shutil.copyfile(source, destination)
-        reader = PdfReader(source)
+        destination = folder / lecture["source_file"]
+        if lecture.get("slide_sources"):
+            writer = PdfWriter()
+            for item in lecture["slide_sources"]:
+                reader = PdfReader(source_root / item["directory"] / item["file"])
+                for number in item["pages"]:
+                    writer.add_page(reader.pages[number - 1])
+            writer.add_metadata({"/Title": lecture["title"]["en"]})
+            writer.write(destination)
+        else:
+            shutil.copyfile(source_root / lecture["source_directory"] / lecture["source_file"], destination)
+        digest = hashlib.sha256(destination.read_bytes()).hexdigest()
+        reader = PdfReader(destination)
         pages = []
         with tempfile.TemporaryDirectory(prefix="ece685-slides-") as temp:
-            subprocess.run(["pdftoppm", "-png", "-scale-to", str(args.width), str(source), str(Path(temp) / "page")], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+            subprocess.run(["pdftoppm", "-png", "-scale-to", str(args.width), str(destination), str(Path(temp) / "page")], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
             rendered = sorted(Path(temp).glob("page-*.png"), key=lambda p: int(p.stem.split("-")[-1]))
             if len(rendered) != len(reader.pages):
                 raise ValueError(f"Page-count mismatch for {lecture['id']}")
@@ -67,6 +76,8 @@ def main():
                                   "first_page": pages[0]["src"],
                                   "pages_json": "/" + str(text_path.relative_to(ROOT)),
                                   "source": f"01_lectures/{lecture['source_directory']}/{lecture['source_file']}"}
+        if lecture.get("slide_sources"):
+            result[lecture["id"]]["source"] = lecture["slide_sources"]
         print(f"{lecture['id']}: {len(pages)} pages copied and rendered", flush=True)
     metadata_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
 

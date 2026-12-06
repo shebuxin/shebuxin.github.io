@@ -4,8 +4,8 @@ ece685: true
 ece685_slides: true
 ece685_lab: true
 lang: en
-title: "L24 · Transmission-Line Parameters III"
-description: "Use physical radius to find capacitance, split a nominal π shunt and check phase current against three-phase reactive supply."
+title: "L24 · Transmission Line Modeling III · Capacitance and Shunt Charging"
+description: "Calculate phase capacitance from conductor geometry and place the resulting charging admittance at the terminals of a nominal π circuit."
 lecture_id: L24
 permalink: /teaching/ece685/l24-line-parameters-iii/
 redirect_from:

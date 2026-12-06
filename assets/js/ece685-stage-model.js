@@ -19,6 +19,7 @@
     'power-flow-gs':{sweep:1,load_p_mw:90,load_q_mvar:30,pg2_mw:55,v2_mag:1.01,qmin_mvar:-25,qmax_mvar:50,v3_start:1,start_angle_deg:0,order:0,enforce_limits:1,tolerance_exp:-8,max_sweeps:100},
     'power-flow-nr':{scalar_start:1.5,iteration:0,theta2_deg:0,theta3_deg:0,v3_mag:1},
     'power-flow-nr-worked':{step:2,max_steps:100,tolerance_exp:-3,theta2_deg:0,theta3_deg:0,v3_mag:1},
+    'line-terminal':{length_km:128.74752,sending_kv:500,r_rate:.01722441,x_rate:.37027005,b_rate:4.3695},
   };
   Object.values(defaults).forEach(Object.freeze);Object.freeze(defaults);
   const rad=x=>x*Math.PI/180, wrap=x=>((x+180)%360+360)%360-180;
@@ -76,6 +77,45 @@
       plots:[plot(voltages,{'Capacitive supply QC':voltages.map(V=>B*V*V/1000)},'line voltage / kV','Mvar'),plot(radii,{'Phase-to-neutral capacitance':radii.map(r=>2*Math.PI*8.8541878e-12*p.epsilon_r/Math.log(geometry.gmd_m/(r/1000))*1e12)},'physical radius / mm','nF/km')]};
   }
   function bundleSelf(radius,d,n){return n===1?radius:n===2?Math.sqrt(radius*d):n===3?Math.cbrt(radius*d*d):(Math.SQRT2*radius*d**3)**.25;}
+  // At open circuit Ir = 0, hence Vr = Vs/A. The route totals Z and Y
+  // enter A through their product, also for identical parallel circuits.
+  function openCircuitVoltages(resistance, reactance, susceptance, sendingKV) {
+    const product = {re: -reactance * susceptance, im: resistance * susceptance};
+    const nominalA = Math.hypot(1 + product.re / 2, product.im / 2);
+    // Principal square root of ZY. ZY lies in the upper half-plane.
+    const magnitude = Math.hypot(product.re, product.im);
+    const imag = Math.sqrt((magnitude - product.re) / 2);
+    const real = imag === 0 ? 0 : product.im / (2 * imag);
+    const exactA = Math.hypot(Math.cosh(real) * Math.cos(imag),
+                              Math.sinh(real) * Math.sin(imag));
+    return {short_kv: sendingKV, nominal_pi_kv: sendingKV / nominalA,
+            distributed_kv: sendingKV / exactA};
+  }
+  function lineTerminal(p) {
+    positive(p, ['sending_kv']);
+    nonnegative(p, ['length_km', 'r_rate', 'x_rate', 'b_rate']);
+    function atLength(km) {
+      return openCircuitVoltages(p.r_rate * km, p.x_rate * km, p.b_rate * km / 1e6, p.sending_kv);
+    }
+    const voltages = atLength(p.length_km);
+    const lengths = Array.from({length: 41}, (_, i) => i * 10);
+    const sweep = lengths.map(atLength);
+    const voltagePlot = plot(lengths, {
+      'Short line': sweep.map(v => v.short_kv),
+      'Nominal π': sweep.map(v => v.nominal_pi_kv),
+      'Distributed line': sweep.map(v => v.distributed_kv)
+    }, 'km', 'kV');
+    voltagePlot.zero_base = false;
+    return {
+      metrics: {...voltages, resistance_ohm: p.r_rate * p.length_km,
+        reactance_ohm: p.x_rate * p.length_km, susceptance_ms: p.b_rate * p.length_km / 1000},
+      checks: {zero_length_voltage_error: atLength(0).distributed_kv - p.sending_kv},
+      plots: [voltagePlot, plot(lengths, {
+        'Short minus distributed': sweep.map(v => v.short_kv - v.distributed_kv),
+        'Nominal π minus distributed': sweep.map(v => v.nominal_pi_kv - v.distributed_kv)
+      }, 'km', 'kV')]
+    };
+  }
   function lineBundles(p){
     positive(p,['gmr_mm','radius_mm','bundle_spacing_m','voltage_ll_kv','voltage_base_kv','s_base_mva']);nonnegative(p,['resistance_sub_ohm_km']);
     if(!Number.isInteger(p.bundle_count)||p.bundle_count<1||p.bundle_count>4)throw Error('bundle_count must be an integer from 1 to 4');
@@ -362,6 +402,7 @@
       plots:[plot(x,{Va:vwave[0],Vb:vwave[1],Vc:vwave[2]},'ms','V'),plot(x,{Ia:iwave[0],Ib:iwave[1],Ic:iwave[2]},'ms','A')]};
   }
   const handlers={
+    'line-terminal':lineTerminal,
     'power-flow-nr-worked':powerFlowNRWorked,
     'power-flow-nr':powerFlowNR,
     'power-flow-gs':powerFlowGS,

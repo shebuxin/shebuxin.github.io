@@ -4,8 +4,8 @@ ece685: true
 ece685_slides: true
 ece685_lab: true
 lang: en
-title: "L22 · Transmission-Line Parameters I"
-description: "Separate material area, temperature and return geometry, then recover one-conductor and loop impedance."
+title: "L22 · Transmission Line Modeling I · Series Resistance and Magnetic Flux"
+description: "Start the series branch with conductor resistance and flux linkage. Predict how temperature and spacing affect voltage drop."
 lecture_id: L22
 permalink: /teaching/ece685/l22-line-parameters-i/
 redirect_from:

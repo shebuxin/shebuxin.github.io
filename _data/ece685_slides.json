@@ -278,5 +278,66 @@
     "first_page": "/assets/slides/ece685/l37/page-001.webp",
     "pages_json": "/assets/slides/ece685/l37/pages.json",
     "source": "01_lectures/L37_power_flow_vi/L37_power_flow_vi.pdf"
+  },
+  "L26": {
+    "pdf": "/assets/slides/ece685/l26/L26_line_modeling_synthesis.pdf",
+    "sha256": "b6ab8a24aa4dd1bcfdc66053a4d6751a318326efbbf7feaee5bdb4c398f5911b",
+    "page_count": 32,
+    "width": 1600,
+    "height": 901,
+    "first_page": "/assets/slides/ece685/l26/page-001.webp",
+    "pages_json": "/assets/slides/ece685/l26/pages.json",
+    "source": [
+      {
+        "directory": "L26_transmission_line_models_i",
+        "file": "L26_transmission_line_models_i.pdf",
+        "pages": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          13,
+          14,
+          16
+        ]
+      },
+      {
+        "directory": "L27_transmission_line_models_ii",
+        "file": "L27_transmission_line_models_ii.pdf",
+        "pages": [
+          4,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          14,
+          16,
+          19,
+          20
+        ]
+      },
+      {
+        "directory": "L28_transmission_line_models_iii",
+        "file": "L28_transmission_line_models_iii.pdf",
+        "pages": [
+          5,
+          6,
+          9,
+          11,
+          12,
+          15,
+          17,
+          18,
+          19,
+          22,
+          23
+        ]
+      }
+    ]
   }
 }

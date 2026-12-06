@@ -320,5 +320,17 @@
       "en": "Newton power flow: the complete worked iteration",
       "zh": "Newton 潮流：完整迭代算例"
     }
+  },
+  "L26": {
+    "concept_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "focus": {
+      "en": "Short, Nominal π and Distributed Lines",
+      "zh": "短线路、标称 π 与分布参数模型"
+    }
   }
 }

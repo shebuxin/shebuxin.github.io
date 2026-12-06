@@ -50,6 +50,7 @@ DEFAULTS = {
     'power-flow-gs': dict(sweep=1,load_p_mw=90,load_q_mvar=30,pg2_mw=55,v2_mag=1.01,qmin_mvar=-25,qmax_mvar=50,v3_start=1,start_angle_deg=0,order=0,enforce_limits=1,tolerance_exp=-8,max_sweeps=100),
     'power-flow-nr':dict(scalar_start=1.5,iteration=0,theta2_deg=0,theta3_deg=0,v3_mag=1),
     'power-flow-nr-worked':dict(step=2,max_steps=100,tolerance_exp=-3,theta2_deg=0,theta3_deg=0,v3_mag=1),
+    'line-terminal': dict(length_km=128.74752, sending_kv=500, r_rate=.01722441, x_rate=.37027005, b_rate=4.3695),
 }
 
 
@@ -196,6 +197,38 @@ def bundle_self(radius, spacing, count):
     if count == 3:
         return (radius*spacing**2)**(1/3)
     return (math.sqrt(2)*radius*spacing**3)**.25
+
+
+def open_circuit_voltages(resistance, reactance, susceptance, sending_kv):
+    """Receiving line voltage at Ir=0, for the same sending line voltage."""
+    product = complex(resistance, reactance) * complex(0, susceptance)
+    nominal_a = 1 + product / 2
+    distributed_a = cmath.cosh(cmath.sqrt(product))
+    return dict(short_kv=sending_kv, nominal_pi_kv=sending_kv / abs(nominal_a),
+                distributed_kv=sending_kv / abs(distributed_a))
+
+
+def line_terminal(p):
+    positive(p, 'sending_kv')
+    nonnegative(p, 'length_km', 'r_rate', 'x_rate', 'b_rate')
+
+    def at_length(km):
+        return open_circuit_voltages(p['r_rate'] * km, p['x_rate'] * km,
+                                     p['b_rate'] * km / 1e6, p['sending_kv'])
+
+    km = p['length_km']
+    metrics = dict(**at_length(km), resistance_ohm=p['r_rate'] * km,
+                   reactance_ohm=p['x_rate'] * km, susceptance_ms=p['b_rate'] * km / 1000)
+    lengths = list(range(0, 401, 10))
+    sweep = [at_length(length) for length in lengths]
+    voltages = plot(lengths, {'Short line': [v['short_kv'] for v in sweep],
+                              'Nominal π': [v['nominal_pi_kv'] for v in sweep],
+                              'Distributed line': [v['distributed_kv'] for v in sweep]}, 'km', 'kV')
+    voltages['zero_base'] = False
+    errors = plot(lengths, {'Short minus distributed': [v['short_kv'] - v['distributed_kv'] for v in sweep],
+                            'Nominal π minus distributed': [v['nominal_pi_kv'] - v['distributed_kv'] for v in sweep]}, 'km', 'kV')
+    return dict(metrics=metrics, plots=[voltages, errors],
+                checks=dict(zero_length_voltage_error=at_length(0)['distributed_kv'] - p['sending_kv']))
 
 
 def line_bundles(p):
@@ -805,7 +838,8 @@ def power_flow_nr_worked(p):
     r['plots']=[plot(xs,{'Max original residual':ext([math.log10(max(h['norm'],1e-16)) for h in history]),'Tolerance':[p['tolerance_exp'] for _ in xs]},'completed corrections','log10 residual / pu'),plot(xs,{'Bus 3 magnitude':ext([h['voltages'][2]['rms'] for h in history])},'completed corrections','pu')];r['plots'][1]['zero_base']=False
     return r
 
-HANDLERS = dict(overview=overview,generation=generation,transformers=transformers)
+HANDLERS = {'line-terminal': line_terminal}
+HANDLERS.update(overview=overview,generation=generation,transformers=transformers)
 HANDLERS.update({'power-flow-nr-worked':power_flow_nr_worked})
 HANDLERS.update({'power-flow-nr':power_flow_nr})
 HANDLERS.update({'power-flow-gs':power_flow_gs})

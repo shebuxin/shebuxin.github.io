@@ -85,7 +85,7 @@ def main():
     lectures = []
     for folder in sorted(source.iterdir()):
         deck = folder / (folder.name + ".tex")
-        if not folder.is_dir() or not deck.is_file():
+        if not re.match(r"^L\d+[a-z]?_", folder.name) or not folder.is_dir() or not deck.is_file():
             continue
         match = re.fullmatch(r"(L\d+[a-z]?)_(.+)", folder.name)
         if not match:
@@ -93,13 +93,27 @@ def main():
         lecture_id = match[1]
         if lecture_id in topics.get("excluded_lectures", []):
             continue
+        if any(word in folder.name for word in ("_exam", "_review")):
+            continue
         if lecture_id not in topics["lectures"]:
             raise ValueError(f"Add a translation and topic for {lecture_id} before importing")
         title, count, outline = extract(deck)
         lecture = dict(topics["lectures"][lecture_id])
+        title = lecture.pop("title_en", title)
+        filename = folder.name + ".pdf"
+        if lecture.get("slide_sources"):
+            from pypdf import PdfReader
+            filename = lecture_id + "_line_modeling_synthesis.pdf"
+            outline = []
+            for item in lecture["slide_sources"]:
+                pages = PdfReader(source / item["directory"] / item["file"]).pages
+                for number in item["pages"]:
+                    heading = pages[number - 1].extract_text().splitlines()[0].replace("T erminal", "Terminal").replace("𝜋", "π")
+                    outline.append({"slide": len(outline) + 1, "title": heading})
+            count = len(outline)
         lecture.update(id=lecture_id, slug=folder.name.lower().replace("_", "-"),
                        title={"en": title, "zh": lecture.pop("title_zh")},
-                       source_directory=folder.name, source_file=folder.name + ".pdf",
+                       source_directory=folder.name, source_file=filename,
                        slide_count=count, slide_outline=outline,
                        status="live" if lecture.get("released") else "unreleased")
         lectures.append(lecture)
@@ -132,6 +146,9 @@ def main():
                 front.append("ece685_lab: true")
             front.extend(["redirect_from:",
                           f"  - {prefix}/teaching/course-development/ece685/{lecture['slug']}/"])
+            for alias in lecture.get("redirect_slugs", []):
+                front.extend([f"  - {prefix}/teaching/ece685/{alias}/",
+                              f"  - {prefix}/teaching/course-development/ece685/{alias}/"])
             if lecture["id"] in LEGACY_MODELS:
                 model = LEGACY_MODELS[lecture["id"]]
                 front.extend([

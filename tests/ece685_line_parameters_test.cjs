@@ -63,3 +63,19 @@ test('Python agrees with the browser model for every bundle and non-horizontal g
   function compare(a,b){if(typeof a==='number')near(a,b);else if(Array.isArray(a)){assert.equal(a.length,b.length);a.forEach((x,i)=>compare(x,b[i]));}else if(a&&typeof a==='object'){assert.deepEqual(Object.keys(a).sort(),Object.keys(b).sort());for(const key of Object.keys(a))compare(a[key],b[key]);}else assert.equal(a,b);}
   cases.forEach((p,i)=>{const {module,...inputs}=p;const r=model.solve(module,inputs);compare(r,results[i]);for(const lang of ['en','zh'])assert.doesNotMatch(diagrams.render(p.module,r,lang).markup,/NaN|Infinity|undefined/);});
 });
+
+test('L26 terminal voltages agree with the lossless analytical solution and open-circuit limits', () => {
+  const length_km = 250, x_rate = .4, b_rate = 4, sending_kv = 500;
+  const solve = changes => model.solve('line-terminal', {
+    length_km, x_rate, b_rate, sending_kv, r_rate: 0, ...changes
+  }).metrics;
+  const actual = solve({});
+  const electricalLength = length_km * Math.sqrt(x_rate * b_rate / 1e6);
+  near(actual.short_kv, sending_kv);
+  near(actual.nominal_pi_kv, sending_kv / (1 - electricalLength ** 2 / 2));
+  near(actual.distributed_kv, sending_kv / Math.cos(electricalLength));
+  for (const changes of [{length_km: 0}, {b_rate: 0}]) {
+    near(solve(changes).distributed_kv, sending_kv);
+    near(solve(changes).nominal_pi_kv, sending_kv);
+  }
+});
