@@ -1,11 +1,11 @@
 {
   "title": {
     "zh": "ECE 685 · 电力系统设计",
-    "en": "ECE 685 · Power Systems Design"
+    "en": "ECE 685 · Power System Design"
   },
   "summary": {
     "zh": "电力系统设计课程的知识教学：理解概念、预测变化、调整模型、修改代码，再独立核对结果。",
-    "en": "Power Systems Design lessons: understand concepts, predict changes, adjust models, edit code, then verify independently."
+    "en": "Power System Design lessons: understand concepts, predict changes, adjust models, edit code, then verify independently."
   },
   "modules": [
     {

@@ -1,5 +1,5 @@
 <aside class="ece-sidebar">
-  <a class="ece-brand" href="{{ ece_path | relative_url }}"><span class="ece-brand__code">ECE <strong>685</strong></span><span>Power Systems Design</span></a>
+  <a class="ece-brand" href="{{ ece_path | relative_url }}"><span class="ece-brand__code">ECE <strong>685</strong></span><span>Power System Design</span></a>
   <div class="ece-progress">
     <div><span>{% if ece_lang == 'zh' %}讲义阅读进度{% else %}Lecture reading progress{% endif %}</span><strong data-progress-label>0 / {{ site.data.ece685.lectures.size }}</strong></div>
     <progress data-progress value="0" max="{{ site.data.ece685.lectures.size }}" aria-label="{% if ece_lang == 'zh' %}已读讲义{% else %}Reviewed lectures{% endif %}"></progress>

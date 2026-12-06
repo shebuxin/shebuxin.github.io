@@ -2,7 +2,7 @@
 {% assign first_lecture = site.data.ece685.lectures | first %}
 <section class="ece-hero" aria-label="{% if ece_lang == 'zh' %}课程概况{% else %}Course at a glance{% endif %}">
   <div class="ece-hero__copy">
-    <h2>{% if ece_lang == 'zh' %}电力系统交互学习工作台{% else %}Interactive Learning Workspace for Power System{% endif %}</h2>
+    <h2>{% if ece_lang == 'zh' %}电力系统交互学习工作台{% else %}Interactive Learning Workspace for Power Systems{% endif %}</h2>
     <p>{% if ece_lang == 'zh' %}阅读课件，调节电路参数观察电压和功率的变化，再用 Python 和课后练习核对计算。{% else %}Read the slides, change circuit parameters to see how voltage and power respond, and check your calculations with Python and practice problems.{% endif %}</p>
     <div class="ece-hero__actions">
       <a class="ece-button" href="{{ ece_path | append: first_lecture.slug | append: '/' | relative_url }}">{% if ece_lang == 'zh' %}从第 {{ first_lecture.course_number }} 讲开始{% else %}Start with Lecture {{ first_lecture.course_number }}{% endif %}</a>

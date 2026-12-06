@@ -85,7 +85,10 @@ class LectureShellTest(unittest.TestCase):
                     self.assertFalse([name for name, count in page.id_counts.items() if count > 1])
             overview = (course / "index.html").read_text()
             self.assertNotIn('course-python-runner.js', overview)
-            self.assertIn("电力系统交互学习工作台" if prefix else "Interactive Learning Workspace for Power System", overview)
+            workspace = "电力系统交互学习工作台" if prefix else "Interactive Learning Workspace for Power Systems"
+            self.assertIn(f"<h2>{workspace}</h2>", overview)
+            if not prefix:
+                self.assertIn('<h1 id="ece-page-title">Power System Design</h1>', overview)
             self.assertIn('aria-labelledby="ece-feeder-title"', overview)
             self.assertNotIn('One lecture. One learning workspace.', overview)
             for alias in ("l27-transmission-line-models-ii", "l28-transmission-line-models-iii"):
