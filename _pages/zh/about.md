@@ -26,8 +26,6 @@ author_profile: true
 
 他担任 IEEE *Virtual Inertia Scheduling and Control for IBR-Dominant Power Systems* [任务组](https://cmte.ieee.org/pes-visc/)主席，并担任 ESIG 大型负荷任务组建模需求与数据采集分组负责人。他还担任 IEEE PES 教育委员会专家，参与推出了 [*Artificial Intelligence for Power and Energy Systems*](https://iln.ieee.org/public/contentdetails.aspx?id=48A92EF8188E4D2E8331E1381CAF98E7) 系列课程。
 
-他现任 [*IEEE Data Descriptions*](https://www.ieee-data.org/)、[*Unconventional Resources*](https://www.sciencedirect.com/journal/unconventional-resources) 和 [*Chinese Journal of Electrical Engineering*](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=7873788) 副编辑。他还曾担任 *International Journal of Electrical Power & Energy Systems* 和 *IET Renewable Power Generation* 客座编辑，以及 *Energy Conversion and Economics* 青年顾问委员会委员。
-
 ## 研究方向
 {: #research}
 
@@ -79,10 +77,10 @@ author_profile: true
 完整论文列表请参见[论文页面](/zh/publications/)。
 
 * **Buxin She**, Fangxing Li\*, Hantao Cui, Jinning Wang, Qiwei Zhang, Rui Bo, "[Virtual Inertia Scheduling (VIS) for Real-Time Economic Dispatch of IBR-Penetrated Power Systems](https://ieeexplore.ieee.org/abstract/document/10264213)", *IEEE Transactions on Sustainable Energy*, 2023, doi: 10.1109/TSTE.2023.3319307。—— ***[2026 IEEE PES Prize Paper Award](https://ieee-pes.org/news/just-announced-2026-ieee-power-energy-society-award-recipients/)、TSTE 热门论文***。
-* **Buxin She**, Fangxing Li\*, Hantao Cui, Jingqiu Zhang, Rui Bo, "[Fusion of Microgrid Control with Model-free Reinforcement Learning: Review and Vision](https://ieeexplore.ieee.org/abstract/document/9951405)", *IEEE Transactions on Smart Grid*, 2022, doi: 10.1109/TSG.2022.3222323。—— ***TSG 热门论文***。
 * **Buxin She**, Fangxing Li\*, Jinning Wang, Hantao Cui, Xiaofei Wang, Rui Bo, "[Virtual Inertia Scheduling (VIS) for Microgrids with Static and Dynamic Security Constraints](https://ieeexplore.ieee.org/abstract/document/10729702)", *IEEE Transactions on Sustainable Energy*, 2024, doi: [10.1109/TSTE.2024.3481239](https://doi.org/10.1109/TSTE.2024.3481239)。—— ***TSTE 热门论文***。
+* Junjie Yin, **Buxin She**, Jinning Wang, Fangxing Li, "[Encoding Frequency Dynamics into Economic Operation of IBR-Penetrated Power Systems: Quantification, Integration, and Validation](https://ieeexplore.ieee.org/document/11783485)", *IEEE Transactions on Smart Grid*, 2026, doi: [10.1109/TSG.2026.3752129](https://doi.org/10.1109/TSG.2026.3752129)。
 * **Buxin She**, Fangxing Li\*, Hantao Cui, Hang Shuai, Oroghene Oboreh Snapps, Rui Bo, Nattapat Praisuwanna, Jingxin Wang, Leon M. Tolbert, "[Inverter PQ Control with Trajectory Tracking Capability for Microgrids Based on Physics-informed Reinforcement Learning](https://ieeexplore.ieee.org/abstract/document/10128154)", *IEEE Transactions on Smart Grid*, 2023, doi: 10.1109/TSG.2023.3277330。—— ***ESI 高被引论文、TSG 热门论文***。
-* **Buxin She**, Di Wu, Kyung-bin Kwon, "[A review of energy storage for power system resilience: Functions, metrics, and applications](https://www.sciencedirect.com/science/article/pii/S0306261926007087)", *Applied Energy*, vol. 420, 128056, 2026, doi: [10.1016/j.apenergy.2026.128056](https://doi.org/10.1016/j.apenergy.2026.128056)。
+* **Buxin She**, Brian Chen, Luanzheng Guo, Fangxing Li, "[PFAgent: A Tractable and Self-Evolving Power-Flow Agent for Interactive Grid Analysis](https://arxiv.org/abs/2604.10846)", arXiv preprint arXiv:2604.10846, 2026。
 
 ---
 
