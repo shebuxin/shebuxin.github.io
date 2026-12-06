@@ -12,7 +12,8 @@ test('source data, accounting signs, daily energy, reserve, and cost crossovers'
   near(model.solve('overview',{transmission_kv:69}).metrics.transmission_current_a,2*o.metrics.transmission_current_a);
   Object.values(o.checks).forEach(v=>near(v,0));
   const g=model.solve('generation');near(g.metrics.energy_mwh,77960);near(g.metrics.capacity_target_mw,5037);near(g.metrics.capacity_gap_mw,187);
-  near(g.metrics.crossover_hours,67000/14.851);assert.equal(g.metrics.cc_units,4);assert.equal(g.metrics.gt_units_load,6);assert.equal(g.metrics.extra_gt_prm,7);
+  near(g.metrics.crossover_hours,67000/14.851);assert.equal(g.metrics.cc_units,4);assert.equal(g.metrics.gt_units_load,6);assert.equal(g.metrics.extra_gt_prm,3);near(g.metrics.mix_accredited_mw,4871);
+  const zeroCredit=model.solve('generation',{wind_credit:0,solar_credit:0});near(zeroCredit.metrics.extra_gt_prm,7);near(zeroCredit.metrics.mix_accredited_mw,4915);
   assert.ok(g.metrics.mix_accredited_mw>=g.metrics.annual_target_mw);
   for(const c of [{gt_variable:26.05},{cc_variable:100,cc_fixed:1},{wind_mw:5000,solar_mw:5000},{wind_credit:1,solar_credit:1}]){
     const r=model.solve('generation',c);assert.equal(r.checks.annual_load_covered,1);assert.equal(r.checks.reserve_met,1);near(r.checks.sorted_energy_difference,0);
@@ -29,6 +30,7 @@ test('single-phase average instantaneous power and capacitor correction',()=>{
   const leading=model.solve('single-phase',{delta_deg:-30});assert.ok(leading.metrics.q_var<0);assert.equal(leading.metrics.capacitor_var,0);
   const met=model.solve('single-phase',{delta_deg:5,target_pf:.95});assert.equal(met.metrics.capacitor_var,0);
   const zero=model.solve('single-phase',{current_rms:0});assert.equal(zero.metrics.pf,null);assert.equal(zero.metrics.corrected_pf,null);
+  assert.deepEqual(zero.plots[0].curves.map(c=>c.name),['v / peak']);assert.ok(zero.plots[1].curves.every(c=>c.values.every(v=>v===0)));
 });
 
 test('three-phase branch KCL, Y/delta equivalence, sequence, and constant power',()=>{
@@ -49,7 +51,8 @@ test('transformer winding versus bank ratios and independent OC/SC recovery',()=
   const z=Math.hypot(r.metrics.req_hv_ohm,r.metrics.xeq_hv_ohm);near(z,120/4.1667);
   near(4.1667**2*r.metrics.req_hv_ohm,180);near(240**2/r.metrics.rc_lv_ohm,120);near(r.metrics.rc_hv_ohm,48000);
   assert.throws(()=>model.solve('transformers',{oc_w:500}));assert.throws(()=>model.solve('transformers',{sc_w:1000}));
-  assert.equal(model.solve('transformers',{loading:0,core_kw:0}).metrics.efficiency_percent,0);
+  const off=model.solve('transformers',{loading:0,core_kw:0});assert.equal(off.metrics.efficiency_percent,null);assert.ok(off.plots[1].x[0]>0);
+  assert.equal(model.solve('transformers',{loading:0,core_kw:30}).metrics.efficiency_percent,0);
 });
 
 test('coherent single/three-phase bases, referral, base changes, and physical recovery',()=>{
@@ -66,6 +69,64 @@ test('knowledge models retain their practice and exclude the removed assessment 
   assert.equal(config.modules.length,19);assert.deepEqual(config.modules.map(m=>m.id),Object.keys(model.defaults));
   assert.deepEqual(config.modules[4].extension,['L17','L18']);
   for(const m of config.modules){const baseline=model.solve(m.id);for(const a of m.practice)assert.ok(Number.isFinite(baseline.metrics[a.key]));assert.equal(m.quiz.choices.length,3);}
+});
+
+test('fixed practice accepts rounded reference answers in the displayed units',()=>{
+  // In each row the names are the scored quantities, independent of the order in the form.
+  const answers={
+    overview:{generator_mw:84,generator_mvar:27,net_load_mvar:20},
+    generation:{energy_mwh:77960,capacity_gap_mw:187,crossover_hours:4511.481},
+    'single-phase':{p_w:771.345,q_var:919.253,capacitance_uf:122.628},
+    'three-phase':{branch_voltage:230.940,line_current_a:9.238,p_w:5120},
+    transformers:{l_line_kv:13.8,rc_lv_ohm:480,req_hv_ohm:10.368},
+    'per-unit':{z_base_l_ohm:1.9044,z_pu_re:0.525100,i_base_l_a:4183.698},
+    'transformer-banks':{l_line_kv:7.96743,delta_lh_deg:-30,l_line_a:4347.826},
+    'transformer-network':{winding_ratio:5.77350,z_pu_im:0.15,z_l_delta_re_ohm:0.057132},
+    'line-conductor':{resistance_ohm_km:0.0725517,reactance_ohm:57.4291,loop_resistance_ohm:17.5141},
+    'line-inductance':{gmd_m:6.214465,inductance_mh_km:1.269174,reactance_ohm:57.7514},
+    'line-capacitance':{capacitance_nf_km:9.126699,charging_current_a:33.08822,capacitive_mvar:7.908847},
+    'line-bundles':{resistance_ohm:2.2176,reactance_pu:0.01906854,susceptance_pu:1.406405},
+    'line-terminal':{short_kv:500,nominal_pi_kv:506.80,distributed_kv:506.78},
+    'power-flow-balance':{p3_pu:-0.318857,q3_pu:-0.220698,mismatch_p_pu:-0.581143},
+    'power-flow-ybus':{y11_re:6.015727,y12_im:15.290520,p3_pu:-0.318857},
+    'power-flow-operating':{v3_mag:0.964414,pg1_mw:37.88548,qg2_mvar:-16.16487,real_loss_mw:2.88548},
+    'power-flow-gs':{selected_mismatch_pu:0.080047480,visit_q2_mvar:-17.712937,qg2_mvar:-20.519724,run_sweeps:11},
+    'power-flow-nr':{scalar_next:1.08333333,scalar_next_residual:0.17361111,coupled_u:2.125,coupled_residual:0.78125},
+    'power-flow-nr-worked':{run_steps:2,v3_mag:0.964430645,pg1_mw:37.873990,qg2_mvar:-16.176200}
+  };
+  for(const mod of require('../_data/ece685_stage_one.json').modules){
+    const results=model.solve(mod.id).metrics;
+    for(const item of mod.practice){
+      const reference=answers[mod.id][item.key];
+      assert.ok(Math.abs(results[item.key]-reference)<=item.tolerance,mod.id+' '+item.key);
+    }
+    if(mod.id==='line-terminal'){
+      for(const [key,other] of [['nominal_pi_kv','distributed_kv'],['distributed_kv','nominal_pi_kv']]){
+        const tolerance=mod.practice.find(item=>item.key===key).tolerance;
+        assert.ok(Math.abs(results[key]-answers[mod.id][other])>tolerance);
+      }
+    }
+  }
+});
+
+test('course control defaults lie on the HTML input grids',()=>{
+  const config=require('../_data/ece685_stage_one.json');
+  for(const mod of config.modules)for(const control of mod.controls){
+    if(control.type==='select')continue;
+    const value=model.defaults[mod.id][control.key];
+    assert.ok(value>=control.min && value<=control.max,mod.id+' '+control.key);
+    if(control.step==='any')continue;
+    const ticks=(value-control.min)/control.step;
+    assert.ok(Math.abs(ticks-Math.round(ticks))<1e-6,mod.id+' '+control.key);
+  }
+});
+
+test('original L02 and L06–07 slide conditions reproduce the classroom answers',()=>{
+  const balance=model.solve('overview',{load_mw:90,shunt_mvar:12,line_loss_mw:2,line_mvar:8,transformer_mvar:4});
+  near(balance.metrics.generator_mw,93);near(balance.metrics.generator_mvar,30);
+  const ac=model.solve('single-phase',{voltage_rms:240,current_rms:24,delta_deg:Math.acos(.8)*180/Math.PI});
+  near(ac.metrics.p_w,4608);near(ac.metrics.q_var,3456);
+  near(ac.metrics.current_after_a,4608/(240*.95));
 });
 
 test('invalid input and incompatible type choices are rejected',()=>{

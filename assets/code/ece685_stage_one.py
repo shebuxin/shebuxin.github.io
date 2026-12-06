@@ -12,7 +12,7 @@ DEFAULTS = {
                      line_mvar=5, transformer_loss_mw=1, transformer_mvar=2, transmission_kv=138),
     'generation': dict(demand_scale=1, accredited_mw=4850, prm_percent=15, hours=2000,
                        gt_fixed=217000, gt_variable=40.901, cc_fixed=284000, cc_variable=26.05,
-                       wind_mw=500, solar_mw=300, wind_credit=0, solar_credit=0),
+                       wind_mw=500, solar_mw=300, wind_credit=1, solar_credit=1),
     'single-phase': dict(voltage_rms=120, current_rms=10, delta_deg=50, omega=377, target_pf=0.95),
     'three-phase': dict(voltage_ll=400, resistance=20, reactance=15, connection='wye',
                         sequence='abc', phase_ref_deg=0, omega=377),
@@ -351,7 +351,7 @@ def single_phase(p):
                              current_after_a=corrected_s/p['voltage_rms'], frequency_hz=p['omega']/(2*math.pi)),
                 phasors=dict(V=describe(phasor(p['voltage_rms'],0)), I=describe(phasor(p['current_rms'],-p['delta_deg']))),
                 checks=dict(power_triangle=apparent-math.hypot(power, reactive)),
-                plots=[plot(times, {'v / peak':v, 'i / peak':current}, 'ms', 'normalized'),
+                plots=[plot(times, {'v / peak':v, 'i / peak':current} if apparent else {'v / peak':v}, 'ms', 'normalized'),
                        plot(times, {'p(t)':[2*apparent*a*b for a,b in zip(v,current)], 'P (average)':[power]*len(times)}, 'ms', 'W')])
 
 
@@ -420,9 +420,10 @@ def transformers(p):
                    line_ratio=p['h_kv']/low_line,h_line_a=high_i,l_line_a=low_i,
                    h_winding_a=high_i/(math.sqrt(3) if p['h_connection']=='delta' else 1),
                    l_winding_a=low_i/(math.sqrt(3) if p['l_connection']=='delta' else 1),
-                   output_mw=output,copper_loss_mw=copper,efficiency_percent=output/(output+copper+core)*100 if output+copper+core else 0,
+                   output_mw=output,copper_loss_mw=copper,efficiency_percent=output/(output+copper+core)*100 if output+copper+core else None,
                    regulation_percent=regulation*100,loaded_l_line_kv=low_line*(1-regulation),**transformer_tests(p))
     fractions = [i/40 for i in range(41)]
+    efficiency_loads = fractions if core else fractions[1:]
     def efficiency(v):
         real = p['s_mva']*v*p['power_factor']
         return 0 if real == 0 else 100*real/(real+p['r_pu']*p['s_mva']*v*v+core)
@@ -430,7 +431,7 @@ def transformers(p):
                 checks=dict(ideal_bank_power=apparent-math.sqrt(3)*low_line*low_i/1000,
                             ampere_turn_ratio=p['turns_ratio']*metrics['h_winding_a']-metrics['l_winding_a']),
                 plots=[plot(fractions,{'approx. regulation':[100*v*(p['r_pu']*p['power_factor']+p['x_pu']*sin_phi) for v in fractions]},'loading pu','%'),
-                       plot(fractions,dict(efficiency=[efficiency(v) for v in fractions]),'loading pu','%')])
+                       plot(efficiency_loads,dict(efficiency=[efficiency(v) for v in efficiency_loads]),'loading pu','%')])
 
 
 def per_unit(p):

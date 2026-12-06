@@ -34,7 +34,7 @@
       const sum=a+b;
       const reconstructed=total.rms===0?0:total.peak*Math.cos(p.omega*t+radians(total.angle_deg));
       t_ms.push(t*1000); vs_v.push(a); vx_v.push(b); total_v.push(sum); reconstructed_v.push(reconstructed);
-      v_normalized.push(p.vs_rms===0?0:Math.cos(p.omega*t+radians(p.vs_angle_deg)));
+      v_normalized.push(p.vs_rms===0?null:Math.cos(p.omega*t+radians(p.vs_angle_deg)));
       i_normalized.push(Math.cos(p.omega*t+radians(p.current_angle_deg)));
       if (i<n) squareSum+=sum*sum;
       reconstructionError=Math.max(reconstructionError,Math.abs(sum-reconstructed));

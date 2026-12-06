@@ -219,126 +219,138 @@
       },
       "source_directory": "L02_power_system_overview",
       "source_file": "L02_power_system_overview.pdf",
-      "slide_count": 32,
+      "slide_count": 33,
       "slide_outline": [
         {
           "slide": 1,
+          "title": "Power-System Evolution and Symbolic Representation"
+        },
+        {
+          "slide": 2,
           "title": "Two views of the same power system"
         },
         {
           "slide": 3,
-          "title": "From local service to interconnection"
+          "title": "PART I — Power-System Evolution and State of the Art"
         },
         {
           "slide": 4,
-          "title": "National grid"
+          "title": "From local service to interconnection"
         },
         {
           "slide": 5,
-          "title": "Network reliability"
+          "title": "National grid"
         },
         {
           "slide": 6,
-          "title": "Smart-grid layers"
+          "title": "Network reliability"
         },
         {
           "slide": 7,
-          "title": "Traditional and evolving grids"
+          "title": "Smart-grid layers"
         },
         {
           "slide": 8,
-          "title": "Generation mix"
+          "title": "Traditional and evolving grids"
         },
         {
           "slide": 9,
-          "title": "Resource geography"
+          "title": "Generation mix"
         },
         {
           "slide": 10,
+          "title": "Resource geography"
+        },
+        {
+          "slide": 11,
           "title": "Variable generation and net load"
         },
         {
           "slide": 12,
-          "title": "Starting problem"
+          "title": "PART II — Symbolic Representation"
         },
         {
           "slide": 13,
-          "title": "Physical path"
+          "title": "Starting problem"
         },
         {
           "slide": 14,
-          "title": "Generator"
+          "title": "Physical path"
         },
         {
           "slide": 15,
-          "title": "Bus"
+          "title": "Generator"
         },
         {
           "slide": 16,
-          "title": "Transformer"
+          "title": "Bus"
         },
         {
           "slide": 17,
-          "title": "Transmission line"
+          "title": "Transformer"
         },
         {
           "slide": 18,
-          "title": "Load"
+          "title": "Transmission line"
         },
         {
           "slide": 19,
-          "title": "Shunt"
+          "title": "Load"
         },
         {
           "slide": 20,
-          "title": "Six symbols"
+          "title": "Shunt"
         },
         {
           "slide": 21,
-          "title": "Three-phase system, one drawn path"
+          "title": "Six symbols"
         },
         {
           "slide": 22,
-          "title": "Plant to campus"
+          "title": "Three-phase system, one drawn path"
         },
         {
           "slide": 23,
-          "title": "Define voltage zones"
+          "title": "Plant to campus"
         },
         {
           "slide": 24,
-          "title": "Preserve endpoints and roles"
+          "title": "Define voltage zones"
         },
         {
           "slide": 25,
-          "title": "Complete the one-line"
+          "title": "Preserve endpoints and roles"
         },
         {
           "slide": 26,
-          "title": "Given data and sign convention"
+          "title": "Complete the one-line"
         },
         {
           "slide": 27,
-          "title": "Real-power balance at Bus 3"
+          "title": "Given data and sign convention"
         },
         {
           "slide": 28,
-          "title": "Reactive power at Bus 3"
+          "title": "Real-power balance at Bus 3"
         },
         {
           "slide": 29,
-          "title": "Line sending-end power"
+          "title": "Reactive power at Bus 3"
         },
         {
           "slide": 30,
-          "title": "Generator output"
+          "title": "Line sending-end power"
         },
         {
           "slide": 31,
-          "title": "System reconciliation"
+          "title": "Generator output"
         },
         {
           "slide": 32,
+          "title": "System reconciliation"
+        },
+        {
+          "slide": 33,
           "title": "System-data record"
         }
       ],
@@ -366,122 +378,138 @@
       },
       "source_directory": "L03_fuel_mix_i",
       "source_file": "L03_fuel_mix_i.pdf",
-      "slide_count": 31,
+      "slide_count": 33,
       "slide_outline": [
         {
           "slide": 1,
-          "title": "Two parts of today's lecture"
+          "title": "Optimal Fuel Mix Analysis I"
+        },
+        {
+          "slide": 2,
+          "title": "Two parts of today’s lecture"
         },
         {
           "slide": 3,
-          "title": "Demand is a power rate"
+          "title": "PART I — Generation Utilization and Capacity Adequacy"
         },
         {
           "slide": 4,
-          "title": "Power over time gives energy use"
+          "title": "Demand is a power rate"
         },
         {
           "slide": 5,
-          "title": "Capacity is generation capability"
+          "title": "Power over time gives energy use"
         },
         {
           "slide": 6,
-          "title": "Rule: do not mix energy and power"
+          "title": "Capacity is generation capability"
         },
         {
           "slide": 7,
-          "title": "Capacity factor measures generation utilization"
+          "title": "Rule: do not mix energy and power"
         },
         {
           "slide": 8,
-          "title": "Capacity factor example - interpret utilization"
+          "title": "Capacity factor measures generation utilization"
         },
         {
           "slide": 9,
-          "title": "Planning reserve margin is the capacity-planning metric"
+          "title": "Capacity factor example - interpret utilization"
         },
         {
           "slide": 10,
-          "title": "PRM gives a target, not a complete resource plan"
+          "title": "Planning reserve margin is the capacity-planning metric"
         },
         {
           "slide": 11,
-          "title": "Planning example - identify the capacity gap"
+          "title": "PRM gives a target, not a complete resource plan"
         },
         {
           "slide": 12,
-          "title": "First check the current reserve margin"
+          "title": "Planning example - identify the capacity gap"
         },
         {
           "slide": 13,
-          "title": "Then calculate the capacity needed to reach 15%"
+          "title": "First check the current reserve margin"
         },
         {
           "slide": 14,
+          "title": "Then calculate the capacity needed to reach 15%"
+        },
+        {
+          "slide": 15,
           "title": "PRM is a primary metric for U.S. resource-adequacy planning"
         },
         {
           "slide": 16,
-          "title": "Chronological demand"
+          "title": "PART II — Load-Duration Curves"
         },
         {
           "slide": 17,
-          "title": "Load-duration curve"
+          "title": "Chronological demand"
         },
         {
           "slide": 18,
-          "title": "Same demand, new order"
+          "title": "Load-duration curve"
         },
         {
           "slide": 19,
-          "title": "Daily and annual LDCs use different source records"
+          "title": "Same demand, new order"
         },
         {
           "slide": 20,
-          "title": "Construct an annual LDC from hourly demand"
+          "title": "Daily and annual LDCs use different source records"
         },
         {
           "slide": 21,
-          "title": "LDC construction"
+          "title": "Construct an annual LDC from hourly demand"
         },
         {
           "slide": 22,
-          "title": "Worked-example data"
+          "title": "LDC construction"
         },
         {
           "slide": 23,
-          "title": "LDC example - Step 1"
+          "title": "Worked example daily load profile"
         },
         {
           "slide": 24,
-          "title": "LDC example - Step 2"
+          "title": "Worked-example data"
         },
         {
           "slide": 25,
-          "title": "LDC example - Step 3"
+          "title": "LDC example - Step 1"
         },
         {
           "slide": 26,
-          "title": "LDC example - Step 4"
+          "title": "LDC example - Step 2"
         },
         {
           "slide": 27,
-          "title": "One LDC block: energy"
+          "title": "LDC example - Step 3"
         },
         {
           "slide": 28,
-          "title": "Daily-energy check"
+          "title": "LDC example - Step 4"
         },
         {
           "slide": 29,
-          "title": "From LDC peak to capacity target"
+          "title": "One LDC block: energy"
         },
         {
           "slide": 30,
-          "title": "A brief link to the Final Project"
+          "title": "Daily-energy check"
         },
         {
           "slide": 31,
+          "title": "From LDC peak to capacity target"
+        },
+        {
+          "slide": 32,
+          "title": "A brief link to the Final Project"
+        },
+        {
+          "slide": 33,
           "title": "Summary"
         }
       ],
@@ -509,106 +537,118 @@
       },
       "source_directory": "L04_fuel_mix_ii",
       "source_file": "L04_fuel_mix_ii.pdf",
-      "slide_count": 25,
+      "slide_count": 28,
       "slide_outline": [
         {
           "slide": 1,
-          "title": "One capacity target, many possible mixes"
+          "title": "Generation Mix Planning II"
         },
         {
           "slide": 2,
-          "title": "Planning questions"
+          "title": "One capacity target, many possible mixes"
         },
         {
           "slide": 3,
-          "title": "Why build a screening curve?"
+          "title": "Planning questions"
         },
         {
           "slide": 4,
-          "title": "One technology, one screening curve"
+          "title": "PART I — Screening Curves"
         },
         {
           "slide": 5,
-          "title": "Concept 1: annual fixed-cost coefficient"
+          "title": "Why build a screening curve?"
         },
         {
           "slide": 6,
-          "title": "Example 1: annual fixed cost"
+          "title": "One technology, one screening curve"
         },
         {
           "slide": 7,
-          "title": "Concept 2: variable operating cost"
+          "title": "Concept 1: annual fixed-cost coefficient"
         },
         {
           "slide": 8,
-          "title": "Example 2: variable operating cost"
+          "title": "Example 1: annual fixed cost"
         },
         {
           "slide": 9,
-          "title": "Concept 3: build one screening curve"
+          "title": "Concept 2: variable operating cost"
         },
         {
           "slide": 10,
-          "title": "Concept 4: curve crossover"
+          "title": "Example 2: variable operating cost"
         },
         {
           "slide": 11,
-          "title": "Example 3: simple cycle vs. combined cycle"
+          "title": "Concept 3: build one screening curve"
         },
         {
           "slide": 12,
-          "title": "Four technologies for the case"
+          "title": "Concept 4: curve crossover"
         },
         {
           "slide": 13,
-          "title": "From load to net load"
+          "title": "Example 3: simple cycle vs. combined cycle"
         },
         {
           "slide": 14,
-          "title": "Case inputs"
+          "title": "Four technologies for the case"
         },
         {
           "slide": 15,
-          "title": "Place wind and solar"
+          "title": "PART II — Simplified Generation-Mix Planning"
         },
         {
           "slide": 16,
-          "title": "Form the NLDC"
+          "title": "From load to net load"
         },
         {
           "slide": 17,
-          "title": "Recall the GT–CC crossover"
+          "title": "Case inputs"
         },
         {
           "slide": 18,
-          "title": "Map crossover to MW"
+          "title": "Place wind and solar"
         },
         {
           "slide": 19,
-          "title": "Round CC units"
+          "title": "Form the NLDC"
         },
         {
           "slide": 20,
-          "title": "Round GT units for peak load"
+          "title": "Recall the GT–CC crossover"
         },
         {
           "slide": 21,
-          "title": "Check every load block"
+          "title": "Map crossover to MW"
         },
         {
           "slide": 22,
-          "title": "Add PRM after load matching"
+          "title": "Round CC units"
         },
         {
           "slide": 23,
-          "title": "Repeat the planning loop"
+          "title": "Round GT units for peak load"
         },
         {
           "slide": 24,
-          "title": "How the two lectures connect"
+          "title": "Check every load block"
         },
         {
           "slide": 25,
+          "title": "Add PRM after load matching"
+        },
+        {
+          "slide": 26,
+          "title": "Repeat the planning loop"
+        },
+        {
+          "slide": 27,
+          "title": "How the two lectures connect"
+        },
+        {
+          "slide": 28,
           "title": "Summary"
         }
       ],
@@ -635,134 +675,142 @@
       },
       "source_directory": "L05_single_phase_ac_i",
       "source_file": "L05_single_phase_ac_i.pdf",
-      "slide_count": 32,
+      "slide_count": 34,
       "slide_outline": [
         {
           "slide": 1,
-          "title": "Lecture outline"
+          "title": "Single-Phase AC Circuits I"
         },
         {
           "slide": 2,
-          "title": "Starting problem"
+          "title": "Lecture outline"
         },
         {
           "slide": 3,
-          "title": "Starting-problem solution"
+          "title": "Starting problem"
         },
         {
           "slide": 4,
-          "title": "Sinusoid"
+          "title": "Starting-problem solution"
         },
         {
           "slide": 5,
-          "title": "Waveform magnitudes"
+          "title": "Sinusoid"
         },
         {
           "slide": 6,
-          "title": "Frequency and period"
+          "title": "Waveform magnitudes"
         },
         {
           "slide": 7,
-          "title": "What phase means"
+          "title": "Frequency and period"
         },
         {
           "slide": 8,
-          "title": "Read phase from the time curve"
+          "title": "What phase means"
         },
         {
           "slide": 9,
-          "title": "Phase difference"
+          "title": "Read phase from the time curve"
         },
         {
           "slide": 10,
-          "title": "RMS"
+          "title": "Phase difference"
         },
         {
           "slide": 11,
-          "title": "RMS derivation"
+          "title": "RMS"
         },
         {
           "slide": 12,
-          "title": "Three equivalent representations"
+          "title": "RMS derivation"
         },
         {
           "slide": 13,
-          "title": "Time domain to polar form"
+          "title": "Three equivalent representations"
         },
         {
           "slide": 14,
-          "title": "Polar form to time domain"
+          "title": "Time domain to polar form"
         },
         {
           "slide": 15,
-          "title": "Polar form to rectangular form"
+          "title": "Polar form to time domain"
         },
         {
           "slide": 16,
-          "title": "Rectangular form to polar form"
+          "title": "Polar form to rectangular form"
         },
         {
           "slide": 17,
-          "title": "Choose polar or rectangular form"
+          "title": "Rectangular form to polar form"
         },
         {
           "slide": 18,
-          "title": "Before adding, confirm compatibility"
+          "title": "Choose polar or rectangular form"
         },
         {
           "slide": 19,
-          "title": "Phasor addition is component addition"
+          "title": "Before adding, confirm compatibility"
         },
         {
           "slide": 20,
-          "title": "Phasor addition as vectors"
+          "title": "Phasor addition is component addition"
         },
         {
           "slide": 21,
-          "title": "CE-2A setup"
+          "title": "Phasor addition as vectors"
         },
         {
           "slide": 22,
-          "title": "CE-2A Step 1"
+          "title": "Worked example phasor conversion"
         },
         {
           "slide": 23,
-          "title": "CE-2A Step 2"
+          "title": "phasor conversion setup"
         },
         {
           "slide": 24,
-          "title": "CE-2A Step 3"
+          "title": "phasor conversion Step 1"
         },
         {
           "slide": 25,
-          "title": "CE-2A Step 4"
+          "title": "phasor conversion Step 2"
         },
         {
           "slide": 26,
-          "title": "CE-2A Step 5"
+          "title": "phasor conversion Step 3"
         },
         {
           "slide": 27,
-          "title": "CE-2A Step 6"
+          "title": "phasor conversion Step 4"
         },
         {
           "slide": 28,
-          "title": "Practice problem"
+          "title": "phasor conversion Step 5"
         },
         {
           "slide": 29,
-          "title": "Rectangular addition"
+          "title": "phasor conversion Step 6"
         },
         {
           "slide": 30,
-          "title": "Polar reconstruction"
+          "title": "Practice problem"
         },
         {
           "slide": 31,
-          "title": "RMS waveform reconstruction"
+          "title": "Rectangular addition"
         },
         {
           "slide": 32,
+          "title": "Polar reconstruction"
+        },
+        {
+          "slide": 33,
+          "title": "RMS waveform reconstruction"
+        },
+        {
+          "slide": 34,
           "title": "Phasor summary"
         }
       ],
@@ -790,74 +838,82 @@
       },
       "source_directory": "L06_single_phase_ac_ii",
       "source_file": "L06_single_phase_ac_ii.pdf",
-      "slide_count": 17,
+      "slide_count": 19,
       "slide_outline": [
         {
           "slide": 1,
-          "title": "Lecture outline"
+          "title": "Single-Phase AC Circuits II"
         },
         {
           "slide": 2,
-          "title": "Starting problem"
+          "title": "Lecture outline"
         },
         {
           "slide": 3,
-          "title": "Starting-problem solution"
+          "title": "Starting problem"
         },
         {
           "slide": 4,
-          "title": "Instantaneous power"
+          "title": "Starting-problem solution"
         },
         {
           "slide": 5,
-          "title": "Average real power P"
+          "title": "Instantaneous power"
         },
         {
           "slide": 6,
-          "title": "Reactive power Q"
+          "title": "Average real power 𝑃"
         },
         {
           "slide": 7,
-          "title": "Recap: complex and apparent power"
+          "title": "Reactive power 𝑄"
         },
         {
           "slide": 8,
-          "title": "Power triangle"
+          "title": "Recap: complex and apparent power"
         },
         {
           "slide": 9,
-          "title": "Power factor"
+          "title": "Power triangle"
         },
         {
           "slide": 10,
-          "title": "Load and generator sign conventions"
+          "title": "Power factor"
         },
         {
           "slide": 11,
-          "title": "Reactive power of loads and generators"
+          "title": "Load and generator sign conventions"
         },
         {
           "slide": 12,
-          "title": "Example setup"
+          "title": "Reactive power of loads and generators"
         },
         {
           "slide": 13,
-          "title": "CE-2B Step 1"
+          "title": "Worked example series-impedance calculation"
         },
         {
           "slide": 14,
-          "title": "CE-2B Step 2"
+          "title": "Example setup"
         },
         {
           "slide": 15,
-          "title": "CE-2B Step 3"
+          "title": "series-impedance calculation Step 1"
         },
         {
           "slide": 16,
-          "title": "CE-2B Step 4"
+          "title": "series-impedance calculation Step 2"
         },
         {
           "slide": 17,
+          "title": "series-impedance calculation Step 3"
+        },
+        {
+          "slide": 18,
+          "title": "series-impedance calculation Step 4"
+        },
+        {
+          "slide": 19,
           "title": "Complex-power summary"
         }
       ],
@@ -885,66 +941,78 @@
       },
       "source_directory": "L07_single_phase_ac_iii",
       "source_file": "L07_single_phase_ac_iii.pdf",
-      "slide_count": 15,
+      "slide_count": 18,
       "slide_outline": [
         {
           "slide": 1,
-          "title": "Lecture outline"
+          "title": "Single-Phase AC Circuits III"
         },
         {
           "slide": 2,
-          "title": "Load and generator sign conventions"
+          "title": "Lecture outline"
         },
         {
           "slide": 3,
-          "title": "Capacitor power and power balance"
+          "title": "PART 1 — Theory and formulas"
         },
         {
           "slide": 4,
-          "title": "Shunt compensation"
+          "title": "Load and generator sign conventions"
         },
         {
           "slide": 5,
-          "title": "Power-factor correction"
+          "title": "Capacitor power and power balance"
         },
         {
           "slide": 6,
-          "title": "Step 1: Target reactive power"
+          "title": "Shunt compensation"
         },
         {
           "slide": 7,
-          "title": "Step 2: Required compensation"
+          "title": "Power-factor correction"
         },
         {
           "slide": 8,
-          "title": "Step 3: Capacitance"
+          "title": "Step 1: T arget reactive power"
         },
         {
           "slide": 9,
-          "title": "Step 4: Verification"
+          "title": "Step 2: Required compensation"
         },
         {
           "slide": 10,
-          "title": "Worked example: the L06 load"
+          "title": "Step 3: Capacitance"
         },
         {
           "slide": 11,
-          "title": "Example: Step 1"
+          "title": "Step 4: Verification"
         },
         {
           "slide": 12,
-          "title": "Example: Step 2"
+          "title": "PART 2 — Worked example"
         },
         {
           "slide": 13,
-          "title": "Example: Step 3"
+          "title": "Worked example: the L06 load"
         },
         {
           "slide": 14,
-          "title": "Example: Step 4"
+          "title": "Example: Step 1"
         },
         {
           "slide": 15,
+          "title": "Example: Step 2"
+        },
+        {
+          "slide": 16,
+          "title": "Example: Step 3"
+        },
+        {
+          "slide": 17,
+          "title": "Example: Step 4"
+        },
+        {
+          "slide": 18,
           "title": "Correction summary"
         }
       ],
@@ -972,190 +1040,214 @@
       },
       "source_directory": "L08_three_phase_ac_i",
       "source_file": "L08_three_phase_ac_i.pdf",
-      "slide_count": 46,
+      "slide_count": 52,
       "slide_outline": [
         {
           "slide": 1,
-          "title": "Lecture outline"
+          "title": "Three-Phase AC Circuits I"
         },
         {
           "slide": 2,
-          "title": "Why three phases: constant total power"
+          "title": "Lecture outline"
         },
         {
           "slide": 3,
-          "title": "Why three phases: economical conductors"
+          "title": "PART 1 — Balanced sets and phase sequence"
         },
         {
           "slide": 4,
-          "title": "Why three phases: a rotating magnetic field"
+          "title": "Why three phases: constant total power"
         },
         {
           "slide": 5,
-          "title": "Balanced source"
+          "title": "Why three phases: economical conductors"
         },
         {
           "slide": 6,
-          "title": "Phasor-to-waveform mapping"
+          "title": "Why three phases: a rotating magnetic field"
         },
         {
           "slide": 7,
-          "title": "Sequence rule"
+          "title": "Balanced source"
         },
         {
           "slide": 8,
-          "title": "Positive abc geometry"
+          "title": "Phasor-to-waveform mapping"
         },
         {
           "slide": 9,
-          "title": "Negative acb geometry"
+          "title": "Sequence rule"
         },
         {
           "slide": 10,
-          "title": "Phase angles and peak times"
+          "title": "Positive abc geometry"
         },
         {
           "slide": 11,
-          "title": "Time-order test"
+          "title": "Negative acb geometry"
         },
         {
           "slide": 12,
-          "title": "Three forms of a complex number"
+          "title": "Phase angles and peak times"
         },
         {
           "slide": 13,
-          "title": "Balanced phasor sum"
+          "title": "Time-order test"
         },
         {
           "slide": 14,
-          "title": "Example: positive-sequence phasors"
+          "title": "Three forms of a complex number"
         },
         {
           "slide": 15,
-          "title": "Example: negative-sequence phasors"
+          "title": "Balanced phasor sum"
         },
         {
           "slide": 16,
-          "title": "Example: instantaneous voltage checks"
+          "title": "Example: positive-sequence phasors"
         },
         {
           "slide": 17,
-          "title": "Shifted reference"
+          "title": "Example: negative-sequence phasors"
         },
         {
           "slide": 18,
-          "title": "Three sequence basis vectors"
+          "title": "Example: instantaneous voltage checks"
         },
         {
           "slide": 19,
-          "title": "Why do the weighted sums isolate one sequence?"
+          "title": "Shifted reference"
         },
         {
           "slide": 20,
-          "title": "Finding the three sequence coefficients"
+          "title": "PART 2 — Symmetrical components"
         },
         {
           "slide": 21,
-          "title": "Example: symmetrical components"
+          "title": "Three sequence basis vectors"
         },
         {
           "slide": 22,
-          "title": "Wye source"
+          "title": "Why do the weighted sums isolate one sequence?"
         },
         {
           "slide": 23,
-          "title": "Orientation before arithmetic"
+          "title": "Finding the three sequence coefficients"
         },
         {
           "slide": 24,
-          "title": "Wye voltage: complex subtraction"
+          "title": "Example: symmetrical components"
         },
         {
           "slide": 25,
-          "title": "Component triangle"
+          "title": "PART 3 — Wye connection"
         },
         {
           "slide": 26,
-          "title": "Other two line voltages"
+          "title": "Wye source"
         },
         {
           "slide": 27,
-          "title": "Line-to-line rating"
+          "title": "Orientation before arithmetic"
         },
         {
           "slide": 28,
-          "title": "Example: two voltage reference choices"
+          "title": "Wye voltage: complex subtraction"
         },
         {
           "slide": 29,
-          "title": "Current relation"
+          "title": "Component triangle"
         },
         {
           "slide": 30,
-          "title": "Balanced neutral current"
+          "title": "Other two line voltages"
         },
         {
           "slide": 31,
-          "title": "Delta phase voltage"
+          "title": "Line-to-line rating"
         },
         {
           "slide": 32,
-          "title": "Current notation in delta"
+          "title": "Example: two voltage reference choices"
         },
         {
           "slide": 33,
-          "title": "Delta branch currents from voltage"
+          "title": "Current relation"
         },
         {
           "slide": 34,
-          "title": "From voltage to line current at terminal A"
+          "title": "Balanced neutral current"
         },
         {
           "slide": 35,
-          "title": "All three line currents from voltage"
+          "title": "PART 4 — Delta connection"
         },
         {
           "slide": 36,
-          "title": "A-line current: algebra from voltage"
+          "title": "Delta phase voltage"
         },
         {
           "slide": 37,
-          "title": "A-line current: voltage geometry"
+          "title": "Current notation in delta"
         },
         {
           "slide": 38,
-          "title": "Balanced delta current result"
+          "title": "Delta branch currents from voltage"
         },
         {
           "slide": 39,
-          "title": "Positive-sequence delta current phasors"
+          "title": "From voltage to line current at terminal A"
         },
         {
           "slide": 40,
-          "title": "Negative-sequence connection shifts"
+          "title": "All three line currents from voltage"
         },
         {
           "slide": 41,
-          "title": "Wye and delta: one reference table"
+          "title": "A-line current: algebra from voltage"
         },
         {
           "slide": 42,
-          "title": "Wye and delta: visual summary"
+          "title": "A-line current: voltage geometry"
         },
         {
           "slide": 43,
-          "title": "Example: balanced 13.8-kV delta"
+          "title": "Balanced delta current result"
         },
         {
           "slide": 44,
-          "title": "Example: delta branch-current calculation"
+          "title": "Positive-sequence delta current phasors"
         },
         {
           "slide": 45,
-          "title": "Example: line current from rectangular KCL"
+          "title": "Negative-sequence connection shifts"
         },
         {
           "slide": 46,
+          "title": "Wye and delta: one reference table"
+        },
+        {
+          "slide": 47,
+          "title": "Wye and delta: visual summary"
+        },
+        {
+          "slide": 48,
+          "title": "PART 5 — Worked example"
+        },
+        {
+          "slide": 49,
+          "title": "Example: balanced 13.8-kV delta"
+        },
+        {
+          "slide": 50,
+          "title": "Example: delta branch-current calculation"
+        },
+        {
+          "slide": 51,
+          "title": "Example: line current from rectangular KCL"
+        },
+        {
+          "slide": 52,
           "title": "Example: branch and line current sets"
         }
       ],
@@ -1183,162 +1275,182 @@
       },
       "source_directory": "L09_three_phase_ac_ii",
       "source_file": "L09_three_phase_ac_ii.pdf",
-      "slide_count": 39,
+      "slide_count": 44,
       "slide_outline": [
         {
           "slide": 1,
-          "title": "Lecture outline"
+          "title": "Three-Phase AC Circuits II"
         },
         {
           "slide": 2,
-          "title": "Identify the source, line, and load first"
+          "title": "Lecture outline"
         },
         {
           "slide": 3,
-          "title": "Start with a balanced Y–Y network"
+          "title": "PART 1 — Per-phase analysis"
         },
         {
           "slide": 4,
-          "title": "Extract one phase, then reconstruct three"
+          "title": "Identify the source, line, and load first"
         },
         {
           "slide": 5,
-          "title": "A Y source feeding a Δ load"
+          "title": "Start with a balanced Y–Y network"
         },
         {
           "slide": 6,
-          "title": "Compare Y and Δ at the same terminals"
+          "title": "Extract one phase, then reconstruct three"
         },
         {
           "slide": 7,
-          "title": "Derive the balanced impedance relation"
+          "title": "A Y source feeding a Δ load"
         },
         {
           "slide": 8,
-          "title": "Use the balanced Δ↔Y conversion"
+          "title": "Compare Y and Δ at the same terminals"
         },
         {
           "slide": 9,
-          "title": "Start from the Y–Y diagram: one-phase power"
+          "title": "Derive the balanced impedance relation"
         },
         {
           "slide": 10,
-          "title": "Sum the three Y-connected load branches"
+          "title": "Use the balanced Δ ↔Y conversion"
         },
         {
           "slide": 11,
-          "title": "Change the load connection: Y versus Δ"
+          "title": "PART 2 — Three-phase power"
         },
         {
           "slide": 12,
-          "title": "Derive both phase and line forms"
+          "title": "Start from the Y–Y diagram: one-phase power"
         },
         {
           "slide": 13,
-          "title": "Three-phase power: phase and line forms"
+          "title": "Sum the three Y-connected load branches"
         },
         {
           "slide": 14,
-          "title": "From load power to feeder power balance"
+          "title": "Change the load connection: Y versus Δ"
         },
         {
           "slide": 15,
-          "title": "Why line power uses |I_A|^2"
+          "title": "Derive both phase and line forms"
         },
         {
           "slide": 16,
-          "title": "Source, line, and load power balance"
+          "title": "Three-phase power: phase and line forms"
         },
         {
           "slide": 17,
-          "title": "Example: complex power of one delta leg"
+          "title": "From load power to feeder power balance"
         },
         {
           "slide": 18,
-          "title": "Example: power of the 13.8-kV delta"
+          "title": "Why line power uses |𝐼𝐴|2"
         },
         {
           "slide": 19,
-          "title": "Example A: 480-V wye feeder"
+          "title": "Source, line, and load power balance"
         },
         {
           "slide": 20,
-          "title": "Example A: per-phase circuit"
+          "title": "Example: complex power of one delta leg"
         },
         {
           "slide": 21,
-          "title": "Example A: solve the phase current"
+          "title": "Example: power of the 13.8-kV delta"
         },
         {
           "slide": 22,
-          "title": "Example A: line voltage drop"
+          "title": "PART 3 — Wye feeder example"
         },
         {
           "slide": 23,
-          "title": "Example A: load phase voltage and KVL"
+          "title": "Example A: 480-V wye feeder"
         },
         {
           "slide": 24,
-          "title": "Example A: load line-to-line voltage"
+          "title": "Example A: per-phase circuit"
         },
         {
           "slide": 25,
-          "title": "Example A: load complex power"
+          "title": "Example A: solve the phase current"
         },
         {
           "slide": 26,
-          "title": "Example A: complete power balance"
+          "title": "Example A: line voltage drop"
         },
         {
           "slide": 27,
-          "title": "Example A: independent checks"
+          "title": "Example A: load phase voltage and KVL"
         },
         {
           "slide": 28,
-          "title": "Example B: 4.16-kV delta feeder"
+          "title": "Example A: load line-to-line voltage"
         },
         {
           "slide": 29,
-          "title": "Example B: delta-to-wye load conversion"
+          "title": "Example A: load complex power"
         },
         {
           "slide": 30,
-          "title": "Example B: source reference and phase circuit"
+          "title": "Example A: complete power balance"
         },
         {
           "slide": 31,
-          "title": "Example B: solve the line current"
+          "title": "Example A: independent checks"
         },
         {
           "slide": 32,
-          "title": "Example B: load voltage and KVL"
+          "title": "PART 4 — Delta feeder example"
         },
         {
           "slide": 33,
-          "title": "Example B: load terminal line voltage"
+          "title": "Example B: 4.16-kV delta feeder"
         },
         {
           "slide": 34,
-          "title": "Example B: physical delta branch currents"
+          "title": "Example B: delta-to-wye load conversion"
         },
         {
           "slide": 35,
-          "title": "Example B: source complex power"
+          "title": "Example B: source reference and phase circuit"
         },
         {
           "slide": 36,
-          "title": "Example B: line and load absorption"
+          "title": "Example B: solve the line current"
         },
         {
           "slide": 37,
-          "title": "Example B: source, line, and load powers"
+          "title": "Example B: load voltage and KVL"
         },
         {
           "slide": 38,
-          "title": "Example B: independent reconstruction checks"
+          "title": "Example B: load terminal line voltage"
         },
         {
           "slide": 39,
+          "title": "Example B: physical delta branch currents"
+        },
+        {
+          "slide": 40,
+          "title": "Example B: source complex power"
+        },
+        {
+          "slide": 41,
+          "title": "Example B: line and load absorption"
+        },
+        {
+          "slide": 42,
+          "title": "Example B: source, line, and load powers"
+        },
+        {
+          "slide": 43,
+          "title": "Example B: independent reconstruction checks"
+        },
+        {
+          "slide": 44,
           "title": "A complete balanced three-phase solution"
         }
       ],
@@ -1366,154 +1478,210 @@
       },
       "source_directory": "L09b_three_phase_examples",
       "source_file": "L09b_three_phase_examples.pdf",
-      "slide_count": 37,
+      "slide_count": 51,
       "slide_outline": [
         {
           "slide": 1,
-          "title": "Lecture map"
+          "title": "Three-Phase AC Circuits"
         },
         {
           "slide": 2,
-          "title": "Balanced set and phase sequence"
+          "title": "Lecture map"
         },
         {
           "slide": 3,
-          "title": "Example 1: a positive-sequence voltage set"
+          "title": "PART 1 — Balanced sets and phase sequence"
         },
         {
           "slide": 4,
-          "title": "Example 1, Q1: positive-sequence B and C voltages"
+          "title": "Balanced set and phase sequence"
         },
         {
           "slide": 5,
-          "title": "Example 1, Q2: all three voltages after a +30° shift"
+          "title": "Example 1: a positive-sequence voltage set"
         },
         {
           "slide": 6,
-          "title": "Example 1, Q3: shifted voltages in rectangular form"
+          "title": "Example 1, Q1: positive-sequence B and C voltages"
         },
         {
           "slide": 7,
-          "title": "Example 1, Q4: balance verification after the shift"
+          "title": "Example 1, Q2: all three voltages after a+30∘ shift"
         },
         {
           "slide": 8,
-          "title": "Y connection: phase and line quantities"
+          "title": "Example 1: before and after rotation"
         },
         {
           "slide": 9,
-          "title": "Example 2: a balanced Y-connected load"
+          "title": "Example 1, Q3: shifted voltages in rectangular form"
         },
         {
           "slide": 10,
-          "title": "Example 2, step 1: line voltage to phase voltage"
+          "title": "Example 1, Q4: balance verification after the shift"
         },
         {
           "slide": 11,
-          "title": "Example 2, step 2: complete the phase-voltage set"
+          "title": "PART 2 — Y connection"
         },
         {
           "slide": 12,
-          "title": "Example 2, step 3: solve the phase-A current"
+          "title": "Y connection: phase and line quantities"
         },
         {
           "slide": 13,
-          "title": "Example 2, step 4: other line currents and neutral"
+          "title": "Example 2: a balanced Y-connected load"
         },
         {
           "slide": 14,
-          "title": "Example 2, step 5: rebuild and verify line voltages"
+          "title": "Example 2: the three-phase Y circuit"
         },
         {
           "slide": 15,
-          "title": "Delta connection: branch quantities and line currents"
+          "title": "Example 2, step 1: line voltage to phase voltage"
         },
         {
           "slide": 16,
-          "title": "Example 3: balanced 13.8-kV delta load"
+          "title": "Example 2, step 2: complete the phase-voltage set"
         },
         {
           "slide": 17,
-          "title": "Example 3, step 1: branch-voltage set"
+          "title": "Example 2: the phase-A equivalent circuit"
         },
         {
           "slide": 18,
-          "title": "Example 3, step 2: branch-current set"
+          "title": "Example 2, step 3: solve the phase-A current"
         },
         {
           "slide": 19,
-          "title": "Example 3, step 3: line current from KCL"
+          "title": "Example 2, step 4: other line currents and neutral"
         },
         {
           "slide": 20,
-          "title": "Example 3, step 4: complete current set and checks"
+          "title": "Example 2, step 5: rebuild and verify line voltages"
         },
         {
           "slide": 21,
-          "title": "Balanced Y–Delta transformation"
+          "title": "PART 3 — Delta connection"
         },
         {
           "slide": 22,
-          "title": "Y–Delta: terminal and branch quantities"
+          "title": "Delta connection: branch quantities and line currents"
         },
         {
           "slide": 23,
-          "title": "Example 4: an equivalent delta for a Y load"
+          "title": "Example 3: balanced 13.8-kV delta load"
         },
         {
           "slide": 24,
-          "title": "Example 4, Q1: Y-to-delta impedance conversion"
+          "title": "Example 3: delta branches and voltage polarities"
         },
         {
           "slide": 25,
-          "title": "Example 4, Q2: delta branch currents"
+          "title": "Example 3, step 1: branch-voltage set"
         },
         {
           "slide": 26,
-          "title": "Example 4, Q3: line-current comparison"
+          "title": "Example 3, step 2: branch-current set"
         },
         {
           "slide": 27,
-          "title": "Example 4, Q4: delta-to-Y conversion"
+          "title": "Example 3: node A and phasor subtraction"
         },
         {
           "slide": 28,
-          "title": "Balanced three-phase power"
+          "title": "Example 3, step 3: line current from KCL"
         },
         {
           "slide": 29,
-          "title": "Source, line, and load power"
+          "title": "Example 3, step 4: complete current set and checks"
         },
         {
           "slide": 30,
-          "title": "Example 5: power with line impedance"
+          "title": "PART 4 — Y–Delta transformation"
         },
         {
           "slide": 31,
-          "title": "Example 5: the source–line–load circuit"
+          "title": "Balanced Y–Delta transformation"
         },
         {
           "slide": 32,
-          "title": "Example 5, step 1: line current"
+          "title": "Y–Delta: terminal and branch quantities"
         },
         {
           "slide": 33,
-          "title": "Example 5, step 2: source complex power"
+          "title": "Example 4: an equivalent delta for a Y load"
         },
         {
           "slide": 34,
-          "title": "Example 5, step 3: three-phase line absorption"
+          "title": "Example 4, Q1: Y-to-delta impedance conversion"
         },
         {
           "slide": 35,
-          "title": "Example 5, step 4: load power by two routes"
+          "title": "Example 4: the two equivalent load connections"
         },
         {
           "slide": 36,
-          "title": "Example 5, step 5: check the power balance"
+          "title": "Example 4, Q2: delta branch currents"
         },
         {
           "slide": 37,
+          "title": "Example 4, Q3: line-current comparison"
+        },
+        {
+          "slide": 38,
+          "title": "Example 4, Q4: delta-to-Y conversion"
+        },
+        {
+          "slide": 39,
+          "title": "PART 5 — Three-phase power"
+        },
+        {
+          "slide": 40,
+          "title": "Balanced three-phase power"
+        },
+        {
+          "slide": 41,
+          "title": "Source, line, and load power"
+        },
+        {
+          "slide": 42,
+          "title": "Example 5: power with line impedance"
+        },
+        {
+          "slide": 43,
+          "title": "Example 5: the source–line–load circuit"
+        },
+        {
+          "slide": 44,
+          "title": "Example 5: the equivalent Y load behind the lines"
+        },
+        {
+          "slide": 45,
+          "title": "Example 5: line impedance in the phase-A circuit"
+        },
+        {
+          "slide": 46,
+          "title": "Example 5, step 1: line current"
+        },
+        {
+          "slide": 47,
+          "title": "Example 5, step 2: source complex power"
+        },
+        {
+          "slide": 48,
+          "title": "Example 5, step 3: three-phase line absorption"
+        },
+        {
+          "slide": 49,
+          "title": "Example 5, step 4: load power by two routes"
+        },
+        {
+          "slide": 50,
+          "title": "Example 5, step 5: check the power balance"
+        },
+        {
+          "slide": 51,
           "title": "Complete solution workflow"
         }
       ],
@@ -1541,142 +1709,158 @@
       },
       "source_directory": "L10_transformer_modeling_i",
       "source_file": "L10_transformer_modeling_i.pdf",
-      "slide_count": 34,
+      "slide_count": 38,
       "slide_outline": [
         {
           "slide": 1,
-          "title": "Lecture outline"
+          "title": "Transformer Modeling I"
         },
         {
           "slide": 2,
-          "title": "Transformers in the power system"
+          "title": "Lecture outline"
         },
         {
           "slide": 3,
-          "title": "Transformers in Power Systems"
+          "title": "PART 1 — Physical operation and variables"
         },
         {
           "slide": 4,
-          "title": "How a transformer works"
+          "title": "Transformers in the power system"
         },
         {
           "slide": 5,
-          "title": "Winding variables and units"
+          "title": "Transformers in Power Systems"
         },
         {
           "slide": 6,
-          "title": "Core material and geometry"
+          "title": "How a transformer works"
         },
         {
           "slide": 7,
-          "title": "Magnetizing current"
+          "title": "Winding variables and units"
         },
         {
           "slide": 8,
-          "title": "Zero winding resistance Ideal assumption 1"
+          "title": "Core material and geometry"
         },
         {
           "slide": 9,
-          "title": "Zero leakage flux Ideal assumption 2"
+          "title": "Magnetizing current"
         },
         {
           "slide": 10,
-          "title": "Infinite core permeability Ideal assumption 3"
+          "title": "PART 2 — Ideal transformer model"
         },
         {
           "slide": 11,
-          "title": "Zero core loss Ideal assumption 4"
+          "title": "Zero winding resistance Ideal assumption 1"
         },
         {
           "slide": 12,
-          "title": "Ideal model and reference directions"
+          "title": "Zero leakage flux Ideal assumption 2"
         },
         {
           "slide": 13,
-          "title": "Flux linkage in an ideal winding"
+          "title": "Infinite core permeability Ideal assumption 3"
         },
         {
           "slide": 14,
-          "title": "Equal flux per turn"
+          "title": "Zero core loss Ideal assumption 4"
         },
         {
           "slide": 15,
-          "title": "Induced winding voltage"
+          "title": "Ideal model and reference directions"
         },
         {
           "slide": 16,
-          "title": "Voltage ratio"
+          "title": "Flux linkage in an ideal winding"
         },
         {
           "slide": 17,
-          "title": "Ampere-turn balance"
+          "title": "Equal flux per turn"
         },
         {
           "slide": 18,
-          "title": "Current ratio"
+          "title": "Induced winding voltage"
         },
         {
           "slide": 19,
-          "title": "Power quantities and units"
+          "title": "Voltage ratio"
         },
         {
           "slide": 20,
-          "title": "Complex-power conservation"
+          "title": "Ampere-turn balance"
         },
         {
           "slide": 21,
-          "title": "Load impedance referred to H"
+          "title": "Current ratio"
         },
         {
           "slide": 22,
-          "title": "Impedance referred to L"
+          "title": "Power quantities and units"
         },
         {
           "slide": 23,
-          "title": "Low-voltage-side equivalent circuit"
+          "title": "Complex-power conservation"
         },
         {
           "slide": 24,
-          "title": "Equivalent circuit referred to H"
+          "title": "Load impedance referred to H"
         },
         {
           "slide": 25,
-          "title": "Example setup"
+          "title": "Impedance referred to L"
         },
         {
           "slide": 26,
-          "title": "Example: Step 1"
+          "title": "Low-voltage-side equivalent circuit"
         },
         {
           "slide": 27,
-          "title": "Example: Step 2"
+          "title": "Equivalent circuit referred to H"
         },
         {
           "slide": 28,
-          "title": "Example: Step 3"
+          "title": "PART 3 — Worked example"
         },
         {
           "slide": 29,
-          "title": "Example: Step 4"
+          "title": "Example setup"
         },
         {
           "slide": 30,
-          "title": "Example: Step 5"
+          "title": "Example: Step 1"
         },
         {
           "slide": 31,
-          "title": "Example: Step 6"
+          "title": "Example: Step 2"
         },
         {
           "slide": 32,
-          "title": "Direct high-side impedance"
+          "title": "Example: Step 3"
         },
         {
           "slide": 33,
-          "title": "Apparent-power check"
+          "title": "Example: Step 4"
         },
         {
           "slide": 34,
+          "title": "Example: Step 5"
+        },
+        {
+          "slide": 35,
+          "title": "Example: Step 6"
+        },
+        {
+          "slide": 36,
+          "title": "Direct high-side impedance"
+        },
+        {
+          "slide": 37,
+          "title": "Apparent-power check"
+        },
+        {
+          "slide": 38,
           "title": "Ideal-transformer summary"
         }
       ],
@@ -1704,118 +1888,134 @@
       },
       "source_directory": "L11_transformer_modeling_ii",
       "source_file": "L11_transformer_modeling_ii.pdf",
-      "slide_count": 28,
+      "slide_count": 32,
       "slide_outline": [
         {
           "slide": 1,
-          "title": "Lecture outline"
+          "title": "Transformer Modeling II"
         },
         {
           "slide": 2,
-          "title": "Ideal-model limitation"
+          "title": "Lecture outline"
         },
         {
           "slide": 3,
-          "title": "Ideal transformer equivalent circuit"
+          "title": "PART 1 — Practical transformer model"
         },
         {
           "slide": 4,
-          "title": "Winding resistance"
+          "title": "Ideal-model limitation"
         },
         {
           "slide": 5,
-          "title": "Leakage flux"
+          "title": "Ideal transformer equivalent circuit"
         },
         {
           "slide": 6,
-          "title": "Why resistance and leakage reactance?"
+          "title": "Winding resistance"
         },
         {
           "slide": 7,
-          "title": "Finite core permeability"
+          "title": "Leakage flux"
         },
         {
           "slide": 8,
-          "title": "Core loss"
+          "title": "Why resistance and leakage reactance?"
         },
         {
           "slide": 9,
-          "title": "Why R_c and j X_m?"
+          "title": "Finite core permeability"
         },
         {
           "slide": 10,
-          "title": "Exact equivalent circuit"
+          "title": "Core loss"
         },
         {
           "slide": 11,
-          "title": "Why referral and approximation?"
+          "title": "Why 𝑅𝑐 and j𝑋𝑚?"
         },
         {
           "slide": 12,
-          "title": "Referral: replace the boxed network"
+          "title": "Exact equivalent circuit"
         },
         {
           "slide": 13,
-          "title": "Refer low-side quantities to H"
+          "title": "PART 2 — Referral and approximation"
         },
         {
           "slide": 14,
-          "title": "Referral derivation"
+          "title": "Why referral and approximation?"
         },
         {
           "slide": 15,
-          "title": "Equivalent circuit referred to H"
+          "title": "Referral: replace the boxed network"
         },
         {
           "slide": 16,
-          "title": "Excitation current"
+          "title": "Refer low-side quantities to H"
         },
         {
           "slide": 17,
-          "title": "Why the excitation branch can move"
+          "title": "Referral derivation"
         },
         {
           "slide": 18,
-          "title": "Input-shunt approximation"
+          "title": "Equivalent circuit referred to H"
         },
         {
           "slide": 19,
-          "title": "Equivalent series impedance"
+          "title": "Excitation current"
         },
         {
           "slide": 20,
-          "title": "Approximate circuit with excitation"
+          "title": "Why the excitation branch can move"
         },
         {
           "slide": 21,
-          "title": "Neglecting excitation current"
+          "title": "Input-shunt approximation"
         },
         {
           "slide": 22,
-          "title": "Neglecting winding resistance"
+          "title": "Equivalent series impedance"
         },
         {
           "slide": 23,
-          "title": "Limits of the steady-state model"
+          "title": "Approximate circuit with excitation"
         },
         {
           "slide": 24,
-          "title": "Example: data and required quantities"
+          "title": "Neglecting excitation current"
         },
         {
           "slide": 25,
-          "title": "Example: circuit referred to H"
+          "title": "Neglecting winding resistance"
         },
         {
           "slide": 26,
-          "title": "Example: load current"
+          "title": "Limits of the steady-state model"
         },
         {
           "slide": 27,
-          "title": "Example: required input voltage"
+          "title": "PART 3 — Worked example"
         },
         {
           "slide": 28,
+          "title": "Example: data and required quantities"
+        },
+        {
+          "slide": 29,
+          "title": "Example: circuit referred to H"
+        },
+        {
+          "slide": 30,
+          "title": "Example: load current"
+        },
+        {
+          "slide": 31,
+          "title": "Example: required input voltage"
+        },
+        {
+          "slide": 32,
           "title": "Example: results and circuit check"
         }
       ],
@@ -1843,146 +2043,162 @@
       },
       "source_directory": "L12_transformer_modeling_iii",
       "source_file": "L12_transformer_modeling_iii.pdf",
-      "slide_count": 35,
+      "slide_count": 39,
       "slide_outline": [
         {
           "slide": 1,
-          "title": "Lecture outline"
+          "title": "Transformer Modeling III"
         },
         {
           "slide": 2,
-          "title": "Determining model parameters"
+          "title": "Lecture outline"
         },
         {
           "slide": 3,
-          "title": "The model established in L11"
+          "title": "Determining model parameters"
         },
         {
           "slide": 4,
-          "title": "Parameters to determine"
+          "title": "The model established in L11"
         },
         {
           "slide": 5,
-          "title": "Open-circuit condition"
+          "title": "Parameters to determine"
         },
         {
           "slide": 6,
-          "title": "Why energize LV for the OC test?"
+          "title": "PART 1 — Open-circuit test"
         },
         {
           "slide": 7,
-          "title": "Open-circuit test"
+          "title": "Open-circuit condition"
         },
         {
           "slide": 8,
-          "title": "Meter readings and RMS phasors"
+          "title": "Why energize LV for the OC test?"
         },
         {
           "slide": 9,
-          "title": "Inferring the current phase"
+          "title": "Open-circuit test"
         },
         {
           "slide": 10,
-          "title": "OC formulas: resolve the measured current"
+          "title": "Meter readings and RMS phasors"
         },
         {
           "slide": 11,
-          "title": "OC formulas: identify the core-loss branch"
+          "title": "Inferring the current phase"
         },
         {
           "slide": 12,
-          "title": "OC formulas: identify the magnetizing branch"
+          "title": "OC formulas: resolve the measured current"
         },
         {
           "slide": 13,
-          "title": "Example: OC measurements"
+          "title": "OC formulas: identify the core-loss branch"
         },
         {
           "slide": 14,
-          "title": "Example: excitation-current components"
+          "title": "OC formulas: identify the magnetizing branch"
         },
         {
           "slide": 15,
-          "title": "Example: core-loss resistance"
+          "title": "Example: OC measurements"
         },
         {
           "slide": 16,
-          "title": "Example: magnetizing reactance"
+          "title": "Example: excitation-current components"
         },
         {
           "slide": 17,
-          "title": "Short-circuit condition"
+          "title": "Example: core-loss resistance"
         },
         {
           "slide": 18,
-          "title": "Why energize HV for the SC test?"
+          "title": "Example: magnetizing reactance"
         },
         {
           "slide": 19,
-          "title": "Short-circuit test"
+          "title": "PART 2 — Short-circuit test"
         },
         {
           "slide": 20,
-          "title": "SC formulas: identify impedance and resistance"
+          "title": "Short-circuit condition"
         },
         {
           "slide": 21,
-          "title": "SC formulas: identify leakage reactance"
+          "title": "Why energize HV for the SC test?"
         },
         {
           "slide": 22,
-          "title": "Example: SC measurements"
+          "title": "Short-circuit test"
         },
         {
           "slide": 23,
-          "title": "Example: SC current phasor"
+          "title": "SC formulas: identify impedance and resistance"
         },
         {
           "slide": 24,
-          "title": "Example: series impedance magnitude"
+          "title": "SC formulas: identify leakage reactance"
         },
         {
           "slide": 25,
-          "title": "Example: series resistance"
+          "title": "Example: SC measurements"
         },
         {
           "slide": 26,
-          "title": "Example: leakage reactance"
+          "title": "Example: SC current phasor"
         },
         {
           "slide": 27,
-          "title": "Putting both test results on HV"
+          "title": "Example: series impedance magnitude"
         },
         {
           "slide": 28,
-          "title": "The L11 model with measured parameters"
+          "title": "Example: series resistance"
         },
         {
           "slide": 29,
-          "title": "Operation at rated load"
+          "title": "Example: leakage reactance"
         },
         {
           "slide": 30,
-          "title": "Voltage regulation: no-load and full-load"
+          "title": "PART 3 — Voltage regulation and efficiency"
         },
         {
           "slide": 31,
-          "title": "Voltage regulation: series voltage drop"
+          "title": "Putting both test results on HV"
         },
         {
           "slide": 32,
-          "title": "Example: voltage regulation"
+          "title": "The L11 model with measured parameters"
         },
         {
           "slide": 33,
-          "title": "Losses in the operating circuit"
+          "title": "Operation at rated load"
         },
         {
           "slide": 34,
-          "title": "Efficiency: real-power balance"
+          "title": "Voltage regulation: no-load and full-load"
         },
         {
           "slide": 35,
+          "title": "Voltage regulation: series voltage drop"
+        },
+        {
+          "slide": 36,
+          "title": "Example: voltage regulation"
+        },
+        {
+          "slide": 37,
+          "title": "Losses in the operating circuit"
+        },
+        {
+          "slide": 38,
+          "title": "Efficiency: real-power balance"
+        },
+        {
+          "slide": 39,
           "title": "Summary: tests, regulation, and efficiency"
         }
       ],
@@ -2010,158 +2226,182 @@
       },
       "source_directory": "L13_per_unit_i",
       "source_file": "L13_per_unit_i.pdf",
-      "slide_count": 38,
+      "slide_count": 44,
       "slide_outline": [
         {
           "slide": 1,
-          "title": "Lecture outline"
+          "title": "Per Unit System I"
         },
         {
           "slide": 2,
-          "title": "What is a per-unit system?"
+          "title": "Lecture outline"
         },
         {
           "slide": 3,
-          "title": "Why use per unit?"
+          "title": "PART 1 — Why per unit?"
         },
         {
           "slide": 4,
-          "title": "Per unit makes voltage levels comparable"
+          "title": "What is a per-unit system?"
         },
         {
           "slide": 5,
-          "title": "One network, several voltage levels"
+          "title": "Why use per unit?"
         },
         {
           "slide": 6,
-          "title": "The same equipment in per unit"
+          "title": "Per unit makes voltage levels comparable"
         },
         {
           "slide": 7,
-          "title": "Equipment operating quantities in per unit"
+          "title": "One network, several voltage levels"
         },
         {
           "slide": 8,
-          "title": "Voltage, current, and power along a line"
+          "title": "The same equipment in per unit"
         },
         {
           "slide": 9,
-          "title": "Four coupled electrical quantities"
+          "title": "Equipment operating quantities in per unit"
         },
         {
           "slide": 10,
-          "title": "Circuit laws couple the four quantities"
+          "title": "Voltage, current, and power along a line"
         },
         {
           "slide": 11,
-          "title": "Two independent bases determine the rest"
+          "title": "PART 2 — Bases and conversion"
         },
         {
           "slide": 12,
-          "title": "Convert all four quantities"
+          "title": "Four coupled electrical quantities"
         },
         {
           "slide": 13,
-          "title": "One impedance base for Z, R, and X"
+          "title": "Circuit laws couple the four quantities"
         },
         {
           "slide": 14,
-          "title": "Admittance and its reciprocal base"
+          "title": "Two independent bases determine the rest"
         },
         {
           "slide": 15,
-          "title": "One power base for P, Q, and S"
+          "title": "Convert all four quantities"
         },
         {
           "slide": 16,
-          "title": "Coherent bases preserve circuit laws"
+          "title": "One impedance base for Z, R, and X"
         },
         {
           "slide": 17,
-          "title": "Two independent bases for Y and delta"
+          "title": "Admittance and its reciprocal base"
         },
         {
           "slide": 18,
-          "title": "Y branch quantities and voltage references"
+          "title": "One power base for P , Q, and S"
         },
         {
           "slide": 19,
-          "title": "Y branch: calculating the bases"
+          "title": "Coherent bases preserve circuit laws"
         },
         {
           "slide": 20,
-          "title": "Y branch: normalized circuit laws"
+          "title": "PART 3 — Three-phase circuits"
         },
         {
           "slide": 21,
-          "title": "Delta branch quantities and current directions"
+          "title": "Two independent bases for Y and delta"
         },
         {
           "slide": 22,
-          "title": "Delta branch: calculating the bases"
+          "title": "Y branch quantities and voltage references"
         },
         {
           "slide": 23,
-          "title": "Delta branch: normalized circuit laws"
+          "title": "Y branch: calculating the bases"
         },
         {
           "slide": 24,
-          "title": "Checking the delta–Y relationship"
+          "title": "Y branch: normalized circuit laws"
         },
         {
           "slide": 25,
-          "title": "Normalization workflow"
+          "title": "Delta branch quantities and current directions"
         },
         {
           "slide": 26,
-          "title": "Per-unit calculation and recovery"
+          "title": "Delta branch: calculating the bases"
         },
         {
           "slide": 27,
-          "title": "Example: circuit data and specified bases"
+          "title": "Delta branch: normalized circuit laws"
         },
         {
           "slide": 28,
-          "title": "Step 2: Derive the current base"
+          "title": "Checking the delta–Y relationship"
         },
         {
           "slide": 29,
-          "title": "Step 2: Derive the impedance base"
+          "title": "PART 4 — Normalization and recovery"
         },
         {
           "slide": 30,
-          "title": "Step 3: Normalize the given data"
+          "title": "Normalization workflow"
         },
         {
           "slide": 31,
-          "title": "The circuit ready for per-unit calculation"
+          "title": "Per-unit calculation and recovery"
         },
         {
           "slide": 32,
-          "title": "Step 4: Calculate the line current"
+          "title": "PART 5 — Single-phase worked example"
         },
         {
           "slide": 33,
-          "title": "Step 4: Calculate the load voltage"
+          "title": "Example: circuit data and specified bases"
         },
         {
           "slide": 34,
-          "title": "Step 4: Calculate the circuit powers"
+          "title": "Step 2: Derive the current base"
         },
         {
           "slide": 35,
-          "title": "Step 5: Recover current and voltage"
+          "title": "Step 2: Derive the impedance base"
         },
         {
           "slide": 36,
-          "title": "Step 5: Recover the circuit powers"
+          "title": "Step 3: Normalize the given data"
         },
         {
           "slide": 37,
-          "title": "Check: the recovered physical circuit"
+          "title": "The circuit ready for per-unit calculation"
         },
         {
           "slide": 38,
+          "title": "Step 4: Calculate the line current"
+        },
+        {
+          "slide": 39,
+          "title": "Step 4: Calculate the load voltage"
+        },
+        {
+          "slide": 40,
+          "title": "Step 4: Calculate the circuit powers"
+        },
+        {
+          "slide": 41,
+          "title": "Step 5: Recover current and voltage"
+        },
+        {
+          "slide": 42,
+          "title": "Step 5: Recover the circuit powers"
+        },
+        {
+          "slide": 43,
+          "title": "Check: the recovered physical circuit"
+        },
+        {
+          "slide": 44,
           "title": "Per-unit summary"
         }
       ],
@@ -2189,142 +2429,158 @@
       },
       "source_directory": "L14_per_unit_ii",
       "source_file": "L14_per_unit_ii.pdf",
-      "slide_count": 34,
+      "slide_count": 38,
       "slide_outline": [
         {
           "slide": 1,
-          "title": "Lecture outline"
+          "title": "Per Unit System II"
         },
         {
           "slide": 2,
-          "title": "The ideal transformer and local bases"
+          "title": "Lecture outline"
         },
         {
           "slide": 3,
-          "title": "Transformer per-unit base rules"
+          "title": "PART 1 — Transformer normalization"
         },
         {
           "slide": 4,
-          "title": "The current and impedance bases on each side"
+          "title": "The ideal transformer and local bases"
         },
         {
           "slide": 5,
-          "title": "Voltage normalization cancels the turns ratio"
+          "title": "Transformer per-unit base rules"
         },
         {
           "slide": 6,
-          "title": "Current normalization cancels the inverse ratio"
+          "title": "The current and impedance bases on each side"
         },
         {
           "slide": 7,
-          "title": "The ideal per-unit circuit"
+          "title": "Voltage normalization cancels the turns ratio"
         },
         {
           "slide": 8,
-          "title": "Approximate circuit referred to H"
+          "title": "Current normalization cancels the inverse ratio"
         },
         {
           "slide": 9,
-          "title": "Equivalent impedance before and after normalization"
+          "title": "The ideal per-unit circuit"
         },
         {
           "slide": 10,
-          "title": "The series per-unit circuit"
+          "title": "Approximate circuit referred to H"
         },
         {
           "slide": 11,
-          "title": "The complete physical circuit"
+          "title": "Equivalent impedance before and after normalization"
         },
         {
           "slide": 12,
-          "title": "Normalization of the excitation branch"
+          "title": "The series per-unit circuit"
         },
         {
           "slide": 13,
-          "title": "The complete per-unit circuit"
+          "title": "The complete physical circuit"
         },
         {
           "slide": 14,
-          "title": "Transformer normalization: summary"
+          "title": "Normalization of the excitation branch"
         },
         {
           "slide": 15,
-          "title": "The goal: one complete per-unit circuit"
+          "title": "The complete per-unit circuit"
         },
         {
           "slide": 16,
-          "title": "The supplied component bases are incompatible"
+          "title": "Transformer normalization: summary"
         },
         {
           "slide": 17,
-          "title": "System bases for every component"
+          "title": "PART 2 — System bases and equipment-base conversion"
         },
         {
           "slide": 18,
-          "title": "Change of base"
+          "title": "The goal: one complete per-unit circuit"
         },
         {
           "slide": 19,
-          "title": "Voltage and current"
+          "title": "The supplied component bases are incompatible"
         },
         {
           "slide": 20,
-          "title": "Impedance"
+          "title": "System bases for every component"
         },
         {
           "slide": 21,
-          "title": "Admittance"
+          "title": "Change of base"
         },
         {
           "slide": 22,
-          "title": "Power"
+          "title": "Voltage and current"
         },
         {
           "slide": 23,
-          "title": "System application"
+          "title": "Impedance"
         },
         {
           "slide": 24,
-          "title": "Example circuit"
+          "title": "Admittance"
         },
         {
           "slide": 25,
-          "title": "Step 1: select corresponding voltage bases"
+          "title": "Power"
         },
         {
           "slide": 26,
-          "title": "Step 2: calculate both impedance bases"
+          "title": "System application"
         },
         {
           "slide": 27,
-          "title": "Step 3: normalize directly on the 120-V side"
+          "title": "PART 3 — Worked example"
         },
         {
           "slide": 28,
-          "title": "Step 4: verify from the 480-V side"
+          "title": "Example circuit"
         },
         {
           "slide": 29,
-          "title": "The per-unit result on both sides"
+          "title": "Step 1: select corresponding voltage bases"
         },
         {
           "slide": 30,
-          "title": "The transformer series circuit in per unit"
+          "title": "Step 2: calculate both impedance bases"
         },
         {
           "slide": 31,
-          "title": "Recovering quantities on the correct side"
+          "title": "Step 3: normalize directly on the 120-V side"
         },
         {
           "slide": 32,
-          "title": "The same transformer on new system bases"
+          "title": "Step 4: verify from the 480-V side"
         },
         {
           "slide": 33,
-          "title": "The new bases preserve the physical impedance"
+          "title": "The per-unit result on both sides"
         },
         {
           "slide": 34,
+          "title": "The transformer series circuit in per unit"
+        },
+        {
+          "slide": 35,
+          "title": "Recovering quantities on the correct side"
+        },
+        {
+          "slide": 36,
+          "title": "The same transformer on new system bases"
+        },
+        {
+          "slide": 37,
+          "title": "The new bases preserve the physical impedance"
+        },
+        {
+          "slide": 38,
           "title": "Summary"
         }
       ],
@@ -2352,194 +2608,198 @@
       },
       "source_directory": "L15_per_unit_iii",
       "source_file": "L15_per_unit_iii.pdf",
-      "slide_count": 47,
+      "slide_count": 48,
       "slide_outline": [
         {
           "slide": 1,
-          "title": "Lecture outline"
+          "title": "Per Unit System III"
         },
         {
           "slide": 2,
-          "title": "Part 1: single-phase voltage levels"
+          "title": "Lecture outline"
         },
         {
           "slide": 3,
-          "title": "Example 1: circuit and data"
+          "title": "Part 1: single-phase voltage levels"
         },
         {
           "slide": 4,
-          "title": "Example 1: questions"
+          "title": "Example 1: circuit and data"
         },
         {
           "slide": 5,
-          "title": "Example 1 workflow: bases and current"
+          "title": "Example 1: questions"
         },
         {
           "slide": 6,
-          "title": "Example 1 workflow: voltages and power"
+          "title": "Example 1 workflow: bases and current"
         },
         {
           "slide": 7,
-          "title": "E1 Step 1: single-phase bases"
+          "title": "Example 1 workflow: voltages and power"
         },
         {
           "slide": 8,
-          "title": "E1 Step 1: normalized data"
+          "title": "E1 Step 1: single-phase bases"
         },
         {
           "slide": 9,
-          "title": "E1 Step 2: PU circuit"
+          "title": "E1 Step 1: normalized data"
         },
         {
           "slide": 10,
-          "title": "E1 Step 2: network impedance"
+          "title": "E1 Step 2: PU circuit"
         },
         {
           "slide": 11,
-          "title": "E1 Step 2: total impedance"
+          "title": "E1 Step 2: network impedance"
         },
         {
           "slide": 12,
-          "title": "E1 Step 2: series current"
+          "title": "E1 Step 2: total impedance"
         },
         {
           "slide": 13,
-          "title": "E1 Step 3: T1 drop"
+          "title": "E1 Step 2: series current"
         },
         {
           "slide": 14,
-          "title": "E1 Step 3: bus B2"
+          "title": "E1 Step 3: T1 drop"
         },
         {
           "slide": 15,
-          "title": "E1 Step 3: line drop"
+          "title": "E1 Step 3: bus B2"
         },
         {
           "slide": 16,
-          "title": "E1 Step 3: bus B3"
+          "title": "E1 Step 3: line drop"
         },
         {
           "slide": 17,
-          "title": "E1 Step 3: bus B4"
+          "title": "E1 Step 3: bus B3"
         },
         {
           "slide": 18,
-          "title": "E1 Step 3: voltage check"
+          "title": "E1 Step 3: bus B4"
         },
         {
           "slide": 19,
-          "title": "E1 Step 3: load voltage"
+          "title": "E1 Step 3: voltage check"
         },
         {
           "slide": 20,
-          "title": "E1 Step 3: actual currents"
+          "title": "E1 Step 3: load voltage"
         },
         {
           "slide": 21,
-          "title": "E1 Step 3: voltage results"
+          "title": "E1 Step 3: actual currents"
         },
         {
           "slide": 22,
-          "title": "E1 Step 4: source power"
+          "title": "E1 Step 3: voltage results"
         },
         {
           "slide": 23,
-          "title": "E1 Step 4: absorbed powers"
+          "title": "E1 Step 4: source power"
         },
         {
           "slide": 24,
-          "title": "E1 Step 4: power balance"
+          "title": "E1 Step 4: absorbed powers"
         },
         {
           "slide": 25,
-          "title": "Example 1: final answer"
+          "title": "E1 Step 4: power balance"
         },
         {
           "slide": 26,
-          "title": "Part 2: three-phase Y–Δ normalization"
+          "title": "Example 1: final answer"
         },
         {
           "slide": 27,
-          "title": "Example 2: circuit and data"
+          "title": "Part 2: three-phase Y– Δ normalization"
         },
         {
           "slide": 28,
-          "title": "Example 2: questions"
+          "title": "Example 2: circuit and data"
         },
         {
           "slide": 29,
-          "title": "Example 2 workflow: connection and bases"
+          "title": "Example 2: questions"
         },
         {
           "slide": 30,
-          "title": "Example 2 workflow: solve and restore"
+          "title": "Example 2 workflow: connection and bases"
         },
         {
           "slide": 31,
-          "title": "E2 Step 1: Y–delta conversion"
+          "title": "Example 2 workflow: solve and restore"
         },
         {
           "slide": 32,
-          "title": "E2 Step 1: equivalent Y load"
+          "title": "E2 Step 1: Y–delta conversion"
         },
         {
           "slide": 33,
-          "title": "E2 Step 2: three-phase bases"
+          "title": "E2 Step 1: equivalent Y load"
         },
         {
           "slide": 34,
-          "title": "E2 Step 2: source phase voltage"
+          "title": "E2 Step 2: three-phase bases"
         },
         {
           "slide": 35,
-          "title": "E2 Step 2: normalized data"
+          "title": "E2 Step 2: source phase voltage"
         },
         {
           "slide": 36,
-          "title": "E2 Step 2: delta on the same base"
+          "title": "E2 Step 2: normalized data"
         },
         {
           "slide": 37,
-          "title": "E2 Step 2: equivalent PU circuit"
+          "title": "E2 Step 2: delta on the same base"
         },
         {
           "slide": 38,
-          "title": "E2 Step 3: line current"
+          "title": "E2 Step 2: equivalent PU circuit"
         },
         {
           "slide": 39,
-          "title": "E2 Step 3: equivalent phase voltage"
+          "title": "E2 Step 3: line current"
         },
         {
           "slide": 40,
-          "title": "E2 Step 3: load line voltage"
+          "title": "E2 Step 3: equivalent phase voltage"
         },
         {
           "slide": 41,
-          "title": "E2 Step 4: delta branch voltages"
+          "title": "E2 Step 3: load line voltage"
         },
         {
           "slide": 42,
-          "title": "E2 Step 4: delta branch currents"
+          "title": "E2 Step 4: delta branch voltages"
         },
         {
           "slide": 43,
-          "title": "E2 Step 4: line-current check"
+          "title": "E2 Step 4: delta branch currents"
         },
         {
           "slide": 44,
-          "title": "E2 Step 4: load power in pu"
+          "title": "E2 Step 4: line-current check"
         },
         {
           "slide": 45,
-          "title": "E2 Step 4: Y–delta power check"
+          "title": "E2 Step 4: load power in pu"
         },
         {
           "slide": 46,
-          "title": "Example 2: circuit answer"
+          "title": "E2 Step 4: Y–delta power check"
         },
         {
           "slide": 47,
+          "title": "Example 2: circuit answer"
+        },
+        {
+          "slide": 48,
           "title": "Two examples: base conventions"
         }
       ],

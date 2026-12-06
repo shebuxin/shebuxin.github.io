@@ -2,7 +2,7 @@
   'use strict';
   const defaults={
     overview:{load_mw:80,load_mvar:30,shunt_mvar:10,line_loss_mw:3,line_mvar:5,transformer_loss_mw:1,transformer_mvar:2,transmission_kv:138},
-    generation:{demand_scale:1,accredited_mw:4850,prm_percent:15,hours:2000,gt_fixed:217000,gt_variable:40.901,cc_fixed:284000,cc_variable:26.05,wind_mw:500,solar_mw:300,wind_credit:0,solar_credit:0},
+    generation:{demand_scale:1,accredited_mw:4850,prm_percent:15,hours:2000,gt_fixed:217000,gt_variable:40.901,cc_fixed:284000,cc_variable:26.05,wind_mw:500,solar_mw:300,wind_credit:1,solar_credit:1},
     'single-phase':{voltage_rms:120,current_rms:10,delta_deg:50,omega:377,target_pf:0.95},
     'three-phase':{voltage_ll:400,resistance:20,reactance:15,connection:'wye',sequence:'abc',phase_ref_deg:0,omega:377},
     transformers:{h_kv:138,turns_ratio:10,s_mva:30,loading:0.8,power_factor:0.9,h_connection:'wye',l_connection:'wye',r_pu:0.01,x_pu:0.08,core_kw:30,oc_v:240,oc_a:2,oc_w:120,sc_v:120,sc_a:4.1667,sc_w:180},
@@ -381,7 +381,7 @@
     return{metrics:{p_w:P,q_var:Q,s_va:p.voltage_rms*p.current_rms,pf:p.current_rms===0?null:Math.cos(rad(p.delta_deg)),capacitor_var:qc,capacitance_uf:qc/(p.omega*p.voltage_rms**2)*1e6,corrected_pf:correctedS===0?null:P/correctedS,current_after_a:correctedS/p.voltage_rms,frequency_hz:p.omega/(2*Math.PI)},
       phasors:{V:describe(polar(p.voltage_rms,0)),I:describe(polar(p.current_rms,-p.delta_deg))},
       checks:{power_triangle:p.voltage_rms*p.current_rms-Math.hypot(P,Q)},
-      plots:[plot(x,{'v / peak':vn,'i / peak':inorm},'ms','normalized'),plot(x,{'p(t)':vn.map((v,i)=>2*p.voltage_rms*p.current_rms*v*inorm[i]),'P (average)':x.map(()=>P)},'ms','W')]};
+      plots:[plot(x,p.current_rms>0?{'v / peak':vn,'i / peak':inorm}:{'v / peak':vn},'ms','normalized'),plot(x,{'p(t)':vn.map((v,i)=>2*p.voltage_rms*p.current_rms*v*inorm[i]),'P (average)':x.map(()=>P)},'ms','W')]};
   }
   function threePhase(p){
     positive(p,['voltage_ll','omega']);nonnegative(p,['resistance']);if(Math.hypot(p.resistance,p.reactance)===0)throw Error('Load impedance must be nonzero');choice(p,'connection',['wye','delta']);choice(p,'sequence',['abc','acb']);
@@ -452,9 +452,11 @@
       const ic=p.oc_w/p.oc_v,im=Math.sqrt(p.oc_a**2-ic**2),rc=p.oc_v**2/p.oc_w,xm=p.oc_v/im;
       const z=p.sc_v/p.sc_a,r=p.sc_w/p.sc_a**2,x=Math.sqrt(Math.max(0,z*z-r*r));
       const fractions=Array.from({length:41},(_,i)=>i/40);
-      return{metrics:{h_winding_kv:hW,l_winding_kv:lW,l_line_kv:lLine,line_ratio:p.h_kv/lLine,h_line_a:iH,l_line_a:iL,h_winding_a:iH/(p.h_connection==='delta'?Math.sqrt(3):1),l_winding_a:iL/(p.l_connection==='delta'?Math.sqrt(3):1),output_mw:outputMW,copper_loss_mw:copper,efficiency_percent:outputMW===0?0:outputMW/(outputMW+copper+core)*100,regulation_percent:reg*100,loaded_l_line_kv:lLine*(1-reg),rc_lv_ohm:rc,xm_lv_ohm:xm,req_hv_ohm:r,xeq_hv_ohm:x,rc_hv_ohm:100*rc,xm_hv_ohm:100*xm},
+      const efficiencyLoads=core===0?fractions.slice(1):fractions;
+      const inputMW=outputMW+copper+core;
+      return{metrics:{h_winding_kv:hW,l_winding_kv:lW,l_line_kv:lLine,line_ratio:p.h_kv/lLine,h_line_a:iH,l_line_a:iL,h_winding_a:iH/(p.h_connection==='delta'?Math.sqrt(3):1),l_winding_a:iL/(p.l_connection==='delta'?Math.sqrt(3):1),output_mw:outputMW,copper_loss_mw:copper,efficiency_percent:inputMW===0?null:100*outputMW/inputMW,regulation_percent:reg*100,loaded_l_line_kv:lLine*(1-reg),rc_lv_ohm:rc,xm_lv_ohm:xm,req_hv_ohm:r,xeq_hv_ohm:x,rc_hv_ohm:100*rc,xm_hv_ohm:100*xm},
         checks:{ideal_bank_power:S-Math.sqrt(3)*lLine*iL/1000,ampere_turn_ratio:p.turns_ratio*(iH/(p.h_connection==='delta'?Math.sqrt(3):1))-(iL/(p.l_connection==='delta'?Math.sqrt(3):1))},
-        plots:[plot(fractions,{'approx. regulation':fractions.map(v=>100*v*(p.r_pu*p.power_factor+p.x_pu*sin))},'loading pu','%'),plot(fractions,{'efficiency':fractions.map(v=>{const out=p.s_mva*v*p.power_factor;return out===0?0:100*out/(out+p.r_pu*p.s_mva*v*v+core);})},'loading pu','%')]};
+        plots:[plot(fractions,{'approx. regulation':fractions.map(v=>100*v*(p.r_pu*p.power_factor+p.x_pu*sin))},'loading pu','%'),plot(efficiencyLoads,{'efficiency':efficiencyLoads.map(v=>{const out=p.s_mva*v*p.power_factor;return out===0?0:100*out/(out+p.r_pu*p.s_mva*v*v+core);})},'loading pu','%')]};
     },
     'per-unit'(p){
       positive(p,['s_base_mva','v_base_h_kv','turns_ratio','v_actual_l_kv']);nonnegative(p,['current_a']);range(p,'power_factor',0.01,1);choice(p,'system',['single-phase','three-phase']);

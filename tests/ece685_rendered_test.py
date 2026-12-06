@@ -50,6 +50,18 @@ class Page(HTMLParser):
 
 
 class LectureShellTest(unittest.TestCase):
+    def test_outline_indexes_the_published_pdf_pages(self):
+        for lecture in MANIFEST["lectures"]:
+            with self.subTest(lecture=lecture["id"]):
+                count = SLIDES[lecture["id"]]["page_count"]
+                self.assertEqual(lecture["slide_count"], count)
+                numbers = [item["slide"] for item in lecture["slide_outline"]]
+                self.assertEqual(numbers, sorted(set(numbers)))
+                self.assertTrue(all(1 <= n <= count for n in numbers))
+        lecture = next(item for item in MANIFEST["lectures"] if item["id"] == "L05")
+        headings = {item["slide"]: item["title"] for item in lecture["slide_outline"]}
+        self.assertEqual(headings[30], "Practice problem")
+
     def test_one_complete_navigation_and_release_states(self):
         ids = [lecture["id"] for lecture in MANIFEST["lectures"]]
         released = [lecture for lecture in MANIFEST["lectures"] if lecture["status"] == "live"]

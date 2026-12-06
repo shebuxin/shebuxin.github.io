@@ -39,8 +39,8 @@
         }
       ],
       "opening": {
-        "zh": "负荷需要 80 MW、30 Mvar。若线路和变压器有损耗，发电机能只提供 80 MW 吗？先预测并联电容改变哪一项。",
-        "en": "A load requires 80 MW and 30 Mvar. Can the generator supply only 80 MW when equipment has losses? Predict which quantity shunt capacitors change."
+        "zh": "本网页练习的负荷需要 80 MW、30 Mvar。若线路和变压器有损耗，发电机能只提供 80 MW 吗？先预测并联电容改变哪一项。",
+        "en": "In this web exercise, a load requires 80 MW and 30 Mvar. Can the generator supply only 80 MW when equipment has losses? Predict which quantity shunt capacitors change."
       },
       "concepts": [
         {
@@ -336,8 +336,8 @@
         }
       ],
       "limits": {
-        "zh": "这是采用给定损耗的功率账本；电流按平衡三相关系估算。改变电压会改变估算电流，损耗仍由输入给定。",
-        "en": "This account uses prescribed equipment losses and a balanced three-phase current estimate. Voltage changes the estimated current; loss values remain input data."
+        "zh": "这是采用给定损耗的功率账本；电流按平衡三相关系估算。改变电压会改变估算电流，损耗仍由输入给定。 要复现 L02 课件第 27 页，将负荷设为 90 MW、30 Mvar，电容设为 12 Mvar，线路吸收设为 2 MW、8 Mvar，变压器吸收设为 1 MW、4 Mvar。此时发电机输出为 93 MW、30 Mvar。",
+        "en": "This account uses prescribed equipment losses and a balanced three-phase current estimate. Voltage changes the estimated current; loss values remain input data. For the L02 slide 27 case, set the load to 90 MW and 30 Mvar, the capacitor to 12 Mvar, line absorption to 2 MW and 8 Mvar, and transformer absorption to 1 MW and 4 Mvar. Generator output is then 93 MW and 30 Mvar."
       },
       "challenge": {
         "zh": "比较 69 kV 与 138 kV 的电流。解释为何实际线路的 I<sup>2</sup>R 损耗需要另一个阻抗模型来计算。",
@@ -814,8 +814,8 @@
           "en": "The simplified L04 net load assigns 1800 MW to CC; rounding to four CC units leaves six GT units for peak coverage."
         },
         {
-          "zh": "默认风光容量信用为 0；再加 7 台 GT，可信容量 4915 MW ≥ 4830 MW 备用目标。",
-          "en": "Default renewable capacity credit is zero; seven additional GT units give 4915 MW ≥ the 4830 MW reserve target."
+          "zh": "课件将 800 MW 风光容量全额计入。4 台 CC 和 6 台 GT 加上风光共 4238 MW；再加 3 台 GT 后为 4871 MW，超过 4830 MW 目标。若将两项容量信用调为零，则需追加 7 台 GT，合计 4915 MW。",
+          "en": "The slide credits all 800 MW of wind and solar. Four CC and six GT units bring the total to 4238 MW. Three more GT units bring it to 4871 MW, above the 4830 MW target. With both renewable credits set to zero, seven additional GT units are needed (4915 MW)."
         }
       ],
       "limits": {
@@ -894,6 +894,16 @@
             "en": "284000 + 26.05 T",
             "zh": "284000 + 26.05 T"
           }
+        },
+        {
+          "label": {
+            "en": "Annual portfolio example (L04)",
+            "zh": "年度组合算例（L04）"
+          },
+          "value": {
+            "en": "4200 MW peak, 500 MW wind and 300 MW solar at full credit; 543 MW per CC and 211 MW per GT.",
+            "zh": "峰值 4200 MW；风电 500 MW、光伏 300 MW，全额计入；每台 CC 为 543 MW，每台 GT 为 211 MW。"
+          }
         }
       ]
     },
@@ -961,10 +971,10 @@
             "en": "3. Power triangle"
           },
           "body": {
-            "zh": "P 是 |S| 在有功轴上的投影，pf = P/|S|。负 Q 表示超前电流；只写 pf 数值会遗漏超前或滞后信息。瞬时功率含振荡项，但平均值为 P。",
-            "en": "P is the real-axis projection of |S| and pf = P/|S|. Negative Q means leading current; a pf number alone omits lead/lag. Instantaneous power oscillates while its average is P."
+            "en": "Real power P is the real part of complex power S. For nonzero apparent power, pf = P/|S|. Under the passive sign convention a leading current gives negative Q. The cycle average of instantaneous power is P.",
+            "zh": "有功功率 P 是复功率 S 的实部。视在功率非零时，pf = P/|S|。采用被动符号约定时，超前电流对应负 Q。瞬时功率在一个周期内的平均值为 P。"
           },
-          "formula": "|S|^2=P^2+Q^2,\\qquad pf=\\cos\\Delta\\phi"
+          "formula": "|S|^2=P^2+Q^2,\\qquad \\mathrm{pf}=P/|S|=\\cos\\Delta\\phi\\quad (|S|>0)"
         },
         {
           "title": {
@@ -972,10 +982,10 @@
             "en": "4. Shunt correction"
           },
           "body": {
-            "zh": "保持负荷 P 不变，目标滞后无功为 P tan(arccos pf目标)。电容提供 <var>Q<sub>c</sub></var> = Q负荷−Q目标。只有需要减少感性无功时才增加电容；已经满足目标或为容性负荷时，本实验不增加电容。",
-            "en": "Keep load P fixed. Target lagging Q is P tan(arccos target pf), and <var>Q<sub>c</sub></var> = <var>Q<sub>load</sub></var>−<var>Q<sub>target</sub></var>. Add capacitance only to reduce inductive Q; this lab adds none when the target is already met or the load is capacitive."
+            "zh": "保持负荷有功 P 不变。在目标滞后功率因数下，电源提供的无功为 P tan(arccos pf目标)。负荷无功超过该值的部分由电容提供；已达到目标或负荷呈容性时，所需电容为零。",
+            "en": "Keep load P fixed. At the target lagging power factor, the source supplies reactive power P tan(arccos target pf). The capacitor supplies the excess of load Q over that value, with a minimum rating of zero."
           },
-          "formula": "Q_c=Q-P\\tan(\\cos^{-1}pf_t),\\quad C=\\frac{Q_c}{\\omega V^2}"
+          "formula": "Q_c=\\max\\!\\left(0,Q-P\\tan(\\cos^{-1}\\mathrm{pf}_t)\\right),\\quad C=\\frac{Q_c}{\\omega V^2}"
         }
       ],
       "controls": [
@@ -1012,7 +1022,7 @@
             "en": "Voltage minus current phase"
           },
           "unit": "°",
-          "step": 1,
+          "step": 0.01,
           "advanced": false,
           "type": "range",
           "min": -80,
@@ -1214,8 +1224,8 @@
         }
       ],
       "limits": {
-        "zh": "模型为单频正弦稳态、恒定电压和固定负荷功率。电容补偿改变电源无功和电流；归一化曲线只比较相位。",
-        "en": "The model assumes single-frequency sinusoidal steady state, fixed voltage, and fixed load power. Correction changes source Q and current; normalized curves compare phase only."
+        "zh": "模型为单频正弦稳态、恒定电压和固定负荷功率。电容补偿改变电源无功和电流；归一化曲线只比较相位。 电流为零时，功率因数与按峰值归一化的电流均无定义，瞬时功率为零。 L06–L07 课件算例使用 240 V、24 A、滞后功率因数 0.80（相位差约 36.87°）。",
+        "en": "The model assumes single-frequency sinusoidal steady state, fixed voltage, and fixed load power. Correction changes source Q and current; normalized curves compare phase only. At zero current, power factor and peak-normalized current are undefined; instantaneous power is zero. To reproduce the L06–L07 slide example, use 240 V, 24 A and a lagging power factor of 0.80 (phase difference ≈ 36.87°)."
       },
       "challenge": {
         "zh": "将 Δφ 改为 −30°，解释 Q 的符号和“无新增电容”。修改 Python 中的相位，检查 P<sup>2</sup>+Q<sup>2</sup> = |S|<sup>2</sup>。",
@@ -2237,8 +2247,8 @@
         }
       ],
       "limits": {
-        "zh": "三相组采用理想绕组幅值关系与小压降一阶近似。L12 试验是另一台固定 10 kVA 单相变压器；其试验参数不直接写入三相组。L17–L18 为后续的接线拓展。",
-        "en": "The bank uses ideal winding magnitudes and first-order small-drop approximations. L12 tests concern a separate fixed 10 kVA single-phase unit; they do not parameterize this bank. L17–L18 are the later connection extension."
+        "zh": "三相组采用理想绕组幅值关系与小压降一阶近似。L12 试验是另一台固定 10 kVA 单相变压器；其试验参数不直接写入三相组。L17–L18 为后续的接线拓展。 效率是输出有功功率与输入有功功率之比，两者均为零时效率无定义。",
+        "en": "The bank uses ideal winding magnitudes and first-order small-drop approximations. L12 tests concern a separate fixed 10 kVA single-phase unit; they do not parameterize this bank. L17–L18 are the later connection extension. Efficiency is output real power divided by input real power and is undefined when both are zero."
       },
       "challenge": {
         "zh": "切换 Δ–Y，检查线比 a/√3；再提高 OC 有功至超过 VI，观察读数相容性提示，并解释无效测量为何不能推算参数。",
@@ -2721,8 +2731,8 @@
         }
       ],
       "limits": {
-        "zh": "本实验使用对应电压比、统一功率基准和一段固定物理阻抗。切换单相/三相会改变额定量的含义，标签中已明确电压和总功率约定。",
-        "en": "This lab uses corresponding voltage ratios, one power base, and a fixed physical impedance. Switching single/three-phase changes quantity interpretation; labels state voltage and total-power conventions."
+        "zh": "本实验使用对应电压比、统一功率基准和一段固定物理阻抗。切换单相/三相会改变额定量的含义，标签中已明确电压和总功率约定。 阻抗折算和端口电压、电流、功率的归一化是两项独立练习。输入的电压与电流无需与给定阻抗构成同一支路的欧姆定律关系。",
+        "en": "This lab uses corresponding voltage ratios, one power base, and a fixed physical impedance. Switching single/three-phase changes quantity interpretation; labels state voltage and total-power conventions. Impedance referral and the normalization of terminal voltage, current and power are separate exercises. The entered voltage and current need not satisfy Ohm’s law across the entered impedance."
       },
       "challenge": {
         "zh": "先只改变 <var>S<sub>b</sub></var>，核对物理阻抗还原；再改变 <var>V<sub>b,H</sub></var>，观察平方比例。修改 Python 换基准公式并通过还原误差检查。",
@@ -3165,8 +3175,8 @@
         {
           "en": "Use the bank rating for line current and the per-phase rating for coil current. On the delta side the line-current magnitude is √3 times the coil-current magnitude.",
           "zh": "用三相总容量求线电流，用单相容量求绕组电流。三角形侧线电流幅值等于绕组电流幅值的 √3 倍。",
-          "formula": "I_{H,\\mathrm{line}}\\approx251.022\\ \\mathrm{A},\\quad I_{L,\\mathrm{coil}}\\approx2510.218\\ \\mathrm{A},\\quad I_{L,\\mathrm{line}}\\approx4347.826\\ \\mathrm{A}",
-          "fallback": "251.022 A · 2510.218 A · 4347.826 A"
+          "formula": "I_{H,\\mathrm{line}}\\approx251.022\\ \\mathrm{A},\\quad I_{L,\\mathrm{coil}}\\approx2510.219\\ \\mathrm{A},\\quad I_{L,\\mathrm{line}}\\approx4347.826\\ \\mathrm{A}",
+          "fallback": "251.022 A · 2510.219 A · 4347.826 A"
         }
       ],
       "practice": [
@@ -3550,8 +3560,8 @@
         {
           "key": "z_h_re_ohm",
           "label": {
-            "en": "Physical HV phase resistance",
-            "zh": "实际高压相电阻"
+            "en": "Equivalent series resistance referred to HV (per Y phase)",
+            "zh": "折算到高压侧的等效串联电阻（每个 Y 相）"
           },
           "unit": "Ω",
           "digits": 4
@@ -3559,8 +3569,8 @@
         {
           "key": "z_l_delta_re_ohm",
           "label": {
-            "en": "Physical LV delta winding resistance",
-            "zh": "实际低压 Δ 绕组电阻"
+            "en": "Equivalent series resistance referred to LV (per Δ branch)",
+            "zh": "折算到低压侧的等效串联电阻（每条 Δ 支路）"
           },
           "unit": "Ω",
           "digits": 6
@@ -3631,8 +3641,8 @@
           "fallback": "(0.006 + j0.090) × 100 / 60 = 0.010 + j0.150 · 138² / 100 = 190.44 Ω"
         },
         {
-          "en": "Recover the per-phase impedances in ohms. On the LV side each physical delta winding has three times the equivalent wye impedance.",
-          "zh": "将每相标幺阻抗还原为欧姆值。低压侧实际三角形绕组阻抗为等效星形阻抗的三倍。",
+          "en": "Refer the combined series impedance to each side. At the LV terminals a balanced delta with three times the per-phase wye impedance gives the same terminal behavior. The bank impedance alone cannot separate the two windings’ copper resistances.",
+          "zh": "将两侧绕组的合计串联阻抗折算到指定侧。在低压端，平衡 Δ 每支路取等效 Y 每相阻抗的三倍，端口特性相同。仅凭整台变压器的等效阻抗无法分别求出两侧绕组的铜阻。",
           "formula": "\\begin{aligned}Z_{Y,H}&=(1.9044+\\mathrm{j}28.566)\\ \\Omega\\\\ Z_{Y,L}&=(0.019044+\\mathrm{j}0.28566)\\ \\Omega\\\\ Z_{\\Delta,L}&=(0.057132+\\mathrm{j}0.85698)\\ \\Omega\\end{aligned}",
           "fallback": "(1.9044 + j28.566) Ω · (0.019044 + j0.28566) Ω · (0.057132 + j0.85698) Ω"
         },
@@ -3679,8 +3689,8 @@
         {
           "key": "z_l_delta_re_ohm",
           "label": {
-            "en": "LV delta winding resistance",
-            "zh": "低压 Δ 绕组电阻"
+            "en": "Equivalent series resistance referred to LV (per Δ branch)",
+            "zh": "折算到低压侧的等效串联电阻（每条 Δ 支路）"
           },
           "unit": "Ω",
           "hint": {
@@ -3913,7 +3923,7 @@
           "unit": "km",
           "min": 10,
           "max": 300,
-          "step": 0.1,
+          "step": 0.0001,
           "advanced": true,
           "type": "range"
         },
@@ -3926,7 +3936,7 @@
           "unit": "Ω·m",
           "min": 1e-08,
           "max": 4e-08,
-          "step": 1e-10,
+          "step": 1e-12,
           "advanced": true,
           "type": "range"
         },
@@ -4382,7 +4392,7 @@
           "unit": "km",
           "min": 10,
           "max": 300,
-          "step": 0.1,
+          "step": 0.0001,
           "advanced": true,
           "type": "range"
         },
@@ -4811,7 +4821,7 @@
           "unit": "km",
           "min": 10,
           "max": 300,
-          "step": 0.1,
+          "step": 0.0001,
           "advanced": true,
           "type": "range"
         },
@@ -5428,7 +5438,7 @@
           "unit": "Ω/km",
           "min": 0.01,
           "max": 0.1,
-          "step": 1e-06,
+          "step": "any",
           "advanced": true,
           "type": "number"
         },
@@ -6139,8 +6149,8 @@
             "zh": "计算 <var>P<sub>3</sub></var>"
           },
           "hint": {
-            "en": "Conjugate <var>I<sub>3</sub></var> and multiply by <var>V<sub>3</sub></var>. A load bus has negative net injection.",
-            "zh": "对 <var>I<sub>3</sub></var> 取共轭后乘 <var>V<sub>3</sub></var>；负荷母线的净注入为负。"
+            "en": "Calculate the real part of <var>V<sub>3</sub>I<sub>3</sub></var><sup>∗</sup> at the trial voltages. Compare this value with the specified load injection of −0.90 pu.",
+            "zh": "用试探电压计算 <var>V<sub>3</sub>I<sub>3</sub></var><sup>∗</sup> 的实部，再与指定负荷注入 −0.90 pu 比较。"
           },
           "unit": "pu",
           "tolerance": 1e-05
@@ -6910,7 +6920,7 @@
             "zh": "7. 无有功损耗不等于无无功吸收"
           },
           "body": {
-            "en": "Both terminal powers are positive into the line. At equal angles and <var>V<sub>i</sub></var>><var>V<sub>k</sub></var>, the high-voltage end supplies Q and the other end receives part of it; the line absorbs the difference. At nonzero angle, both ends may supply Q. The separate line controls and curves do not change the full three-bus network or certify a secure operating region.",
+            "en": "The positive reference direction at each terminal points into the line. At equal angles and <var>V<sub>i</sub></var>><var>V<sub>k</sub></var>, the high-voltage end supplies Q and the other end receives part of it; the line absorbs the difference. At nonzero angle, both ends may supply Q. The separate line controls and curves do not change the full three-bus network or certify a secure operating region.",
             "zh": "两端功率均以进入线路为正。等相角且 <var>V<sub>i</sub></var>><var>V<sub>k</sub></var> 时，高压端提供无功，另一端接收其中一部分，线路吸收其差额。相角差非零时，两端都可能提供无功。独立线路的控件与曲线不改变完整三母线网络，也不用于认证安全运行区。"
           },
           "formula": "\\begin{gathered}Q_{ik}=\\frac{|V_i|^2-|V_i||V_k|\\cos\\delta}{X}\\\\Q_{ki}=\\frac{|V_k|^2-|V_i||V_k|\\cos\\delta}{X}\\\\Q_{ik}+Q_{ki}=\\frac{|V_i-V_k|^2}{X}\\ge0\\end{gathered}"
@@ -8039,7 +8049,7 @@
             "en": "For f = x<sup>2</sup>−1, <var>x<sub>0</sub></var> = 1.5 gives f = 1.25 and slope = 3. The correction is −0.4166667; <var>x<sub>1</sub></var> = 1.0833333 still has f = 0.1736111. Four corrections first pass 10<sup>−8</sup>.",
             "zh": "f = x<sup>2</sup>−1、<var>x<sub>0</sub></var> = 1.5 时，f = 1.25、斜率为 3。修正为 −0.4166667，<var>x<sub>1</sub></var> = 1.0833333 的原残差仍为 0.1736111。第四次修正首次通过 10<sup>−8</sup>。"
           },
-          "formula": "x^{r+1}=x^r-f(x^r)/f\\prime(x^r)"
+          "formula": "x^{(r+1)}=x^{(r)}-\\frac{f(x^{(r)})}{f'(x^{(r)})}"
         },
         {
           "title": {
@@ -8080,10 +8090,10 @@
             "zh": "自项与相角单位"
           },
           "body": {
-            "en": "Diagonal identities use CURRENT CALCULATED P and Q, including self terms: <var>H<sub>ii</sub></var> = −<var>Q<sub>i</sub></var>−<var>B<sub>ii</sub></var> vi<sup>2</sup>, <var>M<sub>ii</sub></var> = <var>P<sub>i</sub></var>−<var>G<sub>ii</sub></var> vi<sup>2</sup>, <var>N<sub>ii</sub></var> = <var>P<sub>i</sub></var>/vi+<var>G<sub>ii</sub></var> vi, <var>L<sub>ii</sub></var> = <var>Q<sub>i</sub></var>/vi−<var>B<sub>ii</sub></var> vi. Angles in state, derivatives and corrections are radians; display degrees only. A degree derivative needs pi/180.",
-            "zh": "对角恒等式必须使用包含自项的当前计算 P、Q：<var>H<sub>ii</sub></var> = −<var>Q<sub>i</sub></var>−<var>B<sub>ii</sub></var> vi<sup>2</sup>、<var>M<sub>ii</sub></var> = <var>P<sub>i</sub></var>−<var>G<sub>ii</sub></var> vi<sup>2</sup>、<var>N<sub>ii</sub></var> = <var>P<sub>i</sub></var>/vi+<var>G<sub>ii</sub></var> vi、<var>L<sub>ii</sub></var> = <var>Q<sub>i</sub></var>/vi−<var>B<sub>ii</sub></var> vi。状态、导数及修正采用弧度，仅显示时转角度；对角度求导需乘 pi/180。"
+            "en": "Evaluate each derivative at the current voltage state. Use calculated bus injections, including the diagonal admittance contribution. Here <var>v<sub>i</sub></var> is the voltage magnitude. The solver uses angles in radians. For an angle in degrees, multiply its radian derivative by π/180.",
+            "zh": "在当前电压状态计算偏导数。使用包含对角导纳项的母线计算注入功率，式中 <var>v<sub>i</sub></var> 为电压幅值。求解器的相角单位是弧度；若对以度表示的相角求导，则应将弧度导数乘以 π/180。"
           },
-          "formula": "\\partial P/\\partial d=(\\pi/180)\\partial P/\\partial\\theta"
+          "formula": "\\begin{aligned}H_{ii}&=-Q_i-B_{ii}v_i^2,& M_{ii}&=P_i-G_{ii}v_i^2\\\\ N_{ii}&=P_i/v_i+G_{ii}v_i,& L_{ii}&=Q_i/v_i-B_{ii}v_i\\end{aligned}"
         },
         {
           "title": {
@@ -8825,8 +8835,8 @@
           "unit": "",
           "tolerance": 0.01,
           "hint": {
-            "en": "Use ε10<sup>−3</sup>.",
-            "zh": "使用ε10<sup>−3</sup>。"
+            "en": "Use ε = 10<sup>−3</sup>.",
+            "zh": "使用 ε = 10<sup>−3</sup>。"
           }
         },
         {
@@ -9009,8 +9019,8 @@
           },
           "formula": "y_s=1/Z,\\qquad y_{sh}=Y/2",
           "body": {
-            "en": "For a nominal π branch, add the series admittance and one half-shunt at each bus diagonal of <var>Y<sub>bus</sub></var>. Add −1/Z at the two off-diagonal positions. L32–L33 use this network to calculate bus injections.",
-            "zh": "标称 π 支路在两端母线的导纳矩阵对角元上各加串联导纳与半个并联导纳，两个非对角元各加 −1/Z。L32–L33 用这个网络计算母线注入功率。"
+            "en": "For a nominal π branch, add the series admittance and one half-shunt at each bus diagonal of <var>Y<sub>bus</sub></var>. Add −1/Z at the two off-diagonal positions. L32–L33 use a separate three-bus example to relate branch currents to bus injections.",
+            "zh": "标称 π 支路在两端母线的导纳矩阵对角元上各加串联导纳与半个并联导纳，两个非对角元各加 −1/Z。L32–L33 使用另一个三母线算例，由支路电流计算母线注入功率。"
           }
         }
       ],
@@ -9024,7 +9034,7 @@
           "unit": "km",
           "min": 0,
           "max": 400,
-          "step": 0.001,
+          "step": 1e-05,
           "type": "range",
           "advanced": false
         },
@@ -9050,7 +9060,7 @@
           "unit": "Ω/km",
           "min": 0,
           "max": 0.1,
-          "step": 1e-05,
+          "step": 1e-08,
           "type": "range",
           "advanced": true
         },
@@ -9063,7 +9073,7 @@
           "unit": "Ω/km",
           "min": 0.1,
           "max": 0.7,
-          "step": 1e-05,
+          "step": 1e-08,
           "type": "range",
           "advanced": true
         },
@@ -9220,7 +9230,7 @@
             "zh": "标称 π 受端电压"
           },
           "unit": "kV",
-          "tolerance": 0.02,
+          "tolerance": 0.006,
           "hint": {
             "en": "Use A = 1 + ZY/2.",
             "zh": "用 A = 1 + ZY/2。"
@@ -9233,7 +9243,7 @@
             "zh": "分布参数受端电压"
           },
           "unit": "kV",
-          "tolerance": 0.02,
+          "tolerance": 0.006,
           "hint": {
             "en": "Use the magnitude of cosh(√ZY).",
             "zh": "用 cosh(√ZY) 的幅值。"

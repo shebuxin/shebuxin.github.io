@@ -2,7 +2,7 @@
 """Import the current lecture directory (not archived decks) into the course shell.
 
 Usage: python3 scripts/import_ece685_outline.py /path/to/ECE685_Course_Package_v2
-This reads TeX slide headings only. It does not copy slides, notes, or assessments.
+It indexes headings against the released PDF when the TeX frame count differs. It does not copy slides, notes, or assessments.
 Translations and planned experiment topics are maintained in _data/ece685_topics.json.
 """
 
@@ -76,6 +76,27 @@ def extract(path):
     return plain(heading), len(frames), outline
 
 
+def pdf_outline(texts, title):
+    """Index physical PDF pages, including title pages and generated section dividers."""
+    outline = []
+    for number, text in enumerate(texts, 1):
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        if not lines:
+            raise ValueError(f"Missing heading on PDF page {number}")
+        heading = lines[0]
+        if re.fullmatch(r"\d+/\d+", heading):
+            if number == 1:
+                heading = title
+            elif len(lines) >= 3 and lines[1] == "SECTION":
+                heading = lines[2]
+            else:
+                raise ValueError(f"Unrecognized divider on PDF page {number}")
+        elif re.fullmatch(r"PART\s+(?:[IVX]+|\d+)", heading):
+            heading += " — " + lines[1]
+        outline.append({"slide": number, "title": heading})
+    return outline
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("package", type=Path)
@@ -111,6 +132,12 @@ def main():
                     heading = pages[number - 1].extract_text().splitlines()[0].replace("T erminal", "Terminal").replace("𝜋", "π")
                     outline.append({"slide": len(outline) + 1, "title": heading})
             count = len(outline)
+        elif lecture.get("released"):
+            from pypdf import PdfReader
+            pages = PdfReader(folder / filename).pages
+            if len(pages) != count:
+                outline = pdf_outline((page.extract_text() or "" for page in pages), title)
+                count = len(pages)
         lecture.update(id=lecture_id, slug=folder.name.lower().replace("_", "-"),
                        title={"en": title, "zh": lecture.pop("title_zh")},
                        source_directory=folder.name, source_file=filename,

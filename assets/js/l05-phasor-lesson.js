@@ -50,10 +50,9 @@
     const wave = solution.waveform;
     const time = solution.period_ms * Number(find('[data-cursor]').value) / 100;
     waveChart(find('[data-waveform]'), ['vs','vx','total'].map(key => ({t:wave.t_ms,values:wave[key+'_v'],color:colors[key],width:key==='total'?3:2})), {cursor:time});
-    waveChart(find('[data-phase-wave]'), [
-      {t:wave.t_ms,values:wave.v_normalized,color:colors.vs},
-      {t:wave.t_ms,values:wave.i_normalized,color:colors.current,dash:'7 4'}
-    ], {normalized:true,cursor:time});
+    const phaseSeries = [{t:wave.t_ms,values:wave.i_normalized,color:colors.current,dash:'7 4'}];
+    if (state.vs_rms > 0) phaseSeries.unshift({t:wave.t_ms,values:wave.v_normalized,color:colors.vs});
+    waveChart(find('[data-phase-wave]'), phaseSeries, {normalized:true,cursor:time});
     find('[data-cursor-output]').textContent = fmt(time) + ' ms';
     const t = time/1000;
     const a = Math.SQRT2*state.vs_rms*Math.cos(state.omega*t+state.vs_angle_deg*Math.PI/180);
@@ -84,7 +83,7 @@
       Math.abs(delta) === 180 ? words('Vₛ 与 I 反相（180°），不指定唯一的超前/滞后方向。', 'Vₛ and I oppose (180°); there is no unique lead/lag direction.') :
       Math.abs(delta) < 1e-10 ? words('Vₛ 与 I 同相。', 'Vₛ and I are in phase.') :
       words(`Vₛ ${delta>0?'超前':'滞后'} I ${fmt(Math.abs(delta))}°，对应 ${fmt(Math.abs(delta)/360*solution.period_ms)} ms。`, `Vₛ ${delta>0?'leads':'lags'} I by ${fmt(Math.abs(delta))}°, equivalent to ${fmt(Math.abs(delta)/360*solution.period_ms)} ms.`);
-    find('[data-phase-text]').textContent = phaseText + ' ' + words('实线：vₛ / V̂ₛ；蓝色虚线：i / Î。', 'Solid: vₛ / V̂ₛ; blue dashed: i / Î.');
+    find('[data-phase-text]').textContent = phaseText + ' ' + (delta === null ? words('仅显示归一化电流。','Only the normalized current is shown.') : words('实线：vₛ / V̂ₛ；蓝色虚线：i / Î。', 'Solid: vₛ / V̂ₛ; blue dashed: i / Î.'));
     if (runner) { runner.markStale(); runner.redraw(); }
   }
   all('[data-param]').forEach(input => input.addEventListener('input', () => {

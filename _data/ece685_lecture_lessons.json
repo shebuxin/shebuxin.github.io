@@ -17,6 +17,10 @@
     "focus": {
       "zh": "设备、单线图与功率账本",
       "en": "Equipment, one-lines, and power accounting"
+    },
+    "source_note": {
+      "en": "Slide 9 compares two reporting periods. The U.S. chart uses preliminary calendar-year 2025 generation. The Kansas chart covers August 2023 through July 2024. Wind supplied 50.7% of Kansas generation over those twelve months.",
+      "zh": "第 9 页两张图的统计期不同。美国图使用 2025 日历年的初步发电量数据；堪萨斯州图覆盖 2023 年 8 月至 2024 年 7 月，风电占该州这十二个月发电量的 50.7%。"
     }
   },
   "L03": {

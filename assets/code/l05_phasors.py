@@ -53,7 +53,7 @@ def solve(case):
         wave["vx_v"].append(b)
         wave["total_v"].append(a + b)
         wave["reconstructed_v"].append(reconstructed)
-        wave["v_normalized"].append(0.0 if p["vs_rms"] == 0 else math.cos(p["omega"] * t + math.radians(p["vs_angle_deg"])))
+        wave["v_normalized"].append(None if p["vs_rms"] == 0 else math.cos(p["omega"] * t + math.radians(p["vs_angle_deg"])))
         wave["i_normalized"].append(math.cos(p["omega"] * t + math.radians(p["current_angle_deg"])))
     return dict(parameters=p, vs=describe(vs), vx=describe(vx), total=total,
                 frequency_hz=p["omega"] / (2.0 * math.pi), period_ms=period * 1000.0,

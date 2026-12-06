@@ -5,7 +5,7 @@ const path = require('node:path');
 const model = require('../assets/js/l05-phasor-model.js');
 const near = (actual,expected,tolerance=1e-9) => assert.ok(Math.abs(actual-expected)<=tolerance, `${actual} != ${expected}`);
 
-test('source CE-2A and CE-2D values, RMS convention, and phase relation',()=>{
+test('source worked example and practice values, RMS convention, and phase relation',()=>{
   const a=model.solve();
   near(a.vs.re,103.92304845413264); near(a.vs.im,60);
   near(a.vx.re,20); near(a.vx.im,-34.64101615137754);
@@ -29,6 +29,7 @@ test('alignment, cancellation, quadrants, and equivalent angles',()=>{
   assert.equal(opposed.total.rms,0); assert.equal(opposed.total.angle_deg,null);
   assert.ok(opposed.waveform.total_v.every(v=>Math.abs(v)<1e-10));
   const zero=model.solve({vs_rms:0,vx_rms:0});
+  assert.ok(zero.waveform.v_normalized.every(value=>value===null));
   assert.equal(zero.total.angle_deg,null); assert.equal(zero.phase_difference_deg,null);
   const wrapping=model.solve({vs_angle_deg:170,current_angle_deg:-170});
   near(wrapping.phase_difference_deg,-20);
