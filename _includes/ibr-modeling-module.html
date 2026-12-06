@@ -43,7 +43,7 @@
         {% endfor %}
       </section>
       <section id="worked-case" class="ibr-worked-case">
-        <div class="ibr-worked-heading"><p class="ibr-eyebrow">{% if ibr_lang == 'zh' %}把推导变成数量判断{% else %}FROM EQUATION TO JUDGMENT{% endif %}</p><h2>{{ ibr_lesson.worked.title[ibr_lang] }}</h2></div>
+        <div class="ibr-worked-heading"><p class="ibr-eyebrow">{% if ibr_lang == 'zh' %}根据方程估算响应{% else %}FROM EQUATION TO JUDGMENT{% endif %}</p><h2>{{ ibr_lesson.worked.title[ibr_lang] }}</h2></div>
         <p>{{ ibr_lesson.worked.given[ibr_lang] }}</p>
         <ol>{% for step in ibr_lesson.worked.steps %}<li>{{ step[ibr_lang] }}</li>{% endfor %}</ol>
         <p class="ibr-case-conclusion">{{ ibr_lesson.worked.conclusion[ibr_lang] }}</p>
@@ -59,13 +59,13 @@
         {% include ibr-modeling-lab.html %}
       </section>
       <section id="practice" class="ibr-practice">
-        <p class="ibr-eyebrow">{% if ibr_lang == 'zh' %}检查推理，再形成判断{% else %}CHECK YOUR REASONING{% endif %}</p>
+        <p class="ibr-eyebrow">{% if ibr_lang == 'zh' %}检验解题思路{% else %}CHECK YOUR REASONING{% endif %}</p>
         <h2>{% if ibr_lang == 'zh' %}你能解释，也能算对吗？{% else %}Can you explain it—and calculate it?{% endif %}</h2>
         <form class="ibr-numeric-practice" data-numeric-practice data-answer="{{ ibr_lesson.numeric.answer }}" data-tolerance="{{ ibr_lesson.numeric.tolerance }}">
           <p class="ibr-eyebrow">{% if ibr_lang == 'zh' %}计算练习 · 使用题目给定值{% else %}CALCULATION · USE THE STATED VALUES{% endif %}</p>
           <label for="ibr-numeric-answer">{{ ibr_lesson.numeric.question[ibr_lang] }}</label>
           <div class="ibr-numeric-controls"><input id="ibr-numeric-answer" name="numeric-answer" type="number" step="any" required autocomplete="off"><span>{{ ibr_lesson.numeric.unit }}</span><button type="submit" class="btn">{% if ibr_lang == 'zh' %}核对计算{% else %}Check calculation{% endif %}</button></div>
-          <p data-numeric-feedback role="status" aria-live="polite"></p><details data-numeric-solution hidden><summary>{% if ibr_lang == 'zh' %}查看推理{% else %}Read the reasoning{% endif %}</summary><p>{{ ibr_lesson.numeric.solution[ibr_lang] }}</p></details>
+          <p data-numeric-feedback role="status" aria-live="polite"></p><details data-numeric-solution hidden><summary>{% if ibr_lang == 'zh' %}查看解题过程{% else %}Read the reasoning{% endif %}</summary><p>{{ ibr_lesson.numeric.solution[ibr_lang] }}</p></details>
         </form>
         <form class="ibr-quiz" data-quiz data-answer="{{ ibr_lesson.quiz.correct }}"><p class="ibr-eyebrow">{% if ibr_lang == 'zh' %}概念判断{% else %}CONCEPT CHECK{% endif %}</p><fieldset><legend>{{ ibr_lesson.quiz.question[ibr_lang] }}</legend>{% for option in ibr_lesson.quiz.options %}<label><input type="radio" name="ibr-answer" value="{{ forloop.index0 }}"> <span>{{ option[ibr_lang] }}</span></label>{% endfor %}</fieldset><button type="submit" class="btn">{% if ibr_lang == 'zh' %}检查答案{% else %}Check answer{% endif %}</button><p data-quiz-feedback role="status" aria-live="polite"></p><details data-worked-answer hidden><summary>{% if ibr_lang == 'zh' %}查看解释{% else %}Read the explanation{% endif %}</summary><p>{{ ibr_lesson.quiz.answer[ibr_lang] }}</p></details></form>
         <div class="ibr-decision"><span aria-hidden="true">↗</span><div><h3>{% if ibr_lang == 'zh' %}本讲的工程判断{% else %}Your engineering decision{% endif %}</h3><p>{{ ibr_lesson.decision[ibr_lang] }}</p></div></div>

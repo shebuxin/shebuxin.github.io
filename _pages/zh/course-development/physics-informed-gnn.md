@@ -43,7 +43,7 @@ redirect_from:
 
 **交互教材 · 第 4 模块 / 监督学习**
 
-从单个神经元滑块出发，推导一层隐藏层 MLP 与梯度，训练并回放正弦回归模型，再衔接电网数据学习。包含可编辑 Python、原始 slides 和独立 Notebook。
+从单个神经元滑块出发，写出单隐藏层 MLP 的前向计算公式，并推导损失函数对参数的梯度，训练并回放正弦回归模型，再衔接电网数据学习。包含可编辑 Python、原始 slides 和独立 Notebook。
 
 [打开 AI 入门 →]({{ '/zh/teaching/physics-informed-gnn/ai-preliminary/' | relative_url }})
 
@@ -61,6 +61,6 @@ redirect_from:
 
 **交互教材 · 第 6 模块 / AC 物理与图学习**
 
-推导 AC 失配与归一化联合 loss，用电压扰动观察物理残差，进行纯数据与物理信息 GNN 对照训练，再逐条退出线路检查失供、电压和电流。包含原始预测与独立校正比较、可编辑 Python 和独立 Notebook。
+写出交流功率失配方程，构造归一化的联合损失函数，用电压扰动观察物理残差，进行纯数据与物理信息 GNN 对照训练，再逐条退出线路检查失供、电压和电流。包含原始预测与独立校正比较、可编辑 Python 和独立 Notebook。
 
 [打开 Physics-informed GNN →]({{ '/zh/teaching/physics-informed-gnn/physics-informed-gnn-security/' | relative_url }})

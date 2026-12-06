@@ -10,6 +10,7 @@ import math
 import os
 import unittest
 import xml.etree.ElementTree as ET
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -158,6 +159,25 @@ class PhysicsTest(unittest.TestCase):
 
 
 class RenderedTest(unittest.TestCase):
+    def test_chinese_module_titles_follow_the_translated_catalog(self):
+        catalog = json.loads((ROOT / "_data/ibr_courses.json").read_text())
+        base = SITE / "zh/teaching/ibr"
+        for course in catalog["courses"]:
+            for module in course["modules"]:
+                with self.subTest(module=module["id"]):
+                    page = base / course["slug"] / module["slug"] / "index.html"
+                    title = escape(module["title"]["zh"])
+                    self.assertIn("<title>" + title, page.read_text())
+
+    def test_chinese_terminology_in_its_teaching_context(self):
+        base = SITE / "zh/teaching/ibr"
+        overview = (base / "modeling/index.html").read_text()
+        case = overview.split('class="ibr-course-case"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("倒推", case)
+        modes = (base / "stability-reduction/modes-and-participation/index.html").read_text()
+        self.assertIn("模态留数", modes)
+        self.assertNotIn("模态残差", modes)
+
     def test_downloadable_notebooks_execute_without_external_packages(self):
         for lang in ("en", "zh"):
             nb = json.loads((ROOT / f"assets/code/ibr-dynamic-modeling-{lang}.ipynb").read_text())

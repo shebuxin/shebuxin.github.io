@@ -25,7 +25,7 @@ no external data, pretrained weights, PyG, pandapower, or GPU is required.
 Only plotting needs Matplotlib (`python -m pip install matplotlib`).
 The two 400-epoch CPU training runs can take tens of seconds.
 
-学习路径：GNN 预测复电压 → AC 失配 → 归一化联合 loss → 对照训练 → N-1 判据。
+学习路径：GNN 预测复电压 → AC 失配 → 归一化联合损失 → 对照训练 → N-1 判据。
 Scope: balanced, series-only, constant PQ, one source, static line outages,
 without redispatch or dynamics. This is a small teaching model, not an operational
 security certificate. Soft physics loss does not guarantee limit satisfaction.

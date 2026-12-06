@@ -7,7 +7,7 @@
   },
   "summary": {
     "en": "Three core courses connect converter modeling, model validity, and learned dynamics. Two advanced topics extend the path to identification and network interaction.",
-    "zh": "三门核心课程连接变流器建模、模型有效性与学习动态，两个进阶专题延伸到辨识与网络相互作用。"
+    "zh": "三门核心课程涵盖变流器建模、模型有效性和基于数据的动力学建模。两个进阶专题讨论模型辨识和多台变流器在电网中的相互作用。"
   },
   "courses": [
     {
@@ -20,7 +20,7 @@
       "role": "core",
       "summary": {
         "en": "Build GFL, GFM, and hybrid models from their physical interfaces and control laws.",
-        "zh": "从物理接口与控制规律出发，建立 GFL、GFM 和 hybrid 动态模型。"
+        "zh": "从电气接口和控制规律出发，建立跟网型（GFL）、构网型（GFM）及混合控制变流器的动态模型。"
       },
       "prerequisites": {
         "en": "Basic circuits, differential equations, and introductory Python.",
@@ -55,7 +55,7 @@
           },
           "summary": {
             "en": "Choose what the model retains before writing its equations.",
-            "zh": "先确定保留的物理与研究目标，再写模型方程。"
+            "zh": "根据研究目标确定要保留的物理机理，再写出模型方程。"
           },
           "objectives": [
             {
@@ -165,7 +165,7 @@
           },
           "summary": {
             "en": "Derive the electrical states shared by several controller families.",
-            "zh": "推导多种控制家族共用的电气状态。"
+            "zh": "推导不同控制方式共用的 LCL 电路状态方程。"
           },
           "objectives": [
             {
@@ -228,7 +228,7 @@
             },
             {
               "en": "Derive the power-to-current and current-control paths.",
-              "zh": "推导功率到电流与电流控制链路。"
+              "zh": "由有功和无功功率指令推导电流参考值，并写出电流控制方程。"
             }
           ],
           "outline": [
@@ -636,7 +636,7 @@
           "slug": "modes-and-participation",
           "title": {
             "en": "Modes, Participation, and Residues",
-            "zh": "模态、参与因子与残差"
+            "zh": "模态、参与因子与留数"
           },
           "summary": {
             "en": "Relate eigenvalues to physical states and observed response channels.",
@@ -663,12 +663,12 @@
             },
             {
               "en": "Modal residues and measured channels",
-              "zh": "模态残差与测量通道"
+              "zh": "模态留数与测量通道"
             }
           ],
           "experiment": {
             "en": "Compare the dominant mode across selected controller families.",
-            "zh": "比较选定控制家族的主导模态。"
+            "zh": "比较不同控制方式下的主导模态。"
           },
           "practice": {
             "en": "Find a mode that has weak visibility in one output.",
@@ -1027,7 +1027,7 @@
       },
       "prerequisites": {
         "en": "Python, introductory ODEs, and a simple GFM swing model; detailed converter modeling is needed for the advanced project.",
-        "zh": "Python、ODE 入门与简单 GFM swing model；进阶项目需要详细变流器建模基础。"
+        "zh": "需熟悉 Python、常微分方程和简单的构网型变流器摆动方程模型。进阶项目还需掌握变流器的详细建模方法。"
       },
       "depends_on": [
         "C1"
@@ -1075,7 +1075,7 @@
           "outline": [
             {
               "en": "One-state ODE and two-state swing model",
-              "zh": "单状态 ODE 与两状态 swing model"
+              "zh": "单状态常微分方程与两状态摆动方程模型"
             },
             {
               "en": "Initial conditions, parameter families, and coverage",
@@ -1088,7 +1088,7 @@
           ],
           "experiment": {
             "en": "Generate swing-model trajectories from diverse initial conditions.",
-            "zh": "从多种初态生成 swing-model 轨迹。"
+            "zh": "从不同初始状态出发，用摆动方程模型生成轨迹。"
           },
           "practice": {
             "en": "Explain why random time-row splitting can leak trajectory information.",
@@ -1164,11 +1164,11 @@
           "slug": "neural-vector-fields",
           "title": {
             "en": "Neural ODEs and Learned Vector Fields",
-            "zh": "Neural ODE 与学习向量场"
+            "zh": "用神经常微分方程学习向量场"
           },
           "summary": {
             "en": "Learn a derivative law, then integrate it to predict trajectories.",
-            "zh": "学习导数规律，再通过积分预测轨迹。"
+            "zh": "从数据中学习状态导数，再通过积分预测状态轨迹。"
           },
           "objectives": [
             {
@@ -1183,7 +1183,7 @@
           "outline": [
             {
               "en": "One-dimensional learned dynamics",
-              "zh": "一维学习动态"
+              "zh": "从数据中学习一维动力学"
             },
             {
               "en": "Two-dimensional GFM vector field",
@@ -1222,7 +1222,7 @@
           },
           "summary": {
             "en": "Compare noisy derivative labels with gradients through a numerical solver.",
-            "zh": "比较含噪导数标签与穿过数值求解器的梯度。"
+            "zh": "比较两种训练方法：用含噪声的状态导数作标签，或对数值积分过程求导以匹配轨迹。"
           },
           "objectives": [
             {
@@ -1231,7 +1231,7 @@
             },
             {
               "en": "Trace reverse-mode gradients through an unrolled solver.",
-              "zh": "追踪展开求解器中的反向梯度。"
+              "zh": "展开数值积分步骤，用反向模式自动微分计算梯度。"
             }
           ],
           "outline": [
@@ -1254,7 +1254,7 @@
           },
           "practice": {
             "en": "Check one directional gradient against a finite difference.",
-            "zh": "用有限差分检查一个方向梯度。"
+            "zh": "用有限差分校验沿给定方向的方向导数。"
           },
           "sources": [
             "week06"
@@ -1263,7 +1263,7 @@
           "readiness": "adaptation",
           "next_step": {
             "en": "Retain the transparent NumPy derivation and add an optional autodiff implementation.",
-            "zh": "保留透明的 NumPy 推导，并补充可选的自动微分实现。"
+            "zh": "保留用 NumPy 逐步计算梯度的示例，并补充可选的自动微分实现。"
           },
           "id": "C3-04"
         },
@@ -1328,7 +1328,7 @@
           },
           "summary": {
             "en": "Distinguish learning a solution function from learning a dynamic law.",
-            "zh": "区分学习解函数与学习动态规律。"
+            "zh": "区分两类学习目标：微分方程的解函数，以及决定状态如何演化的微分方程右端函数。"
           },
           "objectives": [
             {
@@ -1397,7 +1397,7 @@
           "outline": [
             {
               "en": "Grey-box derivative matching",
-              "zh": "Grey-box 导数匹配"
+              "zh": "灰箱模型的导数匹配"
             },
             {
               "en": "Joint and staged fitting assumptions",
@@ -1486,7 +1486,7 @@
           "slug": "converter-learning-project",
           "title": {
             "en": "From Swing Models to Converter Dynamics",
-            "zh": "从 Swing Model 到变流器动态"
+            "zh": "从摆动方程模型到变流器动力学"
           },
           "summary": {
             "en": "Plan a learning experiment with converter states, terminal outputs, and events.",
@@ -1744,7 +1744,7 @@
           "slug": "independent-model-validation",
           "title": {
             "en": "Independent Validation of Learned Dynamics",
-            "zh": "学习动态的独立验证"
+            "zh": "数据驱动动力学模型的独立验证"
           },
           "summary": {
             "en": "Build evidence that extends beyond fitting the calibration trajectories.",
