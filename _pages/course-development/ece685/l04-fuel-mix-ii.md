@@ -2,7 +2,7 @@
 layout: ece685
 ece685: true
 lang: en
-title: "L04 · Generation Mix Planning II"
+title: "Lecture 4 · Generation Mix Planning II"
 description: "Build screening curves, find cost crossovers, form net load, and check a generation portfolio."
 lecture_id: L04
 permalink: /teaching/ece685/l04-fuel-mix-ii/

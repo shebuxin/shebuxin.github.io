@@ -2,7 +2,7 @@
 layout: ece685
 ece685: true
 lang: zh
-title: "L07 · 单相交流电路 III"
+title: "第 7 讲 · 单相交流电路 III"
 description: "从目标功率因数计算目标无功、并联补偿容量与电容值。"
 lecture_id: L07
 permalink: /zh/teaching/ece685/l07-single-phase-ac-iii/

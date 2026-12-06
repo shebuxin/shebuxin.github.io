@@ -143,6 +143,7 @@ def main():
                        source_directory=folder.name, source_file=filename,
                        slide_count=count, slide_outline=outline,
                        status="live" if lecture.get("released") else "unreleased")
+        lecture["course_number"] = len(lectures) + 1
         lectures.append(lecture)
     if not lectures:
         raise ValueError("No current lecture decks found")
@@ -162,8 +163,10 @@ def main():
                 if not existing:
                     raise ValueError(f"Invalid page front matter: {page}")
                 body = existing[1].lstrip("\n")
+            number = lecture["course_number"]
+            label = f"第 {number} 讲" if lang == "zh" else f"Lecture {number}"
             front = ["---", "layout: ece685", "ece685: true", f"lang: {lang}",
-                     "title: " + json.dumps(lecture["id"] + " · " + lecture["title"][lang], ensure_ascii=False),
+                     "title: " + json.dumps(label + " · " + lecture["title"][lang], ensure_ascii=False),
                      "description: " + json.dumps(lecture["summary"][lang], ensure_ascii=False),
                      f"lecture_id: {lecture['id']}",
                      f"permalink: {prefix}/teaching/ece685/{lecture['slug']}/"]

@@ -2,7 +2,7 @@
 layout: ece685
 ece685: true
 lang: en
-title: "L11 · Transformer Modeling II"
+title: "Lecture 12 · Transformer Modeling II"
 description: "Add winding resistance, leakage reactance, excitation, and checked equivalent-circuit approximations."
 lecture_id: L11
 permalink: /teaching/ece685/l11-transformer-modeling-ii/

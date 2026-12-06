@@ -2,7 +2,7 @@
 layout: ece685
 ece685: true
 lang: en
-title: "L01 · Course Orientation & Logistics"
+title: "Lecture 1 · Course Orientation & Logistics"
 description: "Meet the course team, explore the knowledge roadmap, and learn the tools and power-system design workflow."
 lecture_id: L01
 permalink: /teaching/ece685/l01-course-orientation/

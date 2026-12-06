@@ -4,7 +4,7 @@ ece685: true
 ece685_slides: true
 ece685_lab: true
 lang: en
-title: "L32 · Power Flow I"
+title: "Lecture 24 · Power Flow I"
 description: "Connect devices, terminal directions, complex power and KCL before assigning generator controls."
 lecture_id: L32
 permalink: /teaching/ece685/l32-power-flow-i/

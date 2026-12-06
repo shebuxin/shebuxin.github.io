@@ -48,6 +48,7 @@
 .ece-intro { max-width: 760px; color: var(--ece-muted); font-size: .9rem; line-height: 1.8; margin: 0; }
 .ece-body p { line-height: 1.8; }
 .ece-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.8rem; padding: 1.8rem; border: 1px solid #ddd0eb; border-radius: 16px; background: #f5f0fa; }
+.ece-hero + #course-overview { margin-top: 1.6rem; }
 .ece-hero h2 { font-size: 1.35rem; line-height: 1.4; margin: .6rem 0; }
 .ece-hero__copy > p:not(.ece-kicker) { font-size: .8rem; color: var(--ece-muted); margin: .65rem 0 1.2rem; }
 .ece-hero__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
@@ -56,9 +57,9 @@
 .ece-platform .ece-button--secondary { color: var(--ece-purple); background: transparent; border-color: #c6b2dc; }
 .ece-platform .ece-button--secondary:hover { background: #e9dff2; }
 .ece-hero__diagram { color: var(--ece-purple); align-self: center; }
-.ece-diagram-label { text-align: center; font-size: .55rem; letter-spacing: .12em; color: #8a759f; }
 .ece-hero__diagram svg { display: block; width: 100%; height: auto; }
-.ece-hero__diagram text { fill: currentColor; font-family: inherit; font-size: 9px; letter-spacing: 1px; }
+.ece-hero__diagram text { fill: currentColor; font-family: inherit; font-size: 12px; }
+.ece-hero__diagram .ece-load-symbol { font: italic 15px Georgia, serif; }
 .ece-hero__numbers { display: flex; justify-content: center; gap: 2rem; }
 .ece-hero__numbers > div { display: flex; flex-direction: column; }
 .ece-hero__numbers strong { font-size: 1.6rem; font-weight: 650; line-height: 1.4; }
@@ -146,7 +147,7 @@
 }
 @media (max-width: 550px) {
   .ece-hero { grid-template-columns: 1fr; }
-  .ece-hero__diagram { display: none; }
+  .ece-hero__diagram { width: 100%; max-width: 370px; justify-self: center; }
   .ece-framework-note { flex-direction: column; gap: .5rem; }
   .ece-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ece-search { grid-column: 1 / -1; }

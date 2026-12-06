@@ -78,27 +78,31 @@
     const normalize = text => text.normalize("NFKC").toLocaleLowerCase().trim();
     const searchTexts = new Map(cards.map(card => [card, normalize(card.dataset.lectureCard + " " + card.querySelector("[data-search-text]").textContent)]));
     const resume = root.querySelector("[data-resume]");
-    const lastCard = cards.find(card => card.dataset.lectureCard === state.lastLecture);
-    if (lastCard) {
-      resume.hidden = false;
-      resume.href = lastCard.querySelector("[data-lecture-link]").href;
-      resume.textContent = (zh ? "继续阅读 " : "Resume ") + state.lastLecture + " →";
+    function renderResume() {
+      const card = cards.find(item => item.dataset.lectureCard === state.lastLecture);
+      resume.hidden = !card;
+      if (!card) return;
+      resume.href = card.querySelector("[data-lecture-link]").href;
+      resume.textContent = zh ? "继续第 " + card.dataset.number + " 讲" : "Resume Lecture " + card.dataset.number;
     }
+    renderResume();
     function filter() {
-      const terms = normalize(search.value).split(/\s+/).filter(Boolean);
+      const query = normalize(search.value);
+      const number = query.match(/^(?:lecture\s*|第\s*)?(\d+)\s*(?:讲)?$/);
+      const terms = query.split(/\s+/).filter(Boolean);
       let count = 0;
       for (const card of cards) {
         const isReviewed = state.reviewed.includes(card.dataset.lectureCard);
         const matches = (!topic.value || topic.value === card.dataset.group) &&
           (!reading.value || (reading.value === "reviewed" ? isReviewed : !isReviewed)) &&
-          terms.every(term => searchTexts.get(card).includes(term));
+          (number ? Number(card.dataset.number) === Number(number[1]) : terms.every(term => searchTexts.get(card).includes(term)));
         card.hidden = !matches;
         if (matches) count++;
       }
       catalog.querySelectorAll("[data-topic-group]").forEach(group => {
         group.hidden = !Array.from(group.querySelectorAll("[data-lecture-card]")).some(card => !card.hidden);
       });
-      catalog.querySelector("[data-result-count]").textContent = count + (zh ? " 讲" : " lectures");
+      catalog.querySelector("[data-result-count]").textContent = count + (zh ? " 讲" : count === 1 ? " lecture" : " lectures");
       catalog.querySelector("[data-empty]").hidden = count !== 0;
     }
     catalog.querySelector("[data-filters]").hidden = false;
@@ -111,6 +115,7 @@
       try { state = sanitize(JSON.parse(event.newValue)); }
       catch (_) { state = { reviewed: [], lastLecture: null }; }
       renderProgress();
+      renderResume();
       filter();
     });
   }

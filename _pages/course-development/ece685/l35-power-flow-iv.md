@@ -4,7 +4,7 @@ ece685: true
 ece685_slides: true
 ece685_lab: true
 lang: en
-title: "L35 · Power Flow IV"
+title: "Lecture 27 · Power Flow IV"
 description: "Trace PQ and PV updates, distinguish intermediate estimates from completed-sweep mismatch, and test generator Q limits."
 lecture_id: L35
 permalink: /teaching/ece685/l35-power-flow-iv/

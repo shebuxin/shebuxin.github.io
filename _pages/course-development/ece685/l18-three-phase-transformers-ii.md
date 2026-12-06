@@ -4,7 +4,7 @@ ece685: true
 ece685_slides: true
 ece685_lab: true
 lang: en
-title: "L18 · Three-Phase Transformers II"
+title: "Lecture 18 · Three-Phase Transformers II"
 description: "Derive a balanced Y–Δ branch from actual terminal quantities and system bases; distinguish bank, autotransformer and tap ratios."
 lecture_id: L18
 permalink: /teaching/ece685/l18-three-phase-transformers-ii/

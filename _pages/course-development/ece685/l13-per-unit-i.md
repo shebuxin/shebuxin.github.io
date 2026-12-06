@@ -2,7 +2,7 @@
 layout: ece685
 ece685: true
 lang: en
-title: "L13 · Per Unit System I"
+title: "Lecture 14 · Per Unit System I"
 description: "Choose coherent bases and normalize voltage, current, impedance, admittance, and power."
 lecture_id: L13
 permalink: /teaching/ece685/l13-per-unit-i/

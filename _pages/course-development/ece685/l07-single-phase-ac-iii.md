@@ -2,7 +2,7 @@
 layout: ece685
 ece685: true
 lang: en
-title: "L07 · Single-Phase AC Circuits III"
+title: "Lecture 7 · Single-Phase AC Circuits III"
 description: "Determine target reactive power, shunt compensation, and capacitance for power-factor correction."
 lecture_id: L07
 permalink: /teaching/ece685/l07-single-phase-ac-iii/

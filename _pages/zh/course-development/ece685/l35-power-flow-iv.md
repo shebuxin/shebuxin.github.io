@@ -4,7 +4,7 @@ ece685: true
 ece685_slides: true
 ece685_lab: true
 lang: zh
-title: "L35 · 潮流分析 IV"
+title: "第 27 讲 · 潮流分析 IV"
 description: "追踪 PQ、PV 更新，区分中间估计与整轮不平衡量，并检验发电机 Q 限值。"
 lecture_id: L35
 permalink: /zh/teaching/ece685/l35-power-flow-iv/

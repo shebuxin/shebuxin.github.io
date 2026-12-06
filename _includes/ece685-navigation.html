@@ -17,7 +17,7 @@
         <summary>{{ group.title[ece_lang] }} <span>{{ group_lectures.size }} {% if ece_lang == 'zh' %}讲{% else %}lectures{% endif %}</span>{% if released_lectures.size == 0 %}<small class="ece-nav-release">to be released</small>{% endif %}</summary>
         <ol>
           {% for item in group_lectures %}
-          <li><a href="{{ ece_path | append: item.slug | append: '/' | relative_url }}"{% if item.id == lecture.id %} aria-current="page"{% endif %}><span class="ece-nav-id">{{ item.id }}</span><span>{{ item.title[ece_lang] }}{% unless item.status == 'live' %}<small class="ece-nav-release">to be released</small>{% endunless %}</span><span class="ece-read-dot" data-reviewed-dot="{{ item.id }}" hidden aria-hidden="true">✓</span></a></li>
+          <li><a href="{{ ece_path | append: item.slug | append: '/' | relative_url }}"{% if item.id == lecture.id %} aria-current="page"{% endif %}><span class="ece-nav-id">{{ item.course_number }}</span><span>{{ item.title[ece_lang] }}{% unless item.status == 'live' %}<small class="ece-nav-release">to be released</small>{% endunless %}</span><span class="ece-read-dot" data-reviewed-dot="{{ item.id }}" hidden aria-hidden="true">✓</span></a></li>
           {% endfor %}
         </ol>
       </details>

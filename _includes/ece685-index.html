@@ -2,39 +2,53 @@
 {% assign first_lecture = site.data.ece685.lectures | first %}
 <section class="ece-hero" aria-label="{% if ece_lang == 'zh' %}课程概况{% else %}Course at a glance{% endif %}">
   <div class="ece-hero__copy">
-    <p class="ece-kicker">LEARN → EXPLORE → COMPUTE</p>
-    <h2>{% if ece_lang == 'zh' %}一讲，一个学习工作台。{% else %}One lecture. One learning workspace.{% endif %}</h2>
-    <p>{% if ece_lang == 'zh' %}从发电规划学到潮流分析。每讲都可以阅读课件、调整模型、运行 Python 并检查练习。{% else %}Study power systems from generation planning through power flow. Each lecture includes slides, a model you can adjust, editable Python and practice with feedback.{% endif %}</p>
+    <h2>{% if ece_lang == 'zh' %}电力系统交互学习工作台{% else %}Interactive Learning Workspace for Power System{% endif %}</h2>
+    <p>{% if ece_lang == 'zh' %}阅读课件，调节电路参数观察电压和功率的变化，再用 Python 和课后练习核对计算。{% else %}Read the slides, change circuit parameters to see how voltage and power respond, and check your calculations with Python and practice problems.{% endif %}</p>
     <div class="ece-hero__actions">
-
-      <a class="ece-button" href="{{ ece_path | append: first_lecture.slug | append: '/' | relative_url }}">{% if ece_lang == 'zh' %}从 L01 开始{% else %}Start with L01{% endif %} <span aria-hidden="true">↗</span></a>
+      <a class="ece-button" href="{{ ece_path | append: first_lecture.slug | append: '/' | relative_url }}">{% if ece_lang == 'zh' %}从第 {{ first_lecture.course_number }} 讲开始{% else %}Start with Lecture {{ first_lecture.course_number }}{% endif %}</a>
       <a class="ece-button ece-button--secondary" data-resume hidden href="{{ ece_path | append: first_lecture.slug | append: '/' | relative_url }}">{% if ece_lang == 'zh' %}继续阅读{% else %}Resume reading{% endif %}</a>
     </div>
   </div>
-  <div class="ece-hero__diagram" aria-hidden="true">
-    <div class="ece-diagram-label">SYSTEM → MODEL → DESIGN</div>
-    <svg viewBox="0 0 330 180" fill="none">
-      <path d="M45 92H88 M142 92H260 M260 92H304 M260 92V133" stroke="currentColor" stroke-width="2"/>
-      <circle cx="28" cy="92" r="17" stroke="currentColor" stroke-width="2"/>
-      <path d="M15 92q6-14 13 0t13 0 M165 69V115 M260 69V115 M295 83l9 9-9 9 M248 133H272 M248 142H272 M260 142V155" stroke="currentColor" stroke-width="2"/>
-      <circle cx="105" cy="92" r="17" stroke="currentColor" stroke-width="2"/><circle cx="125" cy="92" r="17" stroke="currentColor" stroke-width="2"/>
-      <circle cx="260" cy="92" r="3" fill="currentColor"/>
-      <text x="10" y="48">{% if ece_lang == 'zh' %}电源{% else %}SOURCE{% endif %}</text><text x="135" y="48">{% if ece_lang == 'zh' %}网络{% else %}NETWORK{% endif %}</text><text x="271" y="48">{% if ece_lang == 'zh' %}负荷{% else %}LOAD{% endif %}</text>
+  <div class="ece-hero__diagram">
+    <svg viewBox="0 0 370 166" fill="none" role="img" aria-labelledby="ece-feeder-title">
+      <title id="ece-feeder-title">{% if ece_lang == 'zh' %}单线图：发电机经变压器和输电线路向平衡星形负荷供电，受端母线并联接地星形电容器组。{% else %}One-line diagram of a generator feeding a grounded-wye load through a transformer and transmission line, with a grounded-wye shunt capacitor bank at the receiving bus.{% endif %}</title>
+      <g stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <!-- Generator, two-winding transformer, sending bus and transmission line. -->
+        <circle cx="32" cy="52" r="17"/>
+        <path d="M20 52q6-14 12 0t12 0 M49 52h30"/>
+        <circle cx="93" cy="52" r="14"/><circle cx="111" cy="52" r="14"/>
+        <path d="M125 52h135 M141 40v24" />
+        <!-- Receiving bus with two parallel feeders. -->
+        <path d="M260 52h82" stroke-width="5" stroke-linecap="square"/>
+        <path d="M270 52v36 M257 88h26 M257 95h26 M270 95v33"/>
+        <path d="M332 52v24 M324 76h16v36h-16z M332 112v16"/>
+        <!-- Grounded-wye neutral connections, shown in single-line notation. -->
+        <path d="M259 128h22 M263 133h14 M267 138h6 M321 128h22 M325 133h14 M329 138h6"/>
+      </g>
+      <g text-anchor="middle">
+        <text x="32" y="24">{% if ece_lang == 'zh' %}发电机{% else %}Generator{% endif %}</text>
+        <text x="102" y="83">{% if ece_lang == 'zh' %}变压器{% else %}Transformer{% endif %}</text>
+        <text x="196" y="36">{% if ece_lang == 'zh' %}输电线路{% else %}Transmission line{% endif %}</text>
+        <text x="301" y="24">{% if ece_lang == 'zh' %}受端母线{% else %}Receiving bus{% endif %}</text>
+        <text x="270" y="158">{% if ece_lang == 'zh' %}并联电容{% else %}Capacitor{% endif %}</text>
+        <text x="332" y="158">{% if ece_lang == 'zh' %}负荷{% else %}Load{% endif %}</text>
+      </g>
+      <text x="346" y="99" class="ece-load-symbol">Z<tspan baseline-shift="sub" font-size="9">L</tspan></text>
     </svg>
-    <div class="ece-hero__numbers"><div><strong>{{ site.data.ece685.lectures.size }}</strong><span>LECTURES</span></div><div><strong>{{ site.data.ece685.groups.size }}</strong><span>TOPIC GROUPS</span></div></div>
+    <div class="ece-hero__numbers"><div><strong>{{ site.data.ece685.lectures.size }}</strong><span>{% if ece_lang == 'zh' %}讲{% else %}lectures{% endif %}</span></div><div><strong>{{ site.data.ece685.groups.size }}</strong><span>{% if ece_lang == 'zh' %}章{% else %}chapters{% endif %}</span></div></div>
   </div>
 </section>
 <section id="course-overview" class="ece-topic-group" aria-labelledby="ece-overview-title">
   <div class="ece-section-heading"><h2 id="ece-overview-title">{% if ece_lang == 'zh' %}课程概览{% else %}Course overview{% endif %}</h2></div>
-  <p>{% if ece_lang == 'zh' %}ECE 685 介绍电力系统工程的基本概念，重点学习电力系统元件建模，以及互联系统的稳态分析与设计。课程将发电方案的经济分析、三相电路、变压器和输电线路模型、标幺值与潮流计算串联起来。{% else %}ECE 685 introduces the fundamentals of electric power systems engineering, with an emphasis on component modeling and the steady-state analysis and design of interconnected systems. It connects the economics of generation alternatives with three-phase circuits, transformer and transmission-line models, the per-unit method, and power flow.{% endif %}</p>
-  <p>{% if ece_lang == 'zh' %}输电线路建模章从导线电阻、磁链和充电电容出发，用分裂导线算例建立标幺支路。第五讲用同一条线路比较短线路、标称 π 和分布参数模型，为下一章组装母线导纳矩阵作准备。线上平台的参考教材为《Power System Analysis and Design》第六版。秋季教学大纲和 L01 讲义第 7 页将第七版列为课堂必读教材。{% else %}In Transmission Line Modeling, derive resistance, inductance and capacitance, then assemble a bundled line on a per-unit base. The fifth lecture compares short-line, nominal π and distributed models of that same line before you assemble the bus admittance matrix in Power Flow. This platform uses the sixth edition of <em>Power System Analysis and Design</em> as its textbook reference. The fall syllabus and L01 slide 7 list the seventh edition as required classroom reading.{% endif %}</p>
+  <p>{% if ece_lang == 'zh' %}先从负荷需求与机组成本出发，确定发电容量组合。随后建立三相电路、变压器和输电线路模型，统一标幺基准，最后用潮流方程求解互联系统的母线电压与支路功率。{% else %}Begin with demand and generation costs to select a mix of generating units. Then model three-phase circuits, transformers and transmission lines on a common per-unit base. In the final chapter, use those models to solve for bus voltages and branch power flows.{% endif %}</p>
+  <p>{% if ece_lang == 'zh' %}线上参考教材为《Power System Analysis and Design》第六版。秋季教学大纲和原课堂导论课件指定第七版。{% else %}The online reference is the sixth edition of <em>Power System Analysis and Design</em>. The fall syllabus and original orientation slides assign the seventh edition.{% endif %}</p>
   {% if site.course_chat.enabled %}<p>{% if ece_lang == 'zh' %}点击右下角“问 AI”，可询问课程整体内容、先修知识、学习顺序或 syllabus。{% else %}Use “Ask AI” at the bottom right to ask about the course overview, prerequisites, learning sequence, or syllabus.{% endif %}</p>{% endif %}
 </section>
 <span id="course-modules" aria-hidden="true"></span>
 <section class="ece-catalog" aria-labelledby="ece-catalog-title" data-catalog>
-  <div class="ece-section-heading"><h2 id="ece-catalog-title">{% if ece_lang == 'zh' %}按 Lecture 学习{% else %}Explore the lectures{% endif %}</h2><span data-result-count aria-live="polite">{{ site.data.ece685.lectures.size }} {% if ece_lang == 'zh' %}讲{% else %}lectures{% endif %}</span></div>
+  <div class="ece-section-heading"><h2 id="ece-catalog-title">{% if ece_lang == 'zh' %}讲次目录{% else %}Explore the lectures{% endif %}</h2><span data-result-count aria-live="polite">{{ site.data.ece685.lectures.size }} {% if ece_lang == 'zh' %}讲{% else %}lectures{% endif %}</span></div>
   <div class="ece-filters" data-filters hidden>
-    <div class="ece-search"><label for="ece-search">{% if ece_lang == 'zh' %}搜索课程内容{% else %}Search the course{% endif %}</label><input id="ece-search" type="search" data-search placeholder="{% if ece_lang == 'zh' %}Lecture 编号、标题或知识点…{% else %}Lecture, title, or concept…{% endif %}"></div>
+    <div class="ece-search"><label for="ece-search">{% if ece_lang == 'zh' %}搜索课程内容{% else %}Search the course{% endif %}</label><input id="ece-search" type="search" data-search placeholder="{% if ece_lang == 'zh' %}讲次、标题或知识点…{% else %}Lecture, title, or concept…{% endif %}"></div>
     <div><label for="ece-topic">{% if ece_lang == 'zh' %}主题{% else %}Topic{% endif %}</label><select id="ece-topic" data-topic><option value="">{% if ece_lang == 'zh' %}全部主题{% else %}All topics{% endif %}</option>{% for group in site.data.ece685.groups %}<option value="{{ group.id }}">{{ group.title[ece_lang] }}</option>{% endfor %}</select></div>
     <div><label for="ece-reading">{% if ece_lang == 'zh' %}阅读状态{% else %}Reading{% endif %}</label><select id="ece-reading" data-reading><option value="">{% if ece_lang == 'zh' %}全部{% else %}All{% endif %}</option><option value="unread">{% if ece_lang == 'zh' %}未读目录{% else %}Not reviewed{% endif %}</option><option value="reviewed">{% if ece_lang == 'zh' %}已读目录{% else %}Reviewed{% endif %}</option></select></div>
   </div>
@@ -44,11 +58,11 @@
   {% if group.id == 'transmission-lines' %}<span id="topic-line-parameters"></span><span id="topic-line-models"></span>{% endif %}
   <section class="ece-topic-group" id="topic-{{ group.id }}" data-topic-group>
     <div class="ece-group-heading"><h3>{{ group.title[ece_lang] }}</h3><small>{{ group_lectures.size }} {% if ece_lang == 'zh' %}讲{% else %}lectures{% endif %}</small></div>
-    {% if group.id == 'transmission-lines' %}<p>{% if ece_lang == 'zh' %}L22–L24 从导线和相间几何求取每相 R、L、C。L25 把它们合成一条分裂导线支路，L26 用这条支路比较三种端口模型。{% else %}L22–L24 derive per-phase R, L and C from conductors and phase spacing. L25 assembles a bundled line from these quantities. L26 follows that line from its physical parameters to three predictions of receiving voltage.{% endif %}</p>{% endif %}
+    {% if group.id == 'transmission-lines' %}<p>{% if ece_lang == 'zh' %}本章从导线材料和相间几何求取每相 R、L、C，再用同一条分裂导线比较短线路、标称 π 和分布参数模型。{% else %}Derive per-phase resistance, inductance and capacitance from conductor data and phase spacing. Then use the same bundled line to compare the short-line, nominal π and distributed models.{% endif %}</p>{% endif %}
     <div class="ece-lecture-grid">
       {% for item in group_lectures %}
-      <article class="ece-lecture-card" data-lecture-card="{{ item.id }}" data-group="{{ group.id }}">
-        <div class="ece-card-meta"><span class="ece-lecture-id">{{ item.id }}</span><span class="ece-status{% if item.status == 'live' %} ece-status--live{% endif %}">{% if item.status == 'live' %}{% if ece_lang == 'zh' %}已完成{% else %}Available{% endif %}{% else %}to be released{% endif %}</span></div>
+      <article class="ece-lecture-card" data-lecture-card="{{ item.id }}" data-number="{{ item.course_number }}" data-group="{{ group.id }}">
+        <div class="ece-card-meta"><span class="ece-lecture-id">{% if ece_lang == 'zh' %}第 {{ item.course_number }} 讲{% else %}Lecture {{ item.course_number }}{% endif %}</span><span class="ece-status{% if item.status == 'live' %} ece-status--live{% endif %}">{% if item.status == 'live' %}{% if ece_lang == 'zh' %}已完成{% else %}Available{% endif %}{% else %}to be released{% endif %}</span></div>
         <h4><a data-lecture-link href="{{ ece_path | append: item.slug | append: '/' | relative_url }}">{{ item.title[ece_lang] }} <span aria-hidden="true">↗</span></a></h4>
         <p>{{ item.summary[ece_lang] }}</p>
         <div class="ece-card-footer"><span>{{ item.slide_outline.size }} {% if ece_lang == 'zh' %}个 slide 标题{% else %}slide headings{% endif %}</span><span data-reviewed-badge="{{ item.id }}" hidden>✓ {% if ece_lang == 'zh' %}目录已读{% else %}Outline reviewed{% endif %}</span></div>
@@ -59,4 +73,3 @@
   </section>
   {% endfor %}
 </section>
-<p class="ece-source-note">{% if ece_lang == 'zh' %}目录来源{% else %}Outline source{% endif %}：<code>{{ site.data.ece685.source }}</code></p>

@@ -19,6 +19,7 @@ class Page(HTMLParser):
         self.links = []
         self.headings = []
         self.card_ids = []
+        self.course_numbers = []
         self.current_lecture = None
         self.outline_slides = []
         self.ids = set()
@@ -43,6 +44,7 @@ class Page(HTMLParser):
             self.navigation_ids.append(attrs["data-reviewed-dot"])
         if "data-lecture-card" in attrs:
             self.card_ids.append(attrs["data-lecture-card"])
+            self.course_numbers.append(int(attrs["data-number"]))
         if "data-ece-platform" in attrs:
             self.current_lecture = attrs["data-lecture-id"]
         if tag == "li" and "value" in attrs:
@@ -83,7 +85,9 @@ class LectureShellTest(unittest.TestCase):
                     self.assertFalse([name for name, count in page.id_counts.items() if count > 1])
             overview = (course / "index.html").read_text()
             self.assertNotIn('course-python-runner.js', overview)
-            self.assertNotIn('Lecture 01', overview)
+            self.assertIn("电力系统交互学习工作台" if prefix else "Interactive Learning Workspace for Power System", overview)
+            self.assertIn('aria-labelledby="ece-feeder-title"', overview)
+            self.assertNotIn('One lecture. One learning workspace.', overview)
             for alias in ("l27-transmission-line-models-ii", "l28-transmission-line-models-iii"):
                 self.assertIn("/teaching/ece685/l26-transmission-line-models-i/", (course / alias / "index.html").read_text())
             for lecture in MANIFEST["lectures"]:
@@ -193,6 +197,7 @@ class LectureShellTest(unittest.TestCase):
             overview_path = SITE / course.strip("/") / "index.html"
             overview = Page(overview_path)
             self.assertEqual(overview.card_ids, ids)
+            self.assertEqual(overview.course_numbers, list(range(1, len(ids)+1)))
             self.assertEqual(overview.current_lecture, "")
             for index, lecture in enumerate(lectures):
                 with self.subTest(language=prefix, lecture=lecture["id"]):
@@ -212,6 +217,9 @@ class LectureShellTest(unittest.TestCase):
                     html = path.read_text()
                     lang = "zh" if prefix else "en"
                     self.assertIn(lecture["title"][lang], html)
+                    label = f"第 {index+1} 讲" if prefix else f"Lecture {index+1}"
+                    self.assertIn(f'<p class="ece-eyebrow">{label} ', html)
+                    self.assertIn(f'<title>{label} · ', html)
                     for slide in lecture["slide_outline"]:
                         self.assertTrue(slide["title"])
                         self.assertNotIn("\\", slide["title"])

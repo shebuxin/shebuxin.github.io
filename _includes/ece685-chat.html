@@ -5,7 +5,7 @@
   <button class="ece-chat__launcher" type="button" data-chat-open aria-haspopup="dialog" aria-controls="ece-chat-dialog" hidden>{% if ece_lang == 'zh' %}问 AI{% else %}Ask AI{% endif %} <span aria-hidden="true">↗</span></button>
   <dialog id="ece-chat-dialog" class="ece-chat__dialog" aria-labelledby="ece-chat-title" data-chat-dialog>
     <header class="ece-chat__header">
-      <div><p>ECE 685 · {% if chat_course_home %}{% if ece_lang == 'zh' %}课程概览{% else %}Course overview{% endif %}{% else %}{{ lecture.id }}{% endif %}</p><h2 id="ece-chat-title">{% if ece_lang == 'zh' %}课程学习助手{% else %}Course learning assistant{% endif %}</h2></div>
+      <div><p>ECE 685 · {% if chat_course_home %}{% if ece_lang == 'zh' %}课程概览{% else %}Course overview{% endif %}{% elsif ece_lang == 'zh' %}第 {{ lecture.course_number }} 讲{% else %}Lecture {{ lecture.course_number }}{% endif %}</p><h2 id="ece-chat-title">{% if ece_lang == 'zh' %}课程学习助手{% else %}Course learning assistant{% endif %}</h2></div>
       <button type="button" class="ece-chat__icon" data-chat-close aria-label="{% if ece_lang == 'zh' %}关闭聊天{% else %}Close chat{% endif %}">×</button>
     </header>
     <p class="ece-chat__notice" data-chat-service-note>{% if ece_lang == 'zh' %}可以询问课程内容、请求解释或继续追问。{% else %}Ask about course material, request an explanation, or follow up.{% endif %}</p>

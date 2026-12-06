@@ -195,7 +195,8 @@
           "title": "Design workflow"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 1
     },
     {
       "group": "orientation",
@@ -354,7 +355,8 @@
           "title": "System-data record"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 2
     },
     {
       "group": "generation",
@@ -513,7 +515,8 @@
           "title": "Summary"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 3
     },
     {
       "group": "generation",
@@ -652,7 +655,8 @@
           "title": "Summary"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 4
     },
     {
       "group": "single-phase",
@@ -814,7 +818,8 @@
           "title": "Phasor summary"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 5
     },
     {
       "group": "single-phase",
@@ -917,7 +922,8 @@
           "title": "Complex-power summary"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 6
     },
     {
       "group": "single-phase",
@@ -1016,7 +1022,8 @@
           "title": "Correction summary"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 7
     },
     {
       "group": "three-phase",
@@ -1251,7 +1258,8 @@
           "title": "Example: branch and line current sets"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 8
     },
     {
       "group": "three-phase",
@@ -1454,7 +1462,8 @@
           "title": "A complete balanced three-phase solution"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 9
     },
     {
       "group": "three-phase",
@@ -1685,7 +1694,8 @@
           "title": "Complete solution workflow"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 10
     },
     {
       "group": "transformers",
@@ -1864,7 +1874,8 @@
           "title": "Ideal-transformer summary"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 11
     },
     {
       "group": "transformers",
@@ -2019,7 +2030,8 @@
           "title": "Example: results and circuit check"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 12
     },
     {
       "group": "transformers",
@@ -2202,7 +2214,8 @@
           "title": "Summary: tests, regulation, and efficiency"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 13
     },
     {
       "group": "per-unit",
@@ -2405,7 +2418,8 @@
           "title": "Per-unit summary"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 14
     },
     {
       "group": "per-unit",
@@ -2584,7 +2598,8 @@
           "title": "Summary"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 15
     },
     {
       "group": "per-unit",
@@ -2803,7 +2818,8 @@
           "title": "Two examples: base conventions"
         }
       ],
-      "status": "live"
+      "status": "live",
+      "course_number": 16
     },
     {
       "group": "three-phase-transformers",
@@ -2982,7 +2998,8 @@
       ],
       "status": "live",
       "lesson": "integrated",
-      "interactive_model": "transformer-banks"
+      "interactive_model": "transformer-banks",
+      "course_number": 17
     },
     {
       "group": "three-phase-transformers",
@@ -3153,7 +3170,8 @@
       ],
       "status": "live",
       "lesson": "integrated",
-      "interactive_model": "transformer-network"
+      "interactive_model": "transformer-network",
+      "course_number": 18
     },
     {
       "group": "transmission-lines",
@@ -3324,7 +3342,8 @@
       ],
       "status": "live",
       "lesson": "integrated",
-      "interactive_model": "line-conductor"
+      "interactive_model": "line-conductor",
+      "course_number": 19
     },
     {
       "group": "transmission-lines",
@@ -3475,7 +3494,8 @@
       ],
       "status": "live",
       "lesson": "integrated",
-      "interactive_model": "line-inductance"
+      "interactive_model": "line-inductance",
+      "course_number": 20
     },
     {
       "group": "transmission-lines",
@@ -3630,7 +3650,8 @@
       ],
       "status": "live",
       "lesson": "integrated",
-      "interactive_model": "line-capacitance"
+      "interactive_model": "line-capacitance",
+      "course_number": 21
     },
     {
       "group": "transmission-lines",
@@ -3817,7 +3838,8 @@
       ],
       "status": "live",
       "lesson": "integrated",
-      "interactive_model": "line-bundles"
+      "interactive_model": "line-bundles",
+      "course_number": 22
     },
     {
       "group": "transmission-lines",
@@ -4024,7 +4046,8 @@
             23
           ]
         }
-      ]
+      ],
+      "course_number": 23
     },
     {
       "group": "power-flow",
@@ -4151,7 +4174,8 @@
       ],
       "status": "live",
       "interactive_model": "power-flow-balance",
-      "lesson": "integrated"
+      "lesson": "integrated",
+      "course_number": 24
     },
     {
       "group": "power-flow",
@@ -4338,7 +4362,8 @@
       ],
       "status": "live",
       "interactive_model": "power-flow-ybus",
-      "lesson": "integrated"
+      "lesson": "integrated",
+      "course_number": 25
     },
     {
       "group": "power-flow",
@@ -4477,7 +4502,8 @@
       ],
       "status": "live",
       "interactive_model": "power-flow-operating",
-      "lesson": "integrated"
+      "lesson": "integrated",
+      "course_number": 26
     },
     {
       "group": "power-flow",
@@ -4636,7 +4662,8 @@
       ],
       "status": "live",
       "interactive_model": "power-flow-gs",
-      "lesson": "integrated"
+      "lesson": "integrated",
+      "course_number": 27
     },
     {
       "group": "power-flow",
@@ -4835,7 +4862,8 @@
       ],
       "status": "live",
       "interactive_model": "power-flow-nr",
-      "lesson": "integrated"
+      "lesson": "integrated",
+      "course_number": 28
     },
     {
       "group": "power-flow",
@@ -5038,7 +5066,8 @@
           "slide": 44,
           "title": "Summary"
         }
-      ]
+      ],
+      "course_number": 29
     }
   ]
 }
