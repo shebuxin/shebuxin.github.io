@@ -175,8 +175,8 @@ class RenderedTest(unittest.TestCase):
         case = overview.split('class="ibr-course-case"', 1)[1].split("</section>", 1)[0]
         self.assertNotIn("倒推", case)
         modes = (base / "stability-reduction/modes-and-participation/index.html").read_text()
-        self.assertIn("模态留数", modes)
-        self.assertNotIn("模态残差", modes)
+        self.assertIn("模态残差与测量通道", modes)
+        self.assertNotIn("模态留数", modes)
 
     def test_downloadable_notebooks_execute_without_external_packages(self):
         for lang in ("en", "zh"):

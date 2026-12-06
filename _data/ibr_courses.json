@@ -636,7 +636,7 @@
           "slug": "modes-and-participation",
           "title": {
             "en": "Modes, Participation, and Residues",
-            "zh": "模态、参与因子与留数"
+            "zh": "模态、参与因子与模态残差"
           },
           "summary": {
             "en": "Relate eigenvalues to physical states and observed response channels.",
@@ -663,7 +663,7 @@
             },
             {
               "en": "Modal residues and measured channels",
-              "zh": "模态留数与测量通道"
+              "zh": "模态残差与测量通道"
             }
           ],
           "experiment": {
