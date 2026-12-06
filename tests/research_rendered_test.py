@@ -269,15 +269,19 @@ class ResearchRenderedPagesTest(unittest.TestCase):
 
         selected_titles = [
             "Virtual Inertia Scheduling (VIS) for Real-Time Economic Dispatch",
-            "Fusion of Microgrid Control with Model-free Reinforcement Learning",
             "Virtual Inertia Scheduling (VIS) for Microgrids",
+            "Encoding Frequency Dynamics into Economic Operation",
             "Inverter PQ Control with Trajectory Tracking Capability",
-            "A review of energy storage for power system resilience",
+            "PFAgent: A Tractable and Self-Evolving Power-Flow Agent",
         ]
-        positions = [english_home.index(title) for title in selected_titles]
-        self.assertEqual(positions, sorted(positions))
-        self.assertIn("2026 IEEE PES Prize Paper Award", english_home)
-        self.assertIn("2026 IEEE PES Prize Paper Award", chinese_home)
+        for home in (english_home, chinese_home):
+            selected = home.split('id="pub"', 1)[1].split('id="service"', 1)[0]
+            entries = re.findall(r"<li>(.*?)</li>", selected, re.S)
+            self.assertEqual(len(entries), len(selected_titles))
+            for title, entry in zip(selected_titles, entries):
+                self.assertIn(title, entry)
+            self.assertIn("2026 IEEE PES Prize Paper Award", entries[0])
+            self.assertIn("ESI", entries[3])
 
         role_labels = r'<span class="teaching-course__role">([^<]+)</span>'
         self.assertEqual(
