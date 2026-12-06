@@ -34,27 +34,16 @@ author_profile: true
 {: #2026}
 
 * **Buxin She**, Honglin Li, Guangxu Feng, Qiwei Zhang, "[Inertia-Aware Planning of Grid-Forming Energy Storage and Firm Capacity Under Thermal Retirement](https://ieeexplore.ieee.org/document/11799904)", *2026 58th North American Power Symposium (NAPS)*, pp. 1–6, 2026, doi: [10.1109/NAPS73692.2026.11799904](https://doi.org/10.1109/NAPS73692.2026.11799904).
-
 * Md. Sajid Hasan, **Buxin She**, "[Drift-Aware False-Secure Mitigation in DNN-Assisted Virtual Inertia Scheduling (VIS) of PV-Dominated Microgrids](https://ieeexplore.ieee.org/document/11799977)", *2026 58th North American Power Symposium (NAPS)*, pp. 1–6, 2026, doi: [10.1109/NAPS73692.2026.11799977](https://doi.org/10.1109/NAPS73692.2026.11799977). -- ***[Best Oral Presentation Award](/files/certificates/NAPS_2026_Oral_Award_Paper_266.pdf)***.
-
 * Honglin Li, **Buxin She**, "[Quantifying the Cost of Delayed Energization (CoDE) for AI Data Centers](https://ieeexplore.ieee.org/document/11800352)", *2026 58th North American Power Symposium (NAPS)*, pp. 1–6, 2026, doi: [10.1109/NAPS73692.2026.11800352](https://doi.org/10.1109/NAPS73692.2026.11800352).
-
 * Junjie Yin, **Buxin She**, Jinning Wang, Fangxing Li, "[Encoding Frequency Dynamics into Economic Operation of IBR-Penetrated Power Systems: Quantification, Integration, and Validation](https://ieeexplore.ieee.org/document/11783485)", *IEEE Transactions on Smart Grid*, 2026, doi: [10.1109/TSG.2026.3752129](https://doi.org/10.1109/TSG.2026.3752129).
-
 * **Buxin She**, "[Security-Constrained Operation of IBR-Dominated Power Systems: Static and Dynamic Security Across Preventive and Corrective Decisions](https://arxiv.org/abs/2608.12609)", arXiv preprint arXiv:2608.12609, 2026.
-
 * Junjie Yin, **Buxin She**, Xinyu Feng, Fangxing (Fran) Li, "[Bridging Artificial Intelligence and Power Systems Education Using a Hands-On Executable Framework](https://arxiv.org/abs/2608.02599)", arXiv preprint arXiv:2608.02599, 2026.
-
 * Qihui Yang, Bo Liu, Hongyu Wu, **Buxin She**, "[Graph-Theoretic Meter Encoding for Detecting False Data Injection Attacks in Partially Measured Transmission Systems](https://ieeexplore.ieee.org/document/11598837/)", *IEEE Transactions on Smart Grid*, 2026, doi: [10.1109/TSG.2026.3711001](https://doi.org/10.1109/TSG.2026.3711001).
-
 * **Buxin She**, Di Wu, Kyung-bin Kwon, "[A review of energy storage for power system resilience: Functions, metrics, and applications](https://www.sciencedirect.com/science/article/pii/S0306261926007087)", *Applied Energy*, vol. 420, 128056, 2026, doi: [10.1016/j.apenergy.2026.128056](https://doi.org/10.1016/j.apenergy.2026.128056).
-
 * Boqiang Li, Luanzheng Guo, **Buxin She**, Nathan R. Tallent, Veronica Adetola, Rong Ge, "[PowerMorph: Shaping LLM Training for Data Center Demand Response](https://doi.org/10.1109/IPDPS65963.2026.00100)", *2026 IEEE International Parallel and Distributed Processing Symposium (IPDPS)*, 2026, doi: [10.1109/IPDPS65963.2026.00100](https://doi.org/10.1109/IPDPS65963.2026.00100).
-
 * **Buxin She**, Brian Chen, Luanzheng Guo, Fangxing Li, "[PFAgent: A Tractable and Self-Evolving Power-Flow Agent for Interactive Grid Analysis](https://arxiv.org/abs/2604.10846)", arXiv preprint arXiv:2604.10846, 2026.
-
 * **Buxin She**, Ramij R. Hossain, Soumya Kundu, Marcelo Elizondo, Veronica Adetola, "[Hybrid Symbolic-Numerical Modeling and Parametric Stability Analysis of DC-AC Power Systems](https://ieeexplore.ieee.org/abstract/document/11407964)", *IEEE Open Access Journal of Power and Energy*, February 2026.
-
 * Himanshu Sharma, Wei Wang, Bowen Huang, **Buxin She**, Thiagarajan Ramachandran, "[Control co-design under uncertainty for offshore wind farms: Optimizing grid integration, energy storage, and market participation](https://www.sciencedirect.com/science/article/abs/pii/S1755008425001280)", *Renewable Energy Focus*, January 2026.
 
 ---
