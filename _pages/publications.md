@@ -5,8 +5,6 @@ permalink: /publications/
 author_profile: true
 ---
 
-An asterisk (\*) identifies a corresponding author.
-
 [2027](#2027);
 [2026](#2026); 
 [2025](#2025); 
@@ -41,7 +39,7 @@ An asterisk (\*) identifies a corresponding author.
 
 * Honglin Li, **Buxin She**, "[Quantifying the Cost of Delayed Energization (CoDE) for AI Data Centers](https://ieeexplore.ieee.org/document/11800352)", *2026 58th North American Power Symposium (NAPS)*, pp. 1–6, 2026, doi: [10.1109/NAPS73692.2026.11800352](https://doi.org/10.1109/NAPS73692.2026.11800352).
 
-* Junjie Yin, **Buxin She**\*, Jinning Wang, Fangxing Li\*, "[Encoding Frequency Dynamics into Economic Operation of IBR-Penetrated Power Systems: Quantification, Integration, and Validation](https://ieeexplore.ieee.org/document/11783485)", *IEEE Transactions on Smart Grid*, 2026, doi: [10.1109/TSG.2026.3752129](https://doi.org/10.1109/TSG.2026.3752129).
+* Junjie Yin, **Buxin She**, Jinning Wang, Fangxing Li, "[Encoding Frequency Dynamics into Economic Operation of IBR-Penetrated Power Systems: Quantification, Integration, and Validation](https://ieeexplore.ieee.org/document/11783485)", *IEEE Transactions on Smart Grid*, 2026, doi: [10.1109/TSG.2026.3752129](https://doi.org/10.1109/TSG.2026.3752129).
 
 * **Buxin She**, "[Security-Constrained Operation of IBR-Dominated Power Systems: Static and Dynamic Security Across Preventive and Corrective Decisions](https://arxiv.org/abs/2608.12609)", arXiv preprint arXiv:2608.12609, 2026.
 
@@ -53,7 +51,7 @@ An asterisk (\*) identifies a corresponding author.
 
 * Boqiang Li, Luanzheng Guo, **Buxin She**, Nathan R. Tallent, Veronica Adetola, Rong Ge, "[PowerMorph: Shaping LLM Training for Data Center Demand Response](https://doi.org/10.1109/IPDPS65963.2026.00100)", *2026 IEEE International Parallel and Distributed Processing Symposium (IPDPS)*, 2026, doi: [10.1109/IPDPS65963.2026.00100](https://doi.org/10.1109/IPDPS65963.2026.00100).
 
-* **Buxin She**\*, Brian Chen, Luanzheng Guo, Fangxing Li, "[PFAgent: A Tractable and Self-Evolving Power-Flow Agent for Interactive Grid Analysis](https://arxiv.org/abs/2604.10846)", arXiv preprint arXiv:2604.10846, 2026.
+* **Buxin She**, Brian Chen, Luanzheng Guo, Fangxing Li, "[PFAgent: A Tractable and Self-Evolving Power-Flow Agent for Interactive Grid Analysis](https://arxiv.org/abs/2604.10846)", arXiv preprint arXiv:2604.10846, 2026.
 
 * **Buxin She**, Ramij R. Hossain, Soumya Kundu, Marcelo Elizondo, Veronica Adetola, "[Hybrid Symbolic-Numerical Modeling and Parametric Stability Analysis of DC-AC Power Systems](https://ieeexplore.ieee.org/abstract/document/11407964)", *IEEE Open Access Journal of Power and Energy*, February 2026.
 
