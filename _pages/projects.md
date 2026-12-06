@@ -8,13 +8,12 @@ This page highlights selected projects that I have led or supported in academia,
 
 ---
 
-## Principal Investigator / Co-Principal Investigator
+## PI / Co-PI
+{: #principal-investigator--co-principal-investigator}
 
-I am the Principal Investigator of a Secure Energy Initiative seed-funded project at Kansas State University. I also led two Laboratory Directed Research and Development (LDRD) projects at PNNL and co-led one DOE project sponsored by the Wind Energy Technologies Office (WETO).
+I am the PI of a Secure Energy Initiative seed-funded project at Kansas State University. I also served as PI for two Laboratory Directed Research and Development (LDRD) projects at PNNL and as Co-PI for one DOE project sponsored by the Wind Energy Technologies Office (WETO).
 
 * **K-State Secure Energy Initiative (SEI) -- Secure Power for Kansas Data Centers: Socio-Techno-Economic Pathways for SMR Deployment and Grid Integration** [\$ 100k]
-
-  **Role:** Principal Investigator (PI). **Status:** Awarded. **Project period:** January-December 2027.
 
   This project combines community and policy analysis, coupled nuclear, thermal, and power-system modeling, and planning under uncertainty to evaluate small modular reactor (SMR) deployment and grid integration for Kansas data centers. It examines locations, capacities, and deployment timing, with attention to power and cooling reliability, lifecycle costs, and community priorities.
 
