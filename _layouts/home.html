@@ -1,0 +1,33 @@
+---
+layout: default
+---
+
+{% assign home_prefix = '' %}
+{% if page.lang == 'zh' %}{% assign home_prefix = '/zh' %}{% endif %}
+
+<main class="home" id="main" tabindex="-1">
+  <header class="home__hero" id="me">
+    <h1 class="home__identity">{{ page.title | escape }}</h1>
+    <img class="home__portrait" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}"
+      alt="{{ page.title | escape }}" width="350" height="350" decoding="async">
+    <div class="home__intro">
+      {{ page.intro | markdownify }}
+      <div class="home__honors-highlight">{{ page.honors_highlight | markdownify }}</div>
+      <nav class="home__actions" aria-label="{% if home_prefix == '/zh' %}主要页面{% else %}Explore the site{% endif %}">
+        <a class="home__primary" href="{{ '/research/' | prepend: home_prefix | relative_url }}">{% if home_prefix == '/zh' %}研究{% else %}Research{% endif %}</a>
+        <a href="{{ '/publications/' | prepend: home_prefix | relative_url }}">{% if home_prefix == '/zh' %}论文{% else %}Publications{% endif %}</a>
+        <a href="{{ '/teaching/' | prepend: home_prefix | relative_url }}">{% if home_prefix == '/zh' %}教学{% else %}Teaching{% endif %}</a>
+      </nav>
+      <ul class="home__profiles" aria-label="{% if home_prefix == '/zh' %}联系方式与学术主页{% else %}Contact and profiles{% endif %}">
+        <li><a href="mailto:{{ site.author.email | escape }}">{% if home_prefix == '/zh' %}邮箱{% else %}Email{% endif %}</a></li>
+        <li><a href="{{ site.author.googlescholar | escape }}">{% if home_prefix == '/zh' %}谷歌学术{% else %}Google Scholar{% endif %}</a></li>
+        <li><a href="https://github.com/{{ site.author.github | escape }}">GitHub</a></li>
+        <li><a href="{{ site.author.orcid | escape }}">ORCID</a></li>
+        <li><a href="{{ site.author.researchgate | escape }}">ResearchGate</a></li>
+        <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin | escape }}">LinkedIn</a></li>
+      </ul>
+    </div>
+  </header>
+
+  {{ content }}
+</main>

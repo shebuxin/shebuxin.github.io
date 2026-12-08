@@ -101,9 +101,9 @@ Docker 下将文件挂载为只读，例如在 `compose.yml` 的 `volumes` 增�
 
 反向代理环境中，设置 `ANALYTICS_TRUSTED_PROXIES` 为连接后端的**准确代理地址或受控 CIDR**。本机直接运行 Gunicorn 时通常为 `127.0.0.1/32`；Docker 端口转发时应检查 Compose 网络的网关，使用该网关的 `/32`，而非假设容器看到的来源仍是 `127.0.0.1`。不要设置为所有地址。Nginx 必须覆盖 `X-Real-IP`；后端仅信任这些代理的该字段。没有正确配置时，后端不信任浏览器提供的地址，地理结果可能未知。IP 仅用于当前请求的离线定位，不写入事件表。
 
-## 主页访客地图
+## 国家汇总快照
 
-切换到 `self-hosted` 后，地图读取独立的 `_data/owned_visitor_countries.json`。旧的 GoatCounter 历史文件保留；两个时期和统计口径不混合。新地图明确使用**页面访问次数**，UV 在私人面板查看。
+自托管服务的国家汇总写入独立的 `_data/owned_visitor_countries.json`，统计口径为**页面访问次数**。GoatCounter 历史数据保存在自己的汇总文件中。主页合作地图只读取合作者地区，访问统计及去重浏览器数可在相应的统计面板查看。
 
 在仓库根目录，安装已有的地图依赖 `npm ci`，设置后端 URL 和管理员令牌后运行：
 
@@ -113,7 +113,7 @@ export OWNED_ANALYTICS_URL=https://stats.example.org
 python3 scripts/update_owned_visitor_countries.py
 ```
 
-提交生成的 `_data/owned_visitor_countries.json` 并发布主页。脚本只读取国家汇总，不导出私人访问记录、城市或匿名标识；默认隐藏访问少于 2 次的国家，无法定位的访问不显示。地图是同步快照，私人面板直接查询数据库。此版本没有创建定时任务。
+生成的 `_data/owned_visitor_countries.json` 可作为汇总快照保存。脚本只读取国家汇总，默认省略访问少于 2 次的国家和无法定位的访问。私人面板直接查询数据库。
 
 ## 数据保存和迁移
 

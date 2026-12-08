@@ -1,0 +1,10 @@
+{% assign selected_ids = 'WRK-030,WRK-031,WRK-004' | split: ',' %}
+<ul class="home__publications">
+  {% for selected_id in selected_ids %}
+    {% assign paper = site.data.research_publications | where: 'id', selected_id | first %}
+    <li>
+      <a href="{{ paper.url | escape }}"{% if page.lang == 'zh' %} lang="en"{% endif %}>{{ paper.title | escape }}</a>
+      <span>{% if page.lang == 'zh' and paper.venue == 'arXiv preprint' %}arXiv 预印本{% else %}{{ paper.venue | split: ', vol.' | first | escape }}{% endif %} · {{ paper.year | escape }}</span>
+    </li>
+  {% endfor %}
+</ul>

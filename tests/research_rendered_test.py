@@ -260,28 +260,34 @@ class ResearchRenderedPagesTest(unittest.TestCase):
         chinese_teaching = (self.site / "zh/teaching/index.html").read_text(encoding="utf-8")
         chinese_publications = (self.site / "zh/publications/index.html").read_text(encoding="utf-8")
 
-        self.assertIn("IEEE PES Education Committee", english_home)
-        self.assertIn("IEEE PES 教育委员会", chinese_home)
-        self.assertNotIn("Awards and Service", english_home)
-        self.assertNotIn("荣誉与学术服务", chinese_home)
-        self.assertNotIn("Global Collaborations and Website Visitors", english_home)
-        self.assertNotIn("全球合作与网站访客", chinese_home)
-
         selected_titles = [
             "Virtual Inertia Scheduling (VIS) for Real-Time Economic Dispatch",
-            "Virtual Inertia Scheduling (VIS) for Microgrids",
-            "Encoding Frequency Dynamics into Economic Operation",
-            "Inverter PQ Control with Trajectory Tracking Capability",
+            "Inverter PQ Control With Trajectory Tracking Capability",
             "PFAgent: A Tractable and Self-Evolving Power-Flow Agent",
         ]
-        for home in (english_home, chinese_home):
-            selected = home.split('id="pub"', 1)[1].split('id="service"', 1)[0]
+        for prefix, home in (("", english_home), ("/zh", chinese_home)):
+            parsed = self.parse(f"{prefix}/index.html".lstrip("/"))
+            self.assertEqual(parsed.main_count, 1)
+            self.assertEqual(parsed.h1_count, 1)
+            self.assertLess(parsed.ids.index("me"), parsed.ids.index("research"))
+            actions = home.split('class="home__actions"', 1)[1].split("</nav>", 1)[0]
+            self.assertEqual(
+                [f"{prefix}/{path}/" for path in ("research", "publications", "teaching")],
+                re.findall(r'href="([^"]+)"', actions),
+            )
+            selected = home.split('id="pub"', 1)[1].split("</section>", 1)[0]
             entries = re.findall(r"<li>(.*?)</li>", selected, re.S)
             self.assertEqual(len(entries), len(selected_titles))
             for title, entry in zip(selected_titles, entries):
                 self.assertIn(title, entry)
-            self.assertIn("2026 IEEE PES Prize Paper Award", entries[0])
-            self.assertIn("ESI", entries[3])
+                self.assertRegex(entry, r"<span>[^<]+ · 20\d{2}</span>")
+                self.assertNotIn("doi:", entry.lower())
+
+            map_section = home.split('id="connections"', 1)[1].split("</section>", 1)[0]
+            self.assertIn("data-collaborator-data", map_section)
+            self.assertIn("data-map-fallback", map_section)
+            self.assertNotIn("data-visitor-data", map_section)
+            self.assertNotIn("visitor:", map_section)
 
         role_labels = r'<span class="teaching-course__role">([^<]+)</span>'
         self.assertEqual(
@@ -291,46 +297,36 @@ class ResearchRenderedPagesTest(unittest.TestCase):
         self.assertEqual(["参与", "负责", "负责", "负责"], re.findall(role_labels, chinese_teaching))
         self.assertNotIn("正式标题保留其原始发表语言", chinese_publications)
 
-    def test_bilingual_about_updates_and_cv_removal(self):
+    def test_bilingual_home_background_and_retired_cv_routes(self):
         english_home = (self.site / "index.html").read_text(encoding="utf-8")
         chinese_home = (self.site / "zh/index.html").read_text(encoding="utf-8")
 
-        self.assertIn(
-            "two U.S. Department of Energy Laboratory Directed Research and Development (LDRD) projects",
-            english_home,
-        )
-        self.assertIn(
-            "subject-matter expert for the IEEE PES Education Committee",
-            english_home,
-        )
-        self.assertIn("高级研究员。在 PNNL 期间", chinese_home)
-        self.assertIn("两项由美国能源部支持的实验室自主研究与开发", chinese_home)
-        self.assertIn("同时，他还共同主持了一项", chinese_home)
-        self.assertIn("IEEE PES 教育委员会专家，参与推出了", chinese_home)
+        for home in (english_home, chinese_home):
+            background = home.split('id="background"', 1)[1].split("</section>", 1)[0]
+            self.assertEqual(
+                re.findall(r'<details id="([^"]+)"', background),
+                ["work", "edu", "service", "award"],
+            )
+            hero = home.split("</header>", 1)[0]
+            self.assertIn("Intelligent Power", hero)
+            self.assertIn('href="#award-ieee"', hero)
+            self.assertIn('href="#award-pnnl"', hero)
+            self.assertLess(home.index('id="overview"'), home.index('id="research"'))
 
-        self.assertIn("长聘高级研究员", chinese_home)
-        self.assertIn("长聘研究员", chinese_home)
-        self.assertIn("研究助理", chinese_home)
-        self.assertNotIn("Graduate Research Assistant", english_home)
-        self.assertNotIn("研究生研究助理", chinese_home)
+            honors = background.split('<details id="award"', 1)[1].split("</details>", 1)[0]
+            self.assertEqual(len(re.findall(r"<li(?:\s|>)", honors)), 11)
+            self.assertIn('<li id="award-ieee">', honors)
+            self.assertIn('<li id="award-pnnl">PNNL Exceptional Contribution Award', honors)
+            self.assertIn("/files/certificates/PES_Prize_Paper_Award_2026.jpg", honors)
+            self.assertIn("/files/certificates/NAPS_2026_Oral_Award_Paper_266.pdf", honors)
 
-        for degree in (
-            "电气工程博士",
-            "电气工程硕士",
-            "电气工程学士",
-        ):
-            self.assertIn(degree, chinese_home)
-
-        self.assertIn(
-            "Outstanding Reviewer of <em>Energy Conversion and Economics</em>, 2025.",
-            english_home,
-        )
-        self.assertIn(
-            "<em>Energy Conversion and Economics</em> 杰出审稿人，2025 年。",
-            chinese_home,
-        )
-        self.assertNotIn("Outstanding Reviewer of <em>Energy Economics</em>", english_home)
-        self.assertNotIn("<em>Energy Economics</em> 杰出审稿人", chinese_home)
+        english_overview = english_home.split('id="overview"', 1)[1].split("</section>", 1)[0]
+        chinese_overview = chinese_home.split('id="overview"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("two U.S. Department of Energy Laboratory Directed Research and Development (LDRD) projects", english_overview)
+        self.assertIn("Chair of the IEEE Task Force", english_overview)
+        self.assertIn("IEEE PES Education Committee", english_overview)
+        self.assertIn("两项由美国能源部支持的实验室自主研究与开发", chinese_overview)
+        self.assertIn("IEEE PES 教育委员会专家", chinese_overview)
 
         self.assertNotIn('href="/cv/"', english_home)
         self.assertNotIn('href="/zh/cv/"', chinese_home)

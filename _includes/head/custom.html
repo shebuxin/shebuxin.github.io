@@ -18,6 +18,9 @@
 <link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css"/>
 
 <!-- end custom head snippets -->
+{% if page.layout == 'home' %}
+<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+{% endif %}
 {% if page.layout == 'course' %}
 <link rel="stylesheet" href="{{ '/assets/css/course.css' | relative_url }}">
 {% endif %}

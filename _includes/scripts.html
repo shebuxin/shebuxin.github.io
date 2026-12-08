@@ -1,6 +1,6 @@
-<script src="{{ base_path }}/assets/js/main.min.js"></script>
+<script src="{{ base_path }}/assets/js/main.min.js{% if page.layout == 'home' %}?v={{ site.time | date: '%s' }}{% endif %}"></script>
 
-{% if page.url == "/" or page.url == "/zh/" %}
+{% if page.layout == 'home' %}
   <script type="module" src="{{ '/assets/js/collaborator-map.js' | relative_url }}"></script>
 {% endif %}
 

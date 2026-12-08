@@ -18,9 +18,7 @@ The browser stores a random identifier for up to one year and a session identifi
 This site uses GoatCounter for aggregate traffic statistics. The analytics script is configured in `_config.yml` and can be disabled in local development with `_config.dev.yml`.
 {% endif %}
 
-The homepage may display a synced country-level map derived from aggregate statistics. Self-hosted map counts represent pageviews; deduplicated browser counts remain in the private dashboard. The map does not display visitor names, IP addresses, cities, precise locations, or session data. Countries below the map's minimum aggregate threshold are omitted.
-
-The interactive map loads version-pinned geographic rendering modules from esm.sh, so a visitor's browser may also make requests to that content delivery network.
+The homepage collaboration map shows approximate collaborator regions. It loads version-pinned geographic rendering modules from esm.sh, so a visitor’s browser may also make requests to that content delivery network.
 
 ### Contact
 

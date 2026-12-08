@@ -13,7 +13,7 @@ layout: compress
 
   <body>
 
-    {% if page.research_landscape %}
+    {% if page.research_landscape or page.layout == 'home' %}
       <a class="screen-reader-shortcut" href="#main">{% if page.lang == "zh" %}跳到主要内容{% else %}Skip to main content{% endif %}</a>
     {% endif %}
 
