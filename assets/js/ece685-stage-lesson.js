@@ -153,6 +153,20 @@
     ['[data-experiment-editor]','[data-solver-editor]'].forEach(s=>codeRoot.querySelector(s).addEventListener('input',edited));
     ['[data-code-reset]','[data-solver-reset]'].forEach(s=>codeRoot.querySelector(s).addEventListener('click',edited));
   }
+  const plain=b=>({en:courseText(b.en).textContent,zh:courseText(b.zh).textContent});
+  const reportPractice=items=>document.dispatchEvent(new CustomEvent('ece685:practice',{detail:{lecture:practiceId,passed:numericPassed&&quizPassed,items}}));
+  // The tutor can read the current experiment once it differs from the published example.
+  window.ECE685Experiment=()=>{
+    const language=zh?'zh':'en',codeRoot=find('#stage-python');
+    let python=null;
+    try{const r=JSON.parse(codeRoot?.dataset.result||'null');if(validResult(r))python=r;}catch(_){/* No completed Python run. */}
+    if(!python&&config.controls.every(c=>state[c.key]===model.defaults[kind][c.key]))return null;
+    const scalar=v=>Number.isFinite(v)||(typeof v==='string'&&/^[\w .+-]{1,40}$/.test(v));
+    const inputs=config.controls.filter(c=>scalar(state[c.key])).map(c=>({key:c.key,label:plain(c.label)[language],value:state[c.key],unit:c.unit||'',default:state[c.key]===model.defaults[kind][c.key]}));
+    const results=metrics=>config.metrics.map(m=>({key:m.key,label:plain(m.label)[language],value:metrics[m.key]??null,unit:m.unit||''}));
+    return {model:kind,inputs,results:result?results(result.metrics):[],
+      python:python&&{changed_inputs:config.controls.filter(c=>scalar(python.parameters[c.key])&&python.parameters[c.key]!==state[c.key]).map(c=>({key:c.key,value:python.parameters[c.key]})),results:results(python.metrics)}};
+  };
   function completion(){
     if(!numericPassed||!quizPassed)return;
     if(!passed.includes(practiceId)){passed.push(practiceId);try{localStorage.setItem(key,JSON.stringify(passed));}catch(_){canSave=false;}}
@@ -162,14 +176,15 @@
   function feedback(form,message,correct){const el=form.querySelector('[data-stage-feedback]');el.replaceChildren(message);el.dataset.correct=String(correct);}
   const expected=model.solve(kind).metrics;
   find('[data-stage-practice]').addEventListener('submit',event=>{
-    event.preventDefault();const form=event.currentTarget,data=new FormData(form);let count=0;
+    event.preventDefault();const form=event.currentTarget,data=new FormData(form),items=[];let count=0;
     // Jekyll reads JSON data through YAML; a value such as 1e-05 can reach
     // the rendered config as a string. Normalize before adding roundoff slack.
-    config.practice.forEach(item=>{const raw=data.get(item.key),value=Number(raw),tolerance=Number(item.tolerance),ok=raw!==null&&raw.trim()!==''&&Number.isFinite(value)&&Number.isFinite(tolerance)&&tolerance>=0&&Math.abs(value-expected[item.key])<=tolerance+1e-12;if(ok)count++;
+    config.practice.forEach(item=>{const raw=data.get(item.key),value=Number(raw),tolerance=Number(item.tolerance),ok=raw!==null&&raw.trim()!==''&&Number.isFinite(value)&&Number.isFinite(tolerance)&&tolerance>=0&&Math.abs(value-expected[item.key])<=tolerance+1e-12;if(ok)count++;items.push({key:item.key,label:plain(item.label),answer:`${raw} ${item.unit||''}`.trim(),ok});
       form.querySelector(`[name="${item.key}"]`).setAttribute('aria-invalid',String(!ok));
       find(`[data-stage-answer-feedback="${item.key}"]`).replaceChildren(ok?words('正确','Correct'):courseText(text(item.hint)));});
     numericPassed=count===config.practice.length;feedback(form,`${count} / ${config.practice.length} `+words('正确。','correct. ')+(numericPassed?words('再完成理解检查。','Complete the understanding check.'):words('按提示修正；分步解答已解锁。','Revise using the hints; worked steps are available.')),numericPassed);
-    find('[data-stage-solution]').hidden=false;completion();
+    find('[data-stage-solution]').hidden=false;completion();reportPractice(items);
   });
-  find('[data-stage-quiz]').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget,value=new FormData(form).get('stage-quiz');quizPassed=value===config.quiz.correct;feedback(form,courseText(text(config.quiz.feedback[Number(value)])),quizPassed);completion();});
+  find('[data-stage-quiz]').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget,value=new FormData(form).get('stage-quiz');quizPassed=value===config.quiz.correct;feedback(form,courseText(text(config.quiz.feedback[Number(value)])),quizPassed);completion();
+    reportPractice([{key:'concept',label:plain(config.quiz.question),answer:plain(config.quiz.choices.find(c=>c.value===value).label)[zh?'zh':'en'],ok:quizPassed}]);});
 })();

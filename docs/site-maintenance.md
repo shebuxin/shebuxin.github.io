@@ -26,6 +26,8 @@ python3 scripts/import_ece685_lecture_assets.py /path/to/ECE685_Course_Package_v
 
 The asset importer requires Poppler, Pillow, and pypdf. After updating the diagram renderer or baseline model inputs, regenerate the diagrams with `node scripts/build_ece685_diagram_assets.cjs`.
 
+The optional learning record in [`ece685-record.js`](../assets/js/ece685-record.js) stays in the student's browser and is off by default. Lesson scripts report checked answers with the `ece685:practice` event and expose the current experiment through `window.ECE685Experiment`. The chat sends either one only if the chat service lists it in `features`, so deploy the service first.
+
 ## IBR courses and power-flow labs
 
 IBR curricula and module metadata are maintained in [`_data/ibr_courses.json`](../_data/ibr_courses.json). Generate missing bilingual wrappers with `python3 scripts/build_ibr_course_pages.py`. The generator preserves existing lesson pages. Keep lesson IDs and permalinks stable. The PINN-IBR references in [`_data/ibr_materials.json`](../_data/ibr_materials.json) are for maintainers.

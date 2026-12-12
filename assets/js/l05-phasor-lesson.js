@@ -143,6 +143,32 @@
     }));
   }
 
+  // The tutor can read the current experiment once it differs from the published example.
+  window.ECE685Experiment = () => {
+    const names = {
+      vs_rms:['Vₛ RMS','V'], vs_angle_deg:['φₛ','°'], vx_rms:['Vₓ RMS','V'], vx_angle_deg:['φₓ','°'], omega:['ω','rad/s'], current_angle_deg:[words('电流相位 φI','Current phase φI'),'°']
+    };
+    const results = total => [
+      {key:'rms',label:words('合成 RMS','Resultant RMS'),value:total.rms,unit:'V'},
+      {key:'angle_deg',label:words('合成相角','Resultant angle'),value:total.angle_deg,unit:'°'},
+      {key:'peak',label:words('合成峰值','Resultant peak'),value:total.peak,unit:'V'}
+    ];
+    let python = null;
+    try { const value=JSON.parse(find('#l05-python')?.dataset.result || 'null'); if (acceptResult(value)) python=value; }
+    catch (_) { /* No completed Python run. */ }
+    const keys = Object.keys(names);
+    if (!python && keys.every(key => state[key]===model.defaults[key])) return null;
+    return {model:'phasor-sum',
+      inputs:keys.map(key => ({key,label:names[key][0],value:state[key],unit:names[key][1],default:state[key]===model.defaults[key]})),
+      results:results(solution.total),
+      python:python && {changed_inputs:keys.filter(key => python.parameters[key]!==state[key]).map(key => ({key,value:python.parameters[key]})),results:results(python.total)}};
+  };
+
+  const checks = {diagnostic:false,compatibility:false,numerical:false};
+  function reportPractice(form,correct,items) {
+    checks[form]=correct;
+    document.dispatchEvent(new CustomEvent('ece685:practice',{detail:{lecture:'L05',passed:Object.values(checks).every(Boolean),items}}));
+  }
   function feedback(form,message,correct) {
     const output=form.querySelector('[data-feedback]');
     output.textContent=message; output.dataset.correct=String(correct);
@@ -153,6 +179,7 @@
     feedback(form,value==='120' ? words('正确。120√2 是峰值，除以 √2 得到 RMS = 120 V。', 'Correct. The peak is 120√2; divide it by √2 to get RMS = 120 V.') :
       value==='169.7' ? words('169.7 V 是峰值。相量采用 RMS；请将峰值除以 √2 后再试。', '169.7 V is the peak. Phasors use RMS; divide the peak by √2 and try again.') :
       words('120 已经是 RMS 系数。先识别完整峰值 120√2，再除以 √2，避免重复转换。', '120 is already the RMS coefficient. Identify the full peak 120√2, then divide by √2; avoid converting twice.'), value==='120');
+    reportPractice('diagnostic',value==='120',[{key:'diagnostic',label:{en:'What is the RMS value of this voltage?',zh:'这个电压的 RMS 值是多少？'},answer:value+' V',ok:value==='120'}]);
   });
   find('[data-compatibility]').addEventListener('submit',event=>{
     event.preventDefault();
@@ -160,16 +187,20 @@
     feedback(form,value==='compatible' ? words('正确。统一频率、单位与参考后，才能把相量分量相加。', 'Correct. Matching frequency, units, and references permits component-wise phasor addition.') :
       value==='frequency' ? words('不同频率没有共同的旋转参考，不能用单个固定相量表示其和；需要分别处理频率或回到时域。', 'Different frequencies have no shared rotating reference. Their sum needs separate frequency components or a time-domain description.') :
       words('电压与电流单位不同，可以比较相位，不能直接相加。', 'Voltage and current have different units. Compare their phases; do not add them directly.'), value==='compatible');
+    reportPractice('compatibility',value==='compatible',[{key:'compatibility',label:{en:'Which pair can be added directly as phasors?',zh:'哪一对可以直接进行相量相加？'},
+      answer:value==='frequency' ? words('60 Hz 与 50 Hz 电压','60 Hz and 50 Hz voltages') : words('电压与电流相量','Voltage and current phasors'),ok:value==='compatible'}]);
   });
   const expected=model.solve(model.practice).total;
   find('[data-numerical-practice]').addEventListener('submit',event=>{
     event.preventDefault();
-    const form=event.currentTarget, inputs=new FormData(form);
+    const form=event.currentTarget, inputs=new FormData(form), items=[];
+    const labels={re:['Real part of the resultant','合成相量的实部','V'],im:['Imaginary part of the resultant','合成相量的虚部','V'],rms:['Resultant RMS','合成 RMS','V'],angle_deg:['Resultant angle','合成相角','°'],peak:['Resultant peak','合成峰值','V']};
     let correct=0;
     ['re','im','rms','angle_deg','peak'].forEach(key=>{
       const answer=Number(inputs.get(key)), error=key==='angle_deg'?Math.abs(model.wrap(answer-expected[key])):Math.abs(answer-expected[key]);
       const passed=Number.isFinite(answer)&&error<=0.05;
       if (passed) correct++;
+      items.push({key,label:{en:labels[key][0],zh:labels[key][1]},answer:`${inputs.get(key)} ${labels[key][2]}`,ok:passed});
       form.querySelector(`[name="${key}"]`).setAttribute('aria-invalid',String(!passed));
       const hint=passed ? words('正确', 'Correct') : key==='re' ? words('分别计算并相加两个实部：V cosφ。', 'Add the two real components: V cosφ.') :
         key==='im' ? words('两个角度为负，检查 V sinφ 的符号。', 'Both angles are negative; check the signs of V sinφ.') :
@@ -180,5 +211,6 @@
     });
     feedback(form,correct===5 ? words('5 / 5 正确。再用自己的话解释 RMS、象限与波形重建，完成本讲学习闭环。', '5 / 5 correct. Complete the loop by explaining RMS, quadrant, and waveform reconstruction in your own words.') : words(`${correct} / 5 正确。按各项提示修正；分步解答已解锁。`, `${correct} / 5 correct. Revise using the hints; the worked solution is now available.`),correct===5);
     find('[data-practice-solution]').hidden=false;
+    reportPractice('numerical',correct===5,items);
   });
 })();

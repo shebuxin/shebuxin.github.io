@@ -26,6 +26,26 @@
 .ece-chat__background details { font-size: 12px; margin-bottom: .5rem; }
 .ece-chat__background summary { cursor: pointer; }
 .ece-chat__background pre { max-height: 105px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; padding: .5rem; margin: .4rem 0; }
+.ece-chat input[type="checkbox"] { flex: none; width: auto; margin: 0 .4rem 0 0; }
+.ece-chat__experiment { margin-bottom: .5rem; }
+.ece-chat__experiment label, .ece-chat__record > label { display: flex; align-items: center; }
+.ece-chat__experiment label { margin-bottom: .2rem; }
+.ece-chat__experiment details { margin: 0; }
+.ece-chat__record { flex-shrink: 0; max-height: 45dvh; margin: 0 1.15rem .4rem; padding: .55rem .8rem; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--chat-border); border-radius: 8px; font-size: 12px; line-height: 1.6; }
+.ece-chat__record summary { cursor: pointer; font-weight: 600; }
+.ece-chat__record [data-record-state] { margin-left: .3rem; color: var(--chat-muted); font-weight: 400; }
+.ece-chat__record > label { margin: .6rem 0 .3rem; }
+.ece-chat__record p { margin: .3rem 0; color: var(--chat-muted); font-size: 12px; }
+.ece-chat__record h3 { margin: .8rem 0 .3rem; font-size: 12px; }
+.ece-chat__record ul { margin: 0; padding: 0; list-style: none; }
+.ece-chat__record li { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .3rem 0; border-top: 1px solid var(--chat-border); overflow-wrap: anywhere; }
+.ece-chat__record li > :first-child { flex: 1; min-width: 0; }
+.ece-chat__record form > div { display: flex; gap: .5rem; }
+.ece-chat__record form button { flex-shrink: 0; }
+.ece-chat__record button { font-size: 11px; padding: .3rem .5rem; }
+.ece-chat__record input[type="text"] { font-size: 12px; padding: .35rem .5rem; }
+.ece-chat__record pre { max-height: 140px; margin: .4rem 0; padding: .5rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; }
+.ece-chat__record [data-record-preview] { margin: .6rem 0; }
 .ece-chat__context-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
 .ece-chat__context-actions button { font-size: 11px; padding: .35rem .5rem; }
 .ece-chat__messages { flex: 1; min-height: 100px; overflow: auto; overscroll-behavior: contain; padding: .6rem 1.15rem; }

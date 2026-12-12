@@ -28,8 +28,29 @@
       </select>
       <p data-chat-context-label></p>
       <details data-chat-selection-preview hidden><summary>{% if ece_lang == 'zh' %}查看将发送的内容{% else %}Preview attached text{% endif %}</summary><pre data-chat-selection-text></pre></details>
+      <div class="ece-chat__experiment" data-chat-experiment hidden>
+        <label for="ece-chat-experiment-attach"><input id="ece-chat-experiment-attach" type="checkbox" data-chat-experiment-attach checked> <span>{% if ece_lang == 'zh' %}附上当前实验{% else %}Attach current experiment{% endif %}</span></label>
+        <details><summary data-chat-experiment-summary></summary><pre data-chat-experiment-text></pre></details>
+      </div>
       <div class="ece-chat__context-actions"><button type="button" data-chat-explain-selection>{% if ece_lang == 'zh' %}解释选中内容{% else %}Explain selected text{% endif %}</button><button type="button" data-chat-attach-code{% if chat_course_home %} hidden{% endif %}>{% if ece_lang == 'zh' %}附加选中代码{% else %}Attach selected code{% endif %}</button></div>
     </div>
+    <details class="ece-chat__record" data-learning-record data-lang="{{ ece_lang }}" data-lecture-id="{% if chat_course_home %}COURSE{% else %}{{ lecture.id }}{% endif %}">
+      <summary data-record-summary>{% if ece_lang == 'zh' %}我的学习记录{% else %}My learning record{% endif %} <span data-record-state>{% if ece_lang == 'zh' %}未开启{% else %}Off{% endif %}</span></summary>
+      <label for="ece-record-enabled"><input id="ece-record-enabled" type="checkbox" data-record-enabled> <span>{% if ece_lang == 'zh' %}使用学习记录{% else %}Use a learning record{% endif %}</span></label>
+      <p>{% if ece_lang == 'zh' %}开启后，这个浏览器会记下你答错的练习、通过的练习、问过的问题和你写的备注，并在提问时把摘要发给 AI 助教。记录只保存在这个浏览器里，教师看不到，也不计入成绩。AI 服务商会处理随问题发送的摘要。{% else %}When on, this browser keeps your practice mistakes, passed practice, questions and notes, and sends a summary to the AI tutor with each question. The record stays in this browser. Your instructor cannot see it and it is not graded. The AI provider processes the summary sent with a question.{% endif %}</p>
+      <p data-record-unsupported hidden>{% if ece_lang == 'zh' %}当前的助教服务还不能读取学习记录，提问时不会发送。{% else %}The current tutor service cannot read learning records, so none is sent.{% endif %}</p>
+      <p data-record-unsaved hidden>{% if ece_lang == 'zh' %}此浏览器无法保存记录，关闭页面后会丢失。{% else %}This browser cannot save the record. It will be lost when you close the page.{% endif %}</p>
+      <div data-record-editor hidden>
+        <h3>{% if ece_lang == 'zh' %}给助教的备注{% else %}Notes for the tutor{% endif %}</h3>
+        <ul data-record-notes></ul>
+        <form data-record-add><label for="ece-record-note">{% if ece_lang == 'zh' %}添加备注{% else %}Add a note{% endif %}</label><div><input id="ece-record-note" type="text" maxlength="200" autocomplete="off" data-record-note placeholder="{% if ece_lang == 'zh' %}例如：我常混淆线电压和相电压{% else %}e.g. I often mix up line and phase voltage{% endif %}"><button type="submit">{% if ece_lang == 'zh' %}添加{% else %}Add{% endif %}</button></div></form>
+        <h3>{% if ece_lang == 'zh' %}练习和问题{% else %}Practice and questions{% endif %}</h3>
+        <p data-record-empty>{% if ece_lang == 'zh' %}还没有记录。完成练习检查或提问后会出现在这里。{% else %}Nothing yet. Checked practice and questions will appear here.{% endif %}</p>
+        <ul data-record-items></ul>
+        <details data-record-preview><summary>{% if ece_lang == 'zh' %}查看会发给助教的摘要{% else %}Preview what the tutor receives{% endif %}</summary><pre data-record-preview-text></pre></details>
+        <button type="button" data-record-clear>{% if ece_lang == 'zh' %}删除全部记录{% else %}Delete the whole record{% endif %}</button>
+      </div>
+    </details>
     <div class="ece-chat__messages" data-chat-messages role="log" aria-label="{% if ece_lang == 'zh' %}聊天记录{% else %}Chat messages{% endif %}" aria-live="off" tabindex="0">
       <p class="ece-chat__empty" data-chat-empty>{% if chat_course_home %}{% if ece_lang == 'zh' %}可以询问这门课学什么、需要哪些基础，或者从哪里开始。{% else %}Ask what the course covers, what background you need, or where to start.{% endif %}{% else %}{% if ece_lang == 'zh' %}先选择提问背景，再问“这里是什么意思？”{% else %}Choose a context, then ask “What does this mean?”{% endif %}{% endif %}</p>
     </div>
