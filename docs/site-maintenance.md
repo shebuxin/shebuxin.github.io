@@ -24,7 +24,7 @@ python3 scripts/import_ece685_outline.py /path/to/ECE685_Course_Package_v2
 python3 scripts/import_ece685_lecture_assets.py /path/to/ECE685_Course_Package_v2
 ```
 
-The asset importer requires Poppler, Pillow, and pypdf. See the [diagram guide](ece685-diagram-design.md) and the [lecture audit](ece685-factual-audit.md) for illustration and worked-example details.
+The asset importer requires Poppler, Pillow, and pypdf. After updating the diagram renderer or baseline model inputs, regenerate the diagrams with `node scripts/build_ece685_diagram_assets.cjs`.
 
 ## IBR courses and power-flow labs
 

@@ -29,9 +29,10 @@ npm-debug.log*
 images/posts/*.tex
 images/posts/*.pdf
 images/posts/*.sty
-_source/*_cache/
-tmp/ece685-chat/
-_source/ece685-rag/materials/
+/_source/
+/tmp/
+/docs/*-audit.md
+/docs/ece685-diagram-design.md
 .wrangler/
 .dev.vars
 .dev.vars.*
