@@ -147,6 +147,43 @@ test('complete streaming persists bounded follow-up history; duplicates cannot c
   assert.equal((await duplicate.json()).error.code,'duplicate_request');assert.equal(session.messages_used,1);
   assert.ok(!logs.join('').includes('什么意思'));assert.ok(!logs.join('').includes(token));f.db.close();
 });
+const record=()=>({notes:['常混淆线电压和相电压'],mistakes:[{lecture_id:'L05',items:[{question:'RMS 值',last_answer:'169.7 V',times:2,corrected:false}]}],
+  passed_lectures:['L06'],earlier_questions:[{lecture_id:'L05',text:'为什么除以 √2？'}]});
+const experiment=()=>({model:'phasor-sum',inputs:[{key:'vs_rms',label:'Vₛ RMS',value:150,unit:'V',default:false}],
+  results:[{key:'rms',label:'合成 RMS',value:155.242,unit:'V'},{key:'angle_deg',label:'合成相角',value:null,unit:'°'}],
+  python:{changed_inputs:[{key:'vs_rms',value:120}],results:[{key:'rms',label:'合成 RMS',value:126.491,unit:'V'}]}});
+test('shared learning record and experiment reach only the current model request',async()=>{
+  const f=await fixture(':memory:','live'),logs=[];
+  const opened=await (await handle(request('session',{course_id:'ECE685',language:'zh',invitation_code:invite}),f.env)).json();
+  assert.deepEqual(opened.features,['learning_record','experiment_state']);
+  const token=opened.session_token;let payload;
+  const fetcher=async(url,options)=>{payload=JSON.parse(options.body);return providerResponse([{type:'response.output_text.delta',delta:'解释'},completed()]);};
+  const response=await handle(request('messages',{...question(),learning_record:record(),experiment_state:experiment()},token),f.env,{}, {log:v=>logs.push(v),fetch:fetcher});
+  assert.match(await response.text(),/event: done/);
+  const turn=JSON.parse(payload.input.at(-1).content);
+  assert.deepEqual(turn.learning_record,record());assert.deepEqual(turn.experiment_state,experiment());
+  assert.match(payload.instructions,/Do not grade, rank or label/);
+  const stored=JSON.stringify([...f.db.prepare('SELECT * FROM sessions').all(),...f.db.prepare('SELECT * FROM requests').all()]);
+  for(const text of ['常混淆','169.7','为什么除以','155.242','126.491']) { assert.ok(!stored.includes(text),text);assert.ok(!logs.join('').includes(text),text); }
+  await (await handle(request('messages',question('without'),token),f.env,{}, {...quiet,fetch:fetcher})).text();
+  assert.equal(JSON.parse(payload.input.at(-1).content).learning_record,undefined);
+  assert.ok(!JSON.stringify(payload.input).includes('常混淆'));f.db.close();
+});
+test('optional student material is strictly bounded and cannot add fields',async()=>{
+  const f=await fixture(),token=await connect(f);
+  const bad=[{learning_record:null},{learning_record:{...record(),grade:'A'}},{learning_record:{...record(),notes:['x'.repeat(201)]}},
+    {learning_record:{...record(),notes:Array(6).fill('x')}},{learning_record:{...record(),passed_lectures:['teacher']}},
+    {learning_record:{...record(),mistakes:[{lecture_id:'L05',items:[{question:'q',last_answer:'a',times:0,corrected:false}]}]}},
+    {experiment_state:{...experiment(),source:'import os'}},{experiment_state:{...experiment(),inputs:[{...experiment().inputs[0],value:{a:1}}]}},
+    {experiment_state:{...experiment(),results:Array(17).fill(experiment().results[0])}},
+    {experiment_state:{...experiment(),python:{changed_inputs:[],results:[],console:'text'}}},
+    {lecture_id:'COURSE',context:null,experiment_state:experiment()}];
+  for(const extra of bad) {
+    const response=await handle(request('messages',{...question(),...extra},token),f.env);
+    assert.equal(response.status,400,JSON.stringify(extra).slice(0,80));
+  }
+  assert.equal(f.db.prepare('SELECT messages_used FROM sessions').get().messages_used,0);f.db.close();
+});
 test('existing browser stream consumer accepts the backend response contract end to end',async()=>{
   const f=await fixture(),token=await connect(f),events=[];
   const response=await handle(request('messages',question(),token),f.env,{},quiet);

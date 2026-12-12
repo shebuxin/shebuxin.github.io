@@ -71,7 +71,8 @@ export async function handle(request,env,ctx={},deps={}) {
       const invite=await keyedHash(env.INVITE_PEPPER,'invite:'+body.invitation_code),token=randomToken();
       const expiry=now+config.sessionSeconds;
       await store.createSession(await sha256(token),invite,now,expiry);
-      return json({session_token:token,expires_at:new Date(expiry*1000).toISOString(),mode:config.mode==='mock'?'demo':'live'},200,cors);
+      return json({session_token:token,expires_at:new Date(expiry*1000).toISOString(),mode:config.mode==='mock'?'demo':'live',
+        features:['learning_record','experiment_state']},200,cors);
     }
     const auth=request.headers.get('Authorization') || '';
     if (!/^Bearer [a-f0-9]{64}$/.test(auth)) throw new ChatError('unauthorized',401);

@@ -47,8 +47,10 @@ python3 scripts/serve_ece685_chat_preview.py --corpus tmp/ece685-chat/ece685-2cb
 响应：
 
 ```json
-{"session_token":"opaque-session-token","expires_at":"2026-10-04T23:00:00Z","mode":"demo"}
+{"session_token":"opaque-session-token","expires_at":"2026-10-04T23:00:00Z","mode":"demo","features":["learning_record","experiment_state"]}
 ```
+
+`features` 列出服务能接收的可选字段。前端只在服务声明支持时发送这些字段，所以前后端可以分开发布。旧的 Python 界面演示服务不返回 `features`。
 
 正式服务使用 `mode: live`，并在服务端验证邀请码。前端仅在当前页面内存保存会话凭证。正式邀请码由私有生成工具创建，默认生成随机长码，也支持拥有者指定的 6–128 位课程代码；`DEMO` 仅供原 Python 界面演示服务使用。
 
@@ -66,6 +68,13 @@ python3 scripts/serve_ece685_chat_preview.py --corpus tmp/ece685-chat/ece685-2cb
 ```
 
 `context` 可为 null；`kind` 可为 `slide`、`lesson`、`selection`、`code`。只有 `slide` 或来自课件区的 `selection` 使用课件页号；其他情形页号为 null。选中的代码使用 `kind: code`、`section_id: lecture-code` 与显式 `selection_text`。用户问题和附加文本各限 4,000 字符。客户端不发送模型名、系统提示或知识库 ID。
+
+消息还可以带两个可选字段：
+
+- `learning_record`：学生自愿开启的学习记录摘要，包括备注、答错的练习、已通过的讲次和以前问过的问题。完整记录只保存在学生浏览器的 `localStorage` 中。
+- `experiment_state`：网页模型当前的输入和结果，以及上次 Python 运行的结果。只有输入偏离讲义默认值，或已经运行过 Python 时才会附上。课程主页的问题不能带这一字段。
+
+两者都有固定的字段和长度上限（见 `src/validation.mjs`），只用于当次模型请求，不写入 D1、会话历史或日志。助教的回答仍按会话历史规则保存，回答中可能提到相关内容。
 
 两个本地服务均按语料文档 ID 检查已发布讲次、页面范围与段落位置。Cloudflare 后端从启用语料版本读取背景、核验说明和平台教材选择，学生选区始终作为学生提供的内容。
 

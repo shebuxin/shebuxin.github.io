@@ -11,11 +11,40 @@ export function sessionBody(body) {
       !/^[a-zA-Z0-9_-]{6,128}$/.test(body.invitation_code)) throw new ChatError('invite_invalid',401);
   return body;
 }
+const text=(value,max,min=1)=>typeof value==='string' && value.length>=min && value.length<=max;
+const rows=(value,max,check)=>Array.isArray(value) && value.length<=max && value.every(check);
+const lecture=value=>typeof value==='string' && /^(?:COURSE|L\d{2}b?)$/.test(value);
+const scalar=value=>Number.isFinite(value) || text(value,40);
+const key=value=>text(value,60) && /^\w+$/.test(value);
+// Student-controlled summaries: fixed fields and sizes, so they cannot carry arbitrary payloads.
+function learningRecord(value) {
+  return object(value,['notes','mistakes','passed_lectures','earlier_questions']) &&
+    rows(value.notes,5,note=>text(note,200)) &&
+    rows(value.mistakes,4,entry=>object(entry,['lecture_id','items']) && lecture(entry.lecture_id) &&
+      rows(entry.items,4,item=>object(item,['question','last_answer','times','corrected']) && text(item.question,140) &&
+        text(item.last_answer,100,0) && Number.isSafeInteger(item.times) && item.times>0 && item.times<100 && typeof item.corrected==='boolean')) &&
+    rows(value.passed_lectures,60,lecture) &&
+    rows(value.earlier_questions,5,item=>object(item,['lecture_id','text']) && lecture(item.lecture_id) && text(item.text,160));
+}
+function experimentState(value) {
+  const result=item=>object(item,['key','label','value','unit']) && key(item.key) && text(item.label,140) &&
+    (item.value===null || Number.isFinite(item.value)) && text(item.unit,30,0);
+  return object(value,['model','inputs','results','python']) && text(value.model,60) && /^[\w-]+$/.test(value.model) &&
+    rows(value.inputs,20,item=>object(item,['key','label','value','unit','default']) && key(item.key) && text(item.label,140) &&
+      scalar(item.value) && text(item.unit,30,0) && typeof item.default==='boolean') &&
+    rows(value.results,16,result) &&
+    (value.python===null || (object(value.python,['changed_inputs','results']) &&
+      rows(value.python.changed_inputs,20,item=>object(item,['key','value']) && key(item.key) && scalar(item.value)) &&
+      rows(value.python.results,16,result)));
+}
 export function messageBody(body) {
-  if (!object(body,['course_id','lecture_id','language','context','message','client_request_id']) ||
+  if (!object(body,['course_id','lecture_id','language','context','message','client_request_id','learning_record','experiment_state']) ||
       body.course_id!=='ECE685' || (body.lecture_id!=='COURSE' && !/^L\d{2}b?$/.test(body.lecture_id)) || !['en','zh'].includes(body.language) ||
       typeof body.message!=='string' || !body.message.trim() || body.message.length>4000 ||
       typeof body.client_request_id!=='string' || !/^[a-zA-Z0-9-]{1,128}$/.test(body.client_request_id))
+    throw new ChatError('invalid_request');
+  if ((body.learning_record!==undefined && !learningRecord(body.learning_record)) ||
+      (body.experiment_state!==undefined && (body.lecture_id==='COURSE' || !experimentState(body.experiment_state))))
     throw new ChatError('invalid_request');
   const c=body.context;
   if (c===null) return body;
@@ -49,7 +78,7 @@ export async function readJSON(request) {
     for (;;) {
       const {value,done}=await reader.read(); if (done) break;
       size+=value.byteLength;
-      if (size>32768) { await reader.cancel(); throw new ChatError('invalid_request',413); }
+      if (size>65536) { await reader.cancel(); throw new ChatError('invalid_request',413); }
       chunks.push(value);
     }
   } finally { reader.releaseLock(); }
