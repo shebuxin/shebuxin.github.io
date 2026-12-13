@@ -1,12 +1,12 @@
 (function () {
   "use strict";
   const root = document.querySelector('[data-l05]');
-  if (!root || !window.L05PhasorModel) return;
-  const model = window.L05PhasorModel, zh = root.dataset.lang === 'zh';
+  if (!root || !window.L05PhasorModel || !window.ECE685Number) return;
+  const model = window.L05PhasorModel, number = window.ECE685Number, zh = root.dataset.lang === 'zh';
   const find = selector => root.querySelector(selector);
   const all = selector => [...root.querySelectorAll(selector)];
   const words = (cn, en) => zh ? cn : en;
-  const fmt = (x, digits = 3) => (Math.abs(x) < 0.5 * 10 ** -digits ? 0 : x).toFixed(digits);
+  const fmt = (x, digits) => number.result(x, {digits});
   const angle = x => x === null ? words('未定义（零向量）', 'Undefined (zero vector)') : fmt(x) + '°';
   const rectangular = z => `${fmt(z.re)} ${z.im < 0 ? '−' : '+'} j${fmt(Math.abs(z.im))} V`;
   const colors = {vs:'#67359b', vx:'#bb5b0b', total:'#087e75', current:'#306bb2', reference:'#6b7280', code:'#225bba'};
@@ -77,7 +77,7 @@
     find('[data-equations]').textContent = `Vₛ = ${rectangular(solution.vs)}\nVₓ = ${rectangular(solution.vx)}\nVₜ = ${rectangular(solution.total)}\n` +
       (solution.total.rms === 0 ? 'vₜ(t) = 0 V\n' : `Vₜ = ${fmt(solution.total.rms)} ∠ ${fmt(solution.total.angle_deg)}° V (RMS)\nvₜ(t) = ${fmt(solution.total.peak)} cos(${state.omega}t ${solution.total.angle_deg<0?'−':'+'} ${fmt(Math.abs(solution.total.angle_deg))}°) V\n`) +
       words('整周期数值 RMS', 'Whole-period numerical RMS') + ` = ${fmt(solution.numerical_rms)} V\n` +
-      words('直接叠加与重建的最大差值', 'Max difference: direct sum vs reconstruction') + ` = ${solution.reconstruction_error_max.toExponential(2)} V`;
+      words('直接叠加与重建的最大差值', 'Max difference: direct sum vs reconstruction') + ` = ${solution.reconstruction_error_max.toExponential(3)} V`;
     const delta = solution.phase_difference_deg;
     const phaseText = delta === null ? words('Vₛ 幅值为零，相位及其与电流的超前/滞后关系未定义。', 'Vₛ is zero; its phase and lead/lag relative to current are undefined.') :
       Math.abs(delta) === 180 ? words('Vₛ 与 I 反相（180°），不指定唯一的超前/滞后方向。', 'Vₛ and I oppose (180°); there is no unique lead/lag direction.') :
@@ -104,8 +104,8 @@
   render();
 
   const samples = {
-    baseline:`# case is a fresh snapshot of the sliders. Angles are degrees.\n# Try: case["vx_angle_deg"] = case["vs_angle_deg"]\nresult = solve(case)\nz = result["total"]\nprint("VT = {:.3f} + j({:.3f}) V".format(z["re"], z["im"]))\nprint("RMS: {:.3f} V; peak: {:.3f} V".format(z["rms"], z["peak"]))\nprint("Angle (degrees):", z["angle_deg"])\nprint("Numerical RMS: {:.6f} V".format(result["numerical_rms"]))\nprint("Max reconstruction error: {:.2e} V".format(\n    result["reconstruction_error_max"]))`,
-    sweep:`# Keep the slider case unchanged; vary only the second voltage phase.\nsweep_case = dict(case)\nrows = []\nprint("phi_x / deg     resultant RMS / V")\nfor phase in range(-180, 181, 30):\n    sweep_case["vx_angle_deg"] = phase\n    result = solve(sweep_case)\n    magnitude = result["total"]["rms"]\n    rows.append((magnitude, phase))\n    print("{:>7}         {:>10.3f}".format(phase, magnitude))\nprint("Sampled maximum (RMS, phase):", max(rows))\nprint("Sampled minimum (RMS, phase):", min(rows))\n# The plot shows the final scan case, phi_x = 180 degrees.\n# A 30-degree grid may miss the exact extrema for other slider phases.`
+    baseline:`# case is a fresh snapshot of the sliders. Angles are degrees.\n# Try: case["vx_angle_deg"] = case["vs_angle_deg"]\nresult = solve(case)\nz = result["total"]\nprint("VT =", show(z["re"]), "+ j(" + show(z["im"]) + ") V")\nprint("RMS:", show(z["rms"]), "V; peak:", show(z["peak"]), "V")\nprint("Angle (degrees):", show(z["angle_deg"]))\nprint("Numerical RMS:", show(result["numerical_rms"]), "V")\nprint("Max reconstruction error:", show(result["reconstruction_error_max"]), "V")`,
+    sweep:`# Keep the slider case unchanged; vary only the second voltage phase.\nsweep_case = dict(case)\nrows = []\nprint("phi_x / deg     resultant RMS / V")\nfor phase in range(-180, 181, 30):\n    sweep_case["vx_angle_deg"] = phase\n    result = solve(sweep_case)\n    magnitude = result["total"]["rms"]\n    rows.append((magnitude, phase))\n    print("{:>7}         {:>10}".format(phase, show(magnitude)))\nfor label, (magnitude, phase) in [("maximum", max(rows)), ("minimum", min(rows))]:\n    print("Sampled " + label + ":", show(magnitude), "V at", phase, "degrees")\n# The plot shows the final scan case, phi_x = 180 degrees.\n# A 30-degree grid may miss the exact extrema for other slider phases.`
   };
   function acceptResult(r) {
     if (!r || !r.total || !r.waveform || !r.parameters) return false;
@@ -126,7 +126,7 @@
         summary.hidden=false;
         summary.textContent=words('蓝色实线：上次代码运行；灰色虚线：当前滑块参考。', 'Blue solid: last Python run; gray dashed: current slider reference.') +
           ` Python: RMS = ${fmt(r.total.rms)} V; φ = ${angle(r.total.angle_deg)}; ` + words('峰值', 'peak') + ` = ${fmt(r.total.peak)} V. ` +
-          words('代码输入', 'Code inputs') + `: Vₛ = ${r.parameters.vs_rms} ∠ ${r.parameters.vs_angle_deg}°, Vₓ = ${r.parameters.vx_rms} ∠ ${r.parameters.vx_angle_deg}°, ω = ${r.parameters.omega} rad/s.`;
+          words('代码输入', 'Code inputs') + `: Vₛ = ${number.input(r.parameters.vs_rms)} ∠ ${number.input(r.parameters.vs_angle_deg)}°, Vₓ = ${number.input(r.parameters.vx_rms)} ∠ ${number.input(r.parameters.vx_angle_deg)}°, ω = ${number.input(r.parameters.omega)} rad/s.`;
       }});
     new MutationObserver(() => { summary.hidden=codeRoot.querySelector('.bf-code-result').hidden; }).observe(codeRoot.querySelector('.bf-code-result'),{attributes:true,attributeFilter:['hidden']});
     const markEdited=()=>{

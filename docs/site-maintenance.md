@@ -26,6 +26,8 @@ python3 scripts/import_ece685_lecture_assets.py /path/to/ECE685_Course_Package_v
 
 The asset importer requires Poppler, Pillow, and pypdf. After updating the diagram renderer or baseline model inputs, regenerate the diagrams with `node scripts/build_ece685_diagram_assets.cjs`.
 
+Every computed number on the lecture pages goes through [`ece685-number.js`](../assets/js/ece685-number.js): four significant figures, with whole numbers kept in full. Models and answer checks keep full precision, and `show()` in the Python files prints the same four figures. A `digits` entry on a metric or control in `_data/ece685_stage_one.json` overrides the rule. Use it for counts, or when the difference between two results is the point, as with the L26 voltages. Each practice tolerance must accept the displayed value; the tests check this.
+
 The optional learning record in [`ece685-record.js`](../assets/js/ece685-record.js) stays in the student's browser and is off by default. Lesson scripts report checked answers with the `ece685:practice` event and expose the current experiment through `window.ECE685Experiment`. The chat sends either one only if the chat service lists it in `features`, so deploy the service first.
 
 ## IBR courses and power-flow labs

@@ -1,10 +1,11 @@
 /* Course chat: context snapshots, escaped rendering, and an explicit SSE contract. */
 (function (scope, factory) {
   "use strict";
-  const api = factory();
-  if (typeof module === "object" && module.exports) module.exports = api;
+  const node = typeof module === "object" && module.exports;
+  const api = factory(node ? require("./ece685-number.js") : scope.ECE685Number);
+  if (node) module.exports = api;
   if (scope.document) api.init(scope.document, scope);
-})(typeof window === "undefined" ? globalThis : window, function () {
+})(typeof window === "undefined" ? globalThis : window, function (number) {
   "use strict";
   const SECTIONS = new Set(["lecture-overview", "lecture-experiment", "lecture-code", "lecture-practice"]);
   const MAX_TEXT = 4000;
@@ -41,14 +42,16 @@
     return Object.freeze({ course_id: "ECE685", lecture_id: lecture, language, context: snapshot, message, client_request_id: requestId, ...(learning_record && { learning_record }), ...(experiment_state && { experiment_state }) });
   }
 
-  function describeExperiment(state, zh) {
+  // The preview reads like the page; the request itself keeps the model's full precision.
+  function describeExperiment(state, zh, digits = {}) {
     if (!state) return "";
-    const row = item => `${item.label} = ${item.value === null ? (zh ? "未定义" : "undefined") : typeof item.value === "number" ? Number(item.value.toPrecision(7)) : item.value} ${item.unit}`.trim();
+    const shown = item => typeof item.value !== "number" ? item.value : digits[item.key] === undefined ? number.round(item.value) : Number(item.value.toFixed(digits[item.key]));
+    const row = item => `${item.label} = ${item.value === null ? (zh ? "未定义" : "undefined") : shown(item)} ${item.unit}`.trim();
     const changed = state.inputs.filter(item => !item.default);
     const lines = [(zh ? "网页输入：" : "Web inputs: ") + state.inputs.map(row).join("; ")];
     if (state.results.length) lines.push((zh ? "网页结果：" : "Web results: ") + state.results.map(row).join("; "));
     if (state.python) {
-      lines.push((zh ? "Python 中不同的输入：" : "Inputs that differ in Python: ") + (state.python.changed_inputs.map(item => `${item.key} = ${item.value}`).join("; ") || (zh ? "无" : "none")));
+      lines.push((zh ? "Python 中不同的输入：" : "Inputs that differ in Python: ") + (state.python.changed_inputs.map(item => `${item.key} = ${shown(item)}`).join("; ") || (zh ? "无" : "none")));
       lines.push((zh ? "上次 Python 结果：" : "Last Python results: ") + state.python.results.map(row).join("; "));
     }
     const summary = [changed.length ? changed.map(row).slice(0, 2).join("; ") + (changed.length > 2 ? "; …" : "") : "", state.python ? (zh ? "含 Python 结果" : "with Python results") : ""].filter(Boolean).join(" · ");
@@ -285,7 +288,7 @@
       const state = context ? experimentState() : null;
       find("experiment").hidden = !state;
       if (!state) return;
-      const description = describeExperiment(state, zh);
+      const description = describeExperiment(state, zh, window.ECE685Experiment?.digits);
       find("experiment-summary").textContent = description.summary;
       find("experiment-text").textContent = description.text;
     }

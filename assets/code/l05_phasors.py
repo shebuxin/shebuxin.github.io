@@ -11,6 +11,19 @@ DEFAULTS = dict(vs_rms=120.0, vs_angle_deg=30.0, vx_rms=40.0,
                 vx_angle_deg=-60.0, omega=377.0, current_angle_deg=-20.0)
 
 
+def show(value, figures=4):
+    """Format a result to four significant figures. Whole numbers keep every digit."""
+    if value is None:
+        return 'undefined'
+    if value == 0:
+        return '0'
+    value *= 1 + 1e-12  # Round exact ties up, as the web page does.
+    exponent = int(f'{value:.{figures - 1}e}'.split('e')[1])
+    if exponent < -4:
+        return f'{value:.{figures - 1}e}'
+    return f'{value:.{max(0, figures - 1 - exponent)}f}'
+
+
 def wrap(degrees):
     return (degrees + 180.0) % 360.0 - 180.0
 

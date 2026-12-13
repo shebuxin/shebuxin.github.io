@@ -53,7 +53,7 @@ test('L18 distinguishes its nominal slide-17 ratio from the web tap extension',(
   assert.match(nominal,/Nominal: τ = 1 · slide 17/);
   assert.doesNotMatch(nominal,/τe<tspan/);
   const tapped=diagrams.standalone('transformer-network',model.solve('transformer-network',{tap:1.05}),'en');
-  assert.match(tapped,/Tap extension: τ = 1\.050/);
+  assert.match(tapped,/Tap extension: τ = 1\.05\b/);
   assert.match(tapped,/τe<tspan/);
 });
 

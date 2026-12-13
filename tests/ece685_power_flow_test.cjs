@@ -166,7 +166,7 @@ test('L34 refuses unsupported or nonconverged inputs instead of fabricating a so
  for(const lang of ['en','zh']){
   const d=diagrams.render('power-flow-operating',model.solve('power-flow-operating'),lang).markup;
   assert.ok(!d.includes('Trial-voltage'));assert.match(d,/Slack 1 \/ PV 2 \/ PQ 3/);
-  assert.match(d.replace(/<[^>]+>/g,''),/Q2 = -16\.1649/);assert.ok(d.includes(lang==='zh'?'独立的两端无损线路':'Separate two-terminal lossless line'));
+  assert.match(d.replace(/<[^>]+>/g,''),/Q2 = -16\.16 Mvar/);assert.ok(d.includes(lang==='zh'?'独立的两端无损线路':'Separate two-terminal lossless line'));
  }
 });
 

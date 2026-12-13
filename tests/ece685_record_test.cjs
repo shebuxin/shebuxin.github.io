@@ -89,5 +89,6 @@ test('a message carries the record and experiment only when they are supplied', 
   assert.equal(description.summary,'Line length = 120 km · with Python results');
   assert.match(description.text,/Angle = undefined °/);
   assert.match(description.text,/Inputs that differ in Python: length_km = 80/);
-  assert.match(description.text,/Distributed = 502\.6123 kV/);
+  assert.match(description.text,/Distributed = 502\.6 kV/);
+  assert.match(chat.describeExperiment(experiment,false,{distributed_kv:3}).text,/Distributed = 502\.612 kV/);
 });

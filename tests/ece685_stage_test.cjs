@@ -4,6 +4,7 @@ const {spawnSync}=require('node:child_process');
 const path=require('node:path');
 const fs=require('node:fs');
 const model=require('../assets/js/ece685-stage-model.js');
+const number=require('../assets/js/ece685-number.js');
 const near=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<=tol,`${a} != ${b}`);
 
 test('source data, accounting signs, daily energy, reserve, and cost crossovers',()=>{
@@ -107,6 +108,42 @@ test('fixed practice accepts rounded reference answers in the displayed units',(
       }
     }
   }
+});
+
+test('practice accepts what the page displays, and answers worked from the displayed inputs',()=>{
+  const shown=(value,digits)=>digits===undefined?number.round(value):Number(value.toFixed(digits));
+  for(const mod of require('../_data/ece685_stage_one.json').modules){
+    const inputs={...model.defaults[mod.id]},exact=model.solve(mod.id).metrics;
+    for(const [key,value] of Object.entries(inputs))if(typeof value==='number')inputs[key]=shown(value,mod.controls.find(c=>c.key===key)?.digits);
+    if(mod.id==='generation')inputs.gt_variable=40.901; // Printed in full: the crossover depends on a small cost difference.
+    const worked=model.solve(mod.id,inputs).metrics;
+    for(const item of mod.practice){
+      const digits=mod.metrics.find(metric=>metric.key===item.key)?.digits;
+      for(const value of [exact,worked])assert.ok(Math.abs(shown(value[item.key],digits)-exact[item.key])<=Number(item.tolerance)+1e-12,mod.id+' '+item.key);
+    }
+  }
+});
+
+test('displayed results carry four significant figures',()=>{
+  for(const [value,text] of [[84,'84.00'],[362.65684,'362.7'],[999.96,'1,000'],[4347.826,'4,348'],[9.9996,'10.00'],[4.3695,'4.370'],[-0.0793016,'-0.07930'],[0.00088704,'0.0008870'],[3.65317e-9,'3.653 × 10⁻⁹'],[2.4e-15,'0'],[0,'0']])
+    assert.equal(number.result(value),text);
+  assert.equal(number.result(2.498e-15,{residual:true}),'2.498 × 10⁻¹⁵');
+  assert.equal(number.result(506.795548,{digits:3}),'506.796');assert.equal(number.result(77960,{digits:0}),'77,960');
+  assert.equal(number.input(138),'138');assert.equal(number.input(0.01722441),'0.01722');
+  const config=require('../_data/ece685_stage_one.json');
+  const long=JSON.stringify(config.modules.map(({controls,metrics,code_values,practice,...text})=>[text,practice.map(p=>[p.label,p.hint])])).match(/(?<![\d.])\d+\.\d+(?!\d|\.\d)/g)
+    .filter(digits=>digits.replace('.','').replace(/^0+/,'').length>4);
+  // Kept on purpose: a cost coefficient, the L26 length and voltages, and balances whose small remainder is the point.
+  assert.deepEqual([...new Set(long)].sort(),['128.75','37.885','40.901','500.00','506.78','506.80','54.995','89.985']);
+});
+
+test('Python prints the same four figures as the page',()=>{
+  const values=Object.keys(model.defaults).flatMap(id=>Object.values(model.solve(id).metrics)).filter(value=>value!==null&&Math.abs(value)>=1e-4);
+  const code='import sys,json\nsys.path.insert(0,"assets/code")\nsys.dont_write_bytecode=True\nimport ece685_stage_one as a,l05_phasors as b\nv=json.load(sys.stdin)\nprint(json.dumps([[a.show(x) for x in v],[b.show(x) for x in v],a.show(506.795548,6),a.show(None),a.show(0)]))';
+  const run=spawnSync('python3',['-c',code],{cwd:path.resolve(__dirname,'..'),input:JSON.stringify(values),encoding:'utf8'});
+  assert.equal(run.status,0,run.stderr);
+  const [stage,phasor,six,none,zero]=JSON.parse(run.stdout),page=values.map(value=>number.result(value).replaceAll(',',''));
+  assert.deepEqual(stage,page);assert.deepEqual(phasor,page);assert.deepEqual([six,none,zero],['506.796','undefined','0']);
 });
 
 test('course control defaults lie on the HTML input grids',()=>{
