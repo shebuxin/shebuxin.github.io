@@ -163,6 +163,8 @@ test('shared learning record and experiment reach only the current model request
   const turn=JSON.parse(payload.input.at(-1).content);
   assert.deepEqual(turn.learning_record,record());assert.deepEqual(turn.experiment_state,experiment());
   assert.match(payload.instructions,/Do not grade, rank or label/);
+  assert.match(payload.instructions,/four significant figures/);
+  assert.match(payload.instructions,/fewer would hide a difference/);
   const stored=JSON.stringify([...f.db.prepare('SELECT * FROM sessions').all(),...f.db.prepare('SELECT * FROM requests').all()]);
   for(const text of ['常混淆','169.7','为什么除以','155.242','126.491']) { assert.ok(!stored.includes(text),text);assert.ok(!logs.join('').includes(text),text); }
   await (await handle(request('messages',question('without'),token),f.env,{}, {...quiet,fetch:fetcher})).text();
