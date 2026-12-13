@@ -259,6 +259,13 @@ class LectureShellTest(unittest.TestCase):
             self.assertIn("/assets/css/course.css", html)
             self.assertNotIn('href="/assets/css/power-flow.css"', html)
 
+    def test_every_page_with_the_tutor_can_typeset_formulas(self):
+        # The tutor answers with formulas on the course overview too.
+        pages = [path for path in SITE.glob("**/teaching/ece685/**/index.html") if "ece685-chat.js" in path.read_text()]
+        self.assertGreaterEqual(len(pages), 2 * len(MANIFEST["lectures"]) + 2)
+        for path in pages:
+            self.assertEqual(path.read_text().count("katex.min.js"), 1, path)
+
 
 if __name__ == "__main__":
     unittest.main()

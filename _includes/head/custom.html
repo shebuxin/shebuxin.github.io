@@ -28,6 +28,11 @@
 <link rel="stylesheet" href="{{ '/assets/css/ece685.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% if site.course_chat.enabled %}
 <link rel="stylesheet" href="{{ '/assets/css/ece685-chat.css' | relative_url }}">
+{% comment %}The tutor writes formulas on every page, so the course overview needs KaTeX too. Lecture pages load it below.{% endcomment %}
+{% unless page.ece685_lab or page.lecture_id == 'L05' %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+{% endunless %}
 {% endif %}
 {% endif %}
 {% if page.ece685_slides %}
