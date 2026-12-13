@@ -78,7 +78,7 @@ test('the preview lists every shared entry in plain words', () => {
 });
 
 test('a message carries the record and experiment only when they are supplied', () => {
-  const experiment = {model:'line-terminal',inputs:[{key:'length_km',label:'Route length',value:120,unit:'km',default:false},{key:'sending_kv',label:'Sending voltage',value:500,unit:'kV',default:true}],
+  const experiment = {model:'line-terminal',inputs:[{key:'length_km',label:'Line length',value:120,unit:'km',default:false},{key:'sending_kv',label:'Sending-end voltage',value:500,unit:'kV',default:true}],
     results:[{key:'angle',label:'Angle',value:null,unit:'°'}],python:{changed_inputs:[{key:'length_km',value:80}],results:[{key:'distributed_kv',label:'Distributed',value:502.6123456,unit:'kV'}]}};
   const shared = record.share({...on(),notes:['note']},'L26','en',Infinity);
   const body = chat.messageRequest('L26','en',null,'Why?','id',{learning_record:shared,experiment_state:experiment});
@@ -86,7 +86,7 @@ test('a message carries the record and experiment only when they are supplied', 
   assert.equal(body.experiment_state,experiment);
   assert.deepEqual(Object.keys(chat.messageRequest('L26','en',null,'Why?','id',{learning_record:null})).length,6);
   const description = chat.describeExperiment(experiment,false);
-  assert.equal(description.summary,'Route length = 120 km · with Python results');
+  assert.equal(description.summary,'Line length = 120 km · with Python results');
   assert.match(description.text,/Angle = undefined °/);
   assert.match(description.text,/Inputs that differ in Python: length_km = 80/);
   assert.match(description.text,/Distributed = 502\.6123 kV/);

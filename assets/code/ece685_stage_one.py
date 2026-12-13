@@ -167,7 +167,7 @@ def line_inductance(p):
                 checks=dict(transposition_log_identity=math.log(geometry['gmd_m'])-sum(math.log(d) for d in geometry['distances'])/3,
                             reactance_identity=reactance-2*math.pi*p['frequency_hz']*inductance),
                 plots=[plot(scales, {'Per-phase inductance': [.2*math.log(k*geometry['gmd_m']/(p['gmr_mm']/1000)) for k in scales]}, 'all phase spacings / baseline', 'mH/km'),
-                       plot(freq, {'Route phase reactance': [2*math.pi*f*inductance for f in freq]}, 'frequency / Hz', 'Ω')])
+                       plot(freq, {'Per-phase series reactance': [2*math.pi*f*inductance for f in freq]}, 'frequency / Hz', 'Ω')])
 
 
 def line_capacitance(p):
@@ -185,7 +185,7 @@ def line_capacitance(p):
                 charging_current_a=current, capacitive_mvar=power, absorbed_mvar=-power),
                 checks=dict(three_phase_power_identity=power-math.sqrt(3)*p['voltage_ll_kv']*current/1000,
                             pi_shunt_sum=0),
-                plots=[plot(voltages, {'Capacitive supply QC': [susceptance*v*v/1000 for v in voltages]}, 'line voltage / kV', 'Mvar'),
+                plots=[plot(voltages, {'Charging reactive power QC': [susceptance*v*v/1000 for v in voltages]}, 'line voltage / kV', 'Mvar'),
                        plot(radii, {'Phase-to-neutral capacitance': [2*math.pi*8.8541878e-12*p['epsilon_r']/math.log(geometry['gmd_m']/(r/1000))*1e12 for r in radii]}, 'physical radius / mm', 'nF/km')])
 
 
@@ -200,7 +200,7 @@ def bundle_self(radius, spacing, count):
 
 
 def open_circuit_voltages(resistance, reactance, susceptance, sending_kv):
-    """Receiving line voltage at Ir=0, for the same sending line voltage."""
+    """Receiving-end line voltage at Ir=0, for the same sending-end line voltage."""
     product = complex(resistance, reactance) * complex(0, susceptance)
     nominal_a = 1 + product / 2
     distributed_a = cmath.cosh(cmath.sqrt(product))
@@ -223,7 +223,7 @@ def line_terminal(p):
     sweep = [at_length(length) for length in lengths]
     voltages = plot(lengths, {'Short line': [v['short_kv'] for v in sweep],
                               'Nominal π': [v['nominal_pi_kv'] for v in sweep],
-                              'Distributed line': [v['distributed_kv'] for v in sweep]}, 'km', 'kV')
+                              'Distributed parameters': [v['distributed_kv'] for v in sweep]}, 'km', 'kV')
     voltages['zero_base'] = False
     errors = plot(lengths, {'Short minus distributed': [v['short_kv'] - v['distributed_kv'] for v in sweep],
                             'Nominal π minus distributed': [v['nominal_pi_kv'] - v['distributed_kv'] for v in sweep]}, 'km', 'kV')
@@ -239,7 +239,7 @@ def line_bundles(p):
     if p['circuits'] not in (1, 2):
         raise ValueError('circuits must be 1 or 2')
     if p['bundle_spacing_m'] <= 2*p['radius_mm']/1000:
-        raise ValueError('Bundle members must not overlap')
+        raise ValueError('Subconductors must not overlap')
     geometry = line_geometry(p)
     if p['bundle_spacing_m']*math.sqrt(2) >= min(geometry['distances'])/5:
         raise ValueError('Bundle size must be small relative to phase spacing')
@@ -430,7 +430,7 @@ def transformers(p):
     return dict(metrics=metrics,
                 checks=dict(ideal_bank_power=apparent-math.sqrt(3)*low_line*low_i/1000,
                             ampere_turn_ratio=p['turns_ratio']*metrics['h_winding_a']-metrics['l_winding_a']),
-                plots=[plot(fractions,{'approx. regulation':[100*v*(p['r_pu']*p['power_factor']+p['x_pu']*sin_phi) for v in fractions]},'loading pu','%'),
+                plots=[plot(fractions,{'approx. voltage regulation':[100*v*(p['r_pu']*p['power_factor']+p['x_pu']*sin_phi) for v in fractions]},'loading pu','%'),
                        plot(efficiency_loads,dict(efficiency=[efficiency(v) for v in efficiency_loads]),'loading pu','%')])
 
 
@@ -526,7 +526,7 @@ def transformer_network(p):
                 checks=dict(voltage_equation=abs(1-z*ih-t*vl),real_power_balance=sh.real-sl.real-loss.real,
                             reactive_power_balance=sh.imag-sl.imag-loss.imag,
                             ohmic_base_invariance=z.real*zbh-p['r_pu']*p['h_kv']**2/p['s_mva']),
-                plots=[plot(taps,{'LV line voltage':[abs(1-z*ih)/tau*p['l_rated_kv'] for tau in taps]},'H-side tap magnitude tau','kV'),
+                plots=[plot(taps,{'LV line voltage':[abs(1-z*ih)/tau*p['l_rated_kv'] for tau in taps]},'HV-side tap ratio magnitude tau','kV'),
                        plot(loading,{'LV terminal voltage':[load_v(k) for k in loading]},'rated input-current loading','pu')])
 
 
@@ -728,7 +728,7 @@ def power_flow_gs(p):
     """Unrelaxed sequential complex updates; generator limits latch PV to PQ.
 
     All residuals use a single completed voltage vector. Q estimates inside
-    a sweep use the newest stored neighbors and differ from end-of-sweep Q.
+    an iteration use the newest stored neighbors and differ from Q after the iteration.
     """
     for key in ['v3_start','v2_mag']:
         if p[key] <= 0: raise ValueError(key+' must be positive')
@@ -788,8 +788,8 @@ def power_flow_gs(p):
     xs=[s['sweep'] for s in history]
     if len(xs)==1: xs.append(1)
     def extend(values): return values*2 if len(values)==1 else values
-    r['plots']=[plot(xs,{'Power mismatch':extend([math.log10(max(s['norm'],1e-16)) for s in history]),'Tolerance':[p['tolerance_exp'] for _ in xs]},'completed sweeps','log10(max mismatch / pu)'),plot(xs,{'Bus 3 magnitude':extend([s['voltages'][2]['rms'] for s in history]),'Bus 2 magnitude':extend([s['voltages'][1]['rms'] for s in history]),'PV target (released at limit)':[p['v2_mag'] for _ in xs]},'completed sweeps','pu')]
-    r['plots'][0]['markers']=[dict(x=selected['sweep'],y=math.log10(max(selected['norm'],1e-16)),label='Selected completed sweep')]
+    r['plots']=[plot(xs,{'Power mismatch':extend([math.log10(max(s['norm'],1e-16)) for s in history]),'Tolerance':[p['tolerance_exp'] for _ in xs]},'iterations','log10(max mismatch / pu)'),plot(xs,{'Bus 3 magnitude':extend([s['voltages'][2]['rms'] for s in history]),'Bus 2 magnitude':extend([s['voltages'][1]['rms'] for s in history]),'PV setpoint (released at limit)':[p['v2_mag'] for _ in xs]},'iterations','pu')]
+    r['plots'][0]['markers']=[dict(x=selected['sweep'],y=math.log10(max(selected['norm'],1e-16)),label='Selected iteration')]
     r['plots'][1]['zero_base']=False
     return r
 

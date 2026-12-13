@@ -59,7 +59,7 @@
   }
   function overview(r,c){
     const {w,f,t,path,line,arrow,node}=c,m=r.metrics,p=r.parameters;
-    let b=t(400,29,w('电力系统单线图与功率平衡','One-line system and power balance'),'ed-heading');
+    let b=t(400,29,w('电力系统单线图与功率平衡','One-line diagram and power balance'),'ed-heading');
     b+=path('M98 155H186 M242 155H335 M335 155H615 M615 155H705 M615 155V224');
     b+=`<circle cx="75" cy="155" r="23" fill="#fff" stroke="${palette.ink}" stroke-width="2.3"/>`+path('M60 155q7-17 15 0t15 0');
     b+=`<circle cx="204" cy="155" r="18" fill="#fff" stroke="${palette.ink}" stroke-width="2.3"/><circle cx="224" cy="155" r="18" fill="#fff" stroke="${palette.ink}" stroke-width="2.3"/>`;
@@ -86,7 +86,7 @@
     b+=bar(105,w('日峰值负荷','Daily peak'),m.daily_peak_mw,palette.blue)+bar(147,w('含备用的容量目标','Target with reserve'),m.capacity_target_mw,palette.purple)+bar(189,w('现有可信容量','Existing accredited'),p.accredited_mw,palette.teal);
     b+=line(x(m.capacity_target_mw),88,x(m.capacity_target_mw),205,palette.purple,1.5,'4 4');
     b+=t(400,229,w('日能量：','Daily energy: ')+f(m.energy_mwh,0)+' MWh · '+w('缺额：','Shortfall: ')+f(m.capacity_gap_mw,0)+' MW');
-    b+=line(35,249,765,249,'#e5dfec',1)+t(45,280,w('L04 · 年度组合与容量信用','L04 · Annual mix and capacity credit'),'ed-label','start');
+    b+=line(35,249,765,249,'#e5dfec',1)+t(45,280,w('L04 · 年度组合与容量可信度','L04 · Annual mix and capacity credit'),'ed-label','start');
     b+=bar(320,w('年度容量目标','Annual target'),m.annual_target_mw,palette.purple);
     let start=240;
     const segments=[['CC',m.cc_units*543,palette.blue],['GT',(m.gt_units_load+m.extra_gt_prm)*211,palette.gold],[w('风电','Wind'),p.wind_mw*p.wind_credit,palette.teal],[w('光伏','Solar'),p.solar_mw*p.solar_credit,palette.red]];
@@ -155,7 +155,7 @@
     b+=t(215,65,'H: '+(three?'V_{b,LL}':'V_{b}')+' = '+f(p.v_base_h_kv,2)+' kV','ed-label')+t(610,65,'L: '+(three?'V_{b,LL}':'V_{b}')+' = '+f(m.v_base_l_kv,2)+' kV','ed-label');
     b+=path('M95 135H370 M95 255H370 M420 135H695 M420 255H695')+pair(370,135)+component(695,135,695,255);
     b+=node(95,135,true)+node(95,255,true)+math(395,110,'a : 1')+math(743,208,sub('Z','L'));
-    b+=t(215,185,'Z_{H} = a² Z_{L}','ed-label')+t(215,214,w('折算至高压侧','Referred to H side'));
+    b+=t(215,185,'Z_{H} = a² Z_{L}','ed-label')+t(215,214,w('折算至高压侧','Referred to the HV side'));
     b+=t(585,184,'Z_{L} = '+c.complex(p.z_re_ohm,p.z_im_ohm,2)+' Ω')+t(585,210,'a = '+f(p.turns_ratio,3));
     b+=t(215,288,'Z_{b,H} = '+f(m.z_base_h_ohm,3)+' Ω')+t(585,288,'Z_{b,L} = '+f(m.z_base_l_ohm,3)+' Ω');
     b+=t(215,312,'I_{b,H} = '+f(m.i_base_h_a,1)+' A')+t(585,312,'I_{b,L} = '+f(m.i_base_l_a,1)+' A');
@@ -307,13 +307,13 @@
     b+=t(400,304,w('标称 π：总并联电纳平均分到两端','Nominal π: split total shunt susceptance between the ends'),'ed-heading');
     b+=piCircuit(c,{top:365,B:m.susceptance_ms});
     b+=t(400,526,'B_{total} = '+f(m.susceptance_ms,6)+' mS · Q_{C} = '+f(m.capacitive_mvar,4)+' Mvar','ed-label');
-    b+=t(400,555,w('Q_{C} 为正的容性无功供给；吸收功率 Q = −Q_{C}。','Q_{C} is positive capacitive supply; absorbed reactive power Q = −Q_{C}.'),'ed-small');
+    b+=t(400,555,w('Q_{C} 为线路电容提供的无功功率；吸收的无功功率 Q = −Q_{C}。','Q_{C} is the reactive power supplied by the line capacitance; absorbed reactive power Q = −Q_{C}.'),'ed-small');
     b+=t(400,579,w('充电估算采用全线相同电压；两端实际电流应各使用本端电压。','Charging estimate uses uniform voltage; each end current uses its local voltage.'),'ed-small');
     return{height:602,body:b};
   }
   function lineBundles(r,c){
     const {w,f,t,line}=c,m=r.metrics,p=r.parameters,n=p.bundle_count;
-    let b=t(400,29,w('一个相间 GMD，与磁、电两套分裂自距离','One phase GMD and two bundle self-distances'),'ed-heading')+phaseGeometry(r,c,{x:30,y:75,w:330,h:135});
+    let b=t(400,29,w('一个相间 GMD，，以及分裂导线的 GMR 与等效半径','One phase GMD, the bundle GMR and the equivalent bundle radius'),'ed-heading')+phaseGeometry(r,c,{x:30,y:75,w:330,h:135});
     b+=t(195,61,w('相束中心：相间互距','Phase-bundle centers: mutual geometry'),'ed-small');
     b+=t(195,255,'D_{m} = '+f(m.gmd_m,4)+' m','ed-label');
     b+=t(195,278,w('同一 D_{m} 用于电感与电容','Same D_{m} for inductance and capacitance'),'ed-small');
@@ -339,12 +339,12 @@
     const readings = [
       [145, w('短线路', 'Short line'), m.short_kv],
       [400, w('标称 π', 'Nominal π'), m.nominal_pi_kv],
-      [655, w('分布参数', 'Distributed line'), m.distributed_kv]
+      [655, w('分布参数', 'Distributed parameters'), m.distributed_kv]
     ];
     const values = readings.map(([x, label, voltage]) =>
       t(x, 285, label, 'ed-label') + t(x, 312, f(voltage, 3) + ' kV')).join('');
     return {height: 340, body: t(400, 30, w('空载标称 π 电路', 'Open-circuit nominal π model'), 'ed-heading')
-      + circuit + t(400, 252, w('同一送端电压下的受端线电压', 'Receiving line voltages at the same sending voltage'), 'ed-heading') + values};
+      + circuit + t(400, 252, w('同一送端电压下的受端线电压', 'Receiving-end line voltages at the same sending-end voltage'), 'ed-heading') + values};
   }
   const handlers={'line-terminal':lineTerminal,overview,generation,'single-phase':singlePhase,'three-phase':threePhase,transformers,'per-unit':perUnit,'transformer-banks':banks,'exam-review':review,'line-conductor':lineConductor,'line-inductance':lineInductance,'line-capacitance':lineCapacitance,'line-bundles':lineBundles};
   function powerFlowNetwork(r,c,solved=false,caption=null){
@@ -428,8 +428,8 @@
       {name:'3 · PQ',known:'P_{3} = −'+f(p.load_p_mw,1)+' MW · Q_{3} = −'+f(p.load_q_mvar,1)+' Mvar',found:'|V_{3}| = '+f(m.v3_mag,5)+' · θ_{3} = '+f(m.theta3_deg,4)+'°'}
     ];
     rows.forEach((row,i)=>{const y=561+60*i;b+=t(76,y+8,row.name,'ed-label')+t(420,y,row.known,'ed-text','middle',palette.blue)+t(420,y+24,row.found,'ed-text','middle',palette.purple);});
-    b+=t(400,744,'P_{G,1} + P_{G,2} − P_{L} = '+f(m.real_loss_mw,5)+' MW · '+w('有功损耗','real losses'),'ed-label');
-    b+=t(400,771,w('Q_{2} < 0 表示发电机吸收无功；此模型不施加 Q 限值。','Negative Q_{2} means generator reactive absorption; Q limits are not imposed.'),'ed-small');
+    b+=t(400,744,'P_{G,1} + P_{G,2} − P_{L} = '+f(m.real_loss_mw,5)+' MW · '+w('有功损耗','real power losses'),'ed-label');
+    b+=t(400,771,w('Q_{2} < 0 表示发电机吸收无功；此模型不施加 Q 限值。','Negative Q_{2} means generator reactive power absorption; Q limits are not imposed.'),'ed-small');
     b+=line(40,792,760,792,'#e5dfec',1)+t(400,821,w('独立的两端无损线路 · 与上方三母线算例分开','Separate two-terminal lossless line · independent of the network above'),'ed-heading');
     b+=line(140,886,140,922,palette.purple,5)+line(660,886,660,922,palette.purple,5)+component(140,904,660,904,'coil');
     b+=t(140,868,'i · |V_{i}| = '+f(p.line_vi,3),'ed-label')+t(660,868,'k · |V_{k}| = '+f(p.line_vk,3),'ed-label')+t(400,852,'jX = j'+f(p.line_x_pu,3)+' pu','ed-small');
@@ -444,18 +444,18 @@
   handlers['power-flow-gs']=function(r,c){
     const {w,f,t,line,path,complex}=c,it=r.iteration,m=r.metrics,p=r.parameters,selected=it.history[it.selected_sweep];
     const state=it.selected_converged?w('该状态已通过判据','this state passes the test'):w('该状态尚未被接受','this state is not accepted');
-    let b=powerFlowNetwork(r,c,false,'GS · '+w('完成轮次 ','completed sweep ')+it.selected_sweep+' · '+state);
+    let b=powerFlowNetwork(r,c,false,'GS · '+w('迭代次数 ','iteration ')+it.selected_sweep+' · '+state);
     b+=line(40,491,760,491,'#e5dfec',1)+t(400,522,w('当前存储状态 · 母线 2 类型：','Stored state · bus 2 role: ')+it.selected_mode,'ed-heading');
     b+=t(400,555,'|V_{2}| = '+f(m.v2_mag,7)+' · Q_{2} = '+f(m.qg2_mvar,6)+' Mvar','ed-label');
     b+=t(400,585,'max |Δ| = '+m.selected_mismatch_pu.toExponential(5)+' pu · ε = '+it.epsilon.toExponential(0),'ed-label');
-    b+=t(400,615,(it.converged?w('完整运行首次通过于 ','Full run first passes at '):w('完整运行达到上限，未收敛：','Full run capped, not converged: '))+m.run_sweeps+w(' 轮',' sweeps'),'ed-small');
-    b+=t(400,645,w('有效功率不平衡量：','Active power mismatches: ')+(it.selected_mode==='PV'?'ΔP_{2}, ΔP_{3}, ΔQ_{3}':'ΔP_{2}, ΔP_{3}, ΔQ_{3}, ΔQ_{2}'),'ed-small');
-    b+=line(40,669,760,669,'#e5dfec',1)+t(400,701,w('本轮访问：','Visits in this sweep: ')+it.order.join(' → '),'ed-heading');
+    b+=t(400,615,(it.converged?w('完整运行首次通过于 ','Full run first passes at '):w('完整运行达到上限，未收敛：','Full run capped, not converged: '))+m.run_sweeps+w(' 次迭代',' iterations'),'ed-small');
+    b+=t(400,645,w('有效功率不平衡量：','Mismatches in the stopping test: ')+(it.selected_mode==='PV'?'ΔP_{2}, ΔP_{3}, ΔQ_{3}':'ΔP_{2}, ΔP_{3}, ΔQ_{3}, ΔQ_{2}'),'ed-small');
+    b+=line(40,669,760,669,'#e5dfec',1)+t(400,701,w('本次迭代的更新顺序：','Bus updates in this iteration: ')+it.order.join(' → '),'ed-heading');
     const visit=it.selected_visits.find(v=>v.bus===2),pq=it.selected_visits.find(v=>v.bus===3);
     if(!visit){b+=t(400,743,w('初始电压；尚未访问任何非平衡母线。','Initial voltages; no non-slack bus has been visited.'),'ed-label');return{height:1055,body:b};}
     b+=t(400,737,'V_{3} stored = '+complex(pq.stored.re,pq.stored.im,7)+' pu','ed-text');
     b+=t(400,768,'Q_{2,est} = '+f(visit.q_estimate_pu*100,6)+' Mvar · Q_{2,end} = '+f(m.qg2_mvar,6)+' Mvar','ed-text');
-    b+=t(400,798,w('轮内 Q 估计与整轮 Q 不是同一时刻。','Visit-time Q and completed-sweep Q use different voltage states.'),'ed-small');
+    b+=t(400,798,w('更新时的 Q 估计与迭代后的 Q 对应不同的电压状态。','Q at the update and Q after the iteration use different voltages.'),'ed-small');
     b+=t(190,849,w('母线 2 临时与存储相量','Bus 2 temporary and stored phasors'),'ed-heading');
     b+=t(190,883,'V_{temp} = '+complex(visit.temporary.re,visit.temporary.im,7),'ed-text');
     b+=t(190,913,'V_{stored} = '+complex(visit.stored.re,visit.stored.im,7),'ed-text');
@@ -475,7 +475,7 @@
     b+=path(circle.map(([px,py],i)=>(i?'L':'M')+px+' '+py).join(' '),palette.teal,2);
     b+=line(x(a.re),y(a.im),x(z.re),y(z.im),palette.purple,2);
     b+=`<circle cx="${x(a.re)}" cy="${y(a.im)}" r="5" fill="${palette.blue}"><title>Temporary V2</title></circle><circle cx="${x(z.re)}" cy="${y(z.im)}" r="4" fill="${palette.purple}"><title>Stored V2</title></circle>`;
-    b+=t(400,1084,it.selected_mode==='PV'?w('蓝点：临时值 · 紫点：存储值 · 绿弧：指定幅值圆','Blue: temporary · Purple: stored · Green arc: specified-magnitude circle'):w('蓝点：临时值 · 紫点：存储值 · 绿弧：原 PV 幅值参考','Blue: temporary · Purple: stored · Green arc: former PV magnitude target'),'ed-small');
+    b+=t(400,1084,it.selected_mode==='PV'?w('蓝点：临时值 · 紫点：存储值 · 绿弧：指定幅值圆','Blue: temporary · Purple: stored · Green arc: specified-magnitude circle'):w('蓝点：临时值 · 紫点：存储值 · 绿弧：原 PV 幅值参考','Blue: temporary · Purple: stored · Green arc: former PV voltage setpoint'),'ed-small');
     return{height:1106,body:b};
   };
   handlers['power-flow-nr']=function(r,c){

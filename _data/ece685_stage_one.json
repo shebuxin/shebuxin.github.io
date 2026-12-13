@@ -16,8 +16,8 @@
         "en": "Course introduction & power-system overview"
       },
       "summary": {
-        "zh": "从设备、单线图和功率账本出发，建立“表示—计算—核查”的设计流程。",
-        "en": "Build the represent–calculate–check workflow from equipment, one-line diagrams, and power accounting."
+        "zh": "从设备、单线图和功率平衡出发，建立“表示—计算—核查”的设计流程。",
+        "en": "Build the represent–calculate–check workflow from equipment, one-line diagrams, and power balance."
       },
       "sources": [
         "L01",
@@ -30,7 +30,7 @@
           "en": "Explain generators, transformers, lines, buses, loads, and shunt compensation."
         },
         {
-          "zh": "区分 MW、Mvar、MVA，并用统一符号核对功率账本。",
+          "zh": "区分 MW、Mvar、MVA，并用统一符号核对功率平衡。",
           "en": "Distinguish MW, Mvar, and MVA and reconcile power with a declared sign convention."
         },
         {
@@ -46,11 +46,11 @@
         {
           "title": {
             "zh": "1. 从物理设备到单线图",
-            "en": "1. From equipment to a one-line"
+            "en": "1. From equipment to a one-line diagram"
           },
           "body": {
             "zh": "发电机提供电能；变压器连接电压等级；线路连接母线；负荷消耗功率；并联元件注入或吸收无功。单线图用一条路径表示三相网络，同时保留设备端点和角色。",
-            "en": "Generators supply energy, transformers connect voltage levels, lines connect buses, loads consume power, and shunts inject or absorb reactive power. A one-line preserves equipment endpoints and roles while representing a three-phase network."
+            "en": "Generators supply energy, transformers connect voltage levels, lines connect buses, loads consume power, and shunts inject or absorb reactive power. A one-line diagram preserves equipment endpoints and roles while representing a three-phase network."
           },
           "formula": ""
         },
@@ -67,12 +67,12 @@
         },
         {
           "title": {
-            "zh": "3. 声明账本符号",
-            "en": "3. Declare accounting signs"
+            "zh": "3. 声明功率符号约定",
+            "en": "3. Declare sign conventions"
           },
           "body": {
             "zh": "本案例负荷 P、Q 为消耗正值，电容 <var>Q<sub>c</sub></var> 为注入正值。线路和变压器的有功损耗、无功吸收加入电源需求。先核对局部母线，再核对全系统。",
-            "en": "Here load P and Q are positive consumption and capacitor <var>Q<sub>c</sub></var> is positive injection. Add equipment real loss and reactive absorption to the source requirement. Check the receiving bus before the complete system."
+            "en": "Here load P and Q are positive consumption and capacitor <var>Q<sub>c</sub></var> is positive injection. Add equipment real power loss and reactive power absorption to the source requirement. Check the receiving bus before the complete system."
           },
           "formula": "P_G=P_L+P_{line}+P_{tx},\\quad Q_G=Q_L-Q_c+Q_{line}+Q_{tx}"
         },
@@ -119,7 +119,7 @@
           "key": "shunt_mvar",
           "label": {
             "zh": "电容无功注入",
-            "en": "Capacitor injection"
+            "en": "Capacitor reactive power injection"
           },
           "unit": "Mvar",
           "step": 1,
@@ -132,7 +132,7 @@
           "key": "transmission_kv",
           "label": {
             "zh": "输电线电压",
-            "en": "Transmission line voltage"
+            "en": "Transmission voltage (line-to-line)"
           },
           "unit": "kV",
           "step": 1,
@@ -145,7 +145,7 @@
           "key": "line_loss_mw",
           "label": {
             "zh": "线路有功损耗",
-            "en": "Specified line real loss"
+            "en": "Specified line real power loss"
           },
           "unit": "MW",
           "step": 0.1,
@@ -158,7 +158,7 @@
           "key": "line_mvar",
           "label": {
             "zh": "线路无功吸收",
-            "en": "Specified line reactive absorption"
+            "en": "Specified line reactive power absorption"
           },
           "unit": "Mvar",
           "step": 0.1,
@@ -171,7 +171,7 @@
           "key": "transformer_loss_mw",
           "label": {
             "zh": "变压器有功损耗",
-            "en": "Specified transformer real loss"
+            "en": "Specified transformer real power loss"
           },
           "unit": "MW",
           "step": 0.1,
@@ -184,7 +184,7 @@
           "key": "transformer_mvar",
           "label": {
             "zh": "变压器无功吸收",
-            "en": "Specified transformer reactive absorption"
+            "en": "Specified transformer reactive power absorption"
           },
           "unit": "Mvar",
           "step": 0.1,
@@ -217,7 +217,7 @@
           "key": "net_load_mvar",
           "label": {
             "zh": "受端净无功",
-            "en": "Net receiving Q"
+            "en": "Net Q at the receiving bus"
           },
           "unit": "Mvar",
           "digits": 3
@@ -226,7 +226,7 @@
           "key": "transmission_current_a",
           "label": {
             "zh": "输电线电流",
-            "en": "Transmission current"
+            "en": "Transmission line current"
           },
           "unit": "A",
           "digits": 3
@@ -263,12 +263,12 @@
           "key": "net_load_mvar",
           "label": {
             "zh": "受端净 Q",
-            "en": "Net receiving Q"
+            "en": "Net Q at the receiving bus"
           },
           "unit": "Mvar",
           "hint": {
             "zh": "受端净无功 = 负荷无功 − 电容注入。",
-            "en": "Net receiving Q = load Q − capacitor injection."
+            "en": "Net Q at the receiving bus = load Q − capacitor injection."
           },
           "tolerance": 0.05
         }
@@ -304,8 +304,8 @@
         "correct": "1",
         "feedback": [
           {
-            "zh": "电容改变无功账本；本模型有功负荷与损耗没有改变。",
-            "en": "The capacitor changes the reactive account; real load and prescribed loss are unchanged."
+            "zh": "电容改变无功平衡；本模型有功负荷与损耗没有改变。",
+            "en": "The capacitor changes the reactive power balance; real load and prescribed loss are unchanged."
           },
           {
             "zh": "正确。按正注入约定，更多电容注入减少电源无功需求。",
@@ -336,8 +336,8 @@
         }
       ],
       "limits": {
-        "zh": "这是采用给定损耗的功率账本；电流按平衡三相关系估算。改变电压会改变估算电流，损耗仍由输入给定。 要复现 L02 课件第 27 页，将负荷设为 90 MW、30 Mvar，电容设为 12 Mvar，线路吸收设为 2 MW、8 Mvar，变压器吸收设为 1 MW、4 Mvar。此时发电机输出为 93 MW、30 Mvar。",
-        "en": "This account uses prescribed equipment losses and a balanced three-phase current estimate. Voltage changes the estimated current; loss values remain input data. For the L02 slide 27 case, set the load to 90 MW and 30 Mvar, the capacitor to 12 Mvar, line absorption to 2 MW and 8 Mvar, and transformer absorption to 1 MW and 4 Mvar. Generator output is then 93 MW and 30 Mvar."
+        "zh": "这是采用给定损耗的功率平衡；电流按平衡三相关系估算。改变电压会改变估算电流，损耗仍由输入给定。 要复现 L02 课件第 27 页，将负荷设为 90 MW、30 Mvar，电容设为 12 Mvar，线路吸收设为 2 MW、8 Mvar，变压器吸收设为 1 MW、4 Mvar。此时发电机输出为 93 MW、30 Mvar。",
+        "en": "This power balance uses prescribed equipment losses and a balanced three-phase current estimate. Voltage changes the estimated current; loss values remain input data. For the L02 slide 27 case, set the load to 90 MW and 30 Mvar, the capacitor to 12 Mvar, line absorption to 2 MW and 8 Mvar, and transformer absorption to 1 MW and 4 Mvar. Generator output is then 93 MW and 30 Mvar."
       },
       "challenge": {
         "zh": "比较 69 kV 与 138 kV 的电流。解释为何实际线路的 I<sup>2</sup>R 损耗需要另一个阻抗模型来计算。",
@@ -352,7 +352,7 @@
       ],
       "plot_titles": [
         {
-          "zh": "功率在各边界的账本",
+          "zh": "各边界的功率平衡",
           "en": "Power at the declared boundaries"
         }
       ],
@@ -369,7 +369,7 @@
         },
         {
           "label": {
-            "en": "Capacitor supply",
+            "en": "Capacitor injection",
             "zh": "电容补偿"
           },
           "value": {
@@ -407,7 +407,7 @@
         "en": "Generation fleet mix"
       },
       "summary": {
-        "zh": "从时序负荷、能量和备用裕度，走到成本筛选、机组数量与容量信用。",
+        "zh": "从时序负荷、能量和备用裕度，走到成本筛选、机组数量与容量可信度。",
         "en": "Move from demand, energy, and reserve margin to screening costs, unit counts, and capacity credit."
       },
       "sources": [
@@ -440,7 +440,7 @@
             "en": "1. Power, energy, and capacity"
           },
           "body": {
-            "zh": "负荷 MW 是功率率；每个两小时块的能量为 MW × 2 h，合计得到 MWh。L03 的日曲线与 L04 的年曲线是不同记录，不能将一天直接当一年。",
+            "zh": "负荷的 MW 值表示功率；每个两小时块的能量为 MW × 2 h，合计得到 MWh。L03 的日曲线与 L04 的年曲线是不同记录，不能将一天直接当一年。",
             "en": "Demand in MW is a rate. A two-hour block contributes MW × 2 h to MWh. The L03 daily record and L04 annual record are distinct; do not treat one day as a year."
           },
           "formula": "E=\\sum_i P_i\\Delta t_i"
@@ -561,7 +561,7 @@
         {
           "key": "wind_credit",
           "label": {
-            "zh": "风电容量信用",
+            "zh": "风电容量可信度",
             "en": "Wind capacity credit"
           },
           "unit": "fraction",
@@ -574,7 +574,7 @@
         {
           "key": "solar_credit",
           "label": {
-            "zh": "光伏容量信用",
+            "zh": "光伏容量可信度",
             "en": "Solar capacity credit"
           },
           "unit": "fraction",
@@ -814,16 +814,16 @@
           "en": "The simplified L04 net load assigns 1800 MW to CC; rounding to four CC units leaves six GT units for peak coverage."
         },
         {
-          "zh": "课件将 800 MW 风光容量全额计入。4 台 CC 和 6 台 GT 加上风光共 4238 MW；再加 3 台 GT 后为 4871 MW，超过 4830 MW 目标。若将两项容量信用调为零，则需追加 7 台 GT，合计 4915 MW。",
+          "zh": "课件将 800 MW 风光容量全额计入。4 台 CC 和 6 台 GT 加上风光共 4238 MW；再加 3 台 GT 后为 4871 MW，超过 4830 MW 目标。若将两项容量可信度调为零，则需追加 7 台 GT，合计 4915 MW。",
           "en": "The slide credits all 800 MW of wind and solar. Four CC and six GT units bring the total to 4238 MW. Three more GT units bring it to 4871 MW, above the 4830 MW target. With both renewable credits set to zero, seven additional GT units are needed (4915 MW)."
         }
       ],
       "limits": {
-        "zh": "默认风光块出力恒定，容量信用单独输入。机组向上取整并追加 GT 给出可行教学组合；成本曲线按固定、变动成本比较，未加入启停或爬坡约束。",
+        "zh": "默认风光块出力恒定，容量可信度单独输入。机组向上取整并追加 GT 给出可行教学组合；成本曲线按固定、变动成本比较，未加入启停或爬坡约束。",
         "en": "Renewable output blocks are constant and capacity credit is a separate input. Rounding and adding GT give a feasible teaching portfolio; costs use fixed/variable coefficients without startup or ramp constraints."
       },
       "challenge": {
-        "zh": "把 GT 与 CC 的变动成本设成相同，观察“无唯一交点”。再改变容量信用，说明出力扣减与备用信用为何是两种输入。",
+        "zh": "把 GT 与 CC 的变动成本设成相同，观察“无唯一交点”。再改变容量可信度，说明出力扣减与备用容量可信度为何是两种输入。",
         "en": "Set equal GT and CC variable costs and inspect the lack of a unique crossover. Change capacity credit and explain why energy output and reserve credit are separate inputs."
       },
       "code_key": "hours",
@@ -993,7 +993,7 @@
           "key": "voltage_rms",
           "label": {
             "zh": "电压 RMS",
-            "en": "Voltage RMS"
+            "en": "RMS voltage"
           },
           "unit": "V",
           "step": 1,
@@ -1006,7 +1006,7 @@
           "key": "current_rms",
           "label": {
             "zh": "负荷电流 RMS",
-            "en": "Load current RMS"
+            "en": "RMS load current"
           },
           "unit": "A",
           "step": 0.5,
@@ -1019,7 +1019,7 @@
           "key": "delta_deg",
           "label": {
             "zh": "电压超前电流 Δφ",
-            "en": "Voltage minus current phase"
+            "en": "Phase angle of voltage minus current"
           },
           "unit": "°",
           "step": 0.01,
@@ -1060,7 +1060,7 @@
           "key": "p_w",
           "label": {
             "zh": "有功 P",
-            "en": "Real P"
+            "en": "Real power P"
           },
           "unit": "W",
           "digits": 3
@@ -1069,7 +1069,7 @@
           "key": "q_var",
           "label": {
             "zh": "无功 Q",
-            "en": "Reactive Q"
+            "en": "Reactive power Q"
           },
           "unit": "var",
           "digits": 3
@@ -1432,7 +1432,7 @@
           "key": "voltage_ll",
           "label": {
             "zh": "线电压 RMS",
-            "en": "Line voltage RMS"
+            "en": "RMS line voltage"
           },
           "unit": "V",
           "step": 1,
@@ -1734,20 +1734,20 @@
       "goals": [
         {
           "zh": "区分绕组匝数比与三相线电压比。",
-          "en": "Distinguish winding turns ratio from three-phase line-voltage ratio."
+          "en": "Distinguish turns ratio from three-phase line-voltage ratio."
         },
         {
           "zh": "从开路、短路读数推算等值参数，并保持折算侧一致。",
-          "en": "Infer equivalent parameters from open/short tests with consistent referred sides."
+          "en": "Infer equivalent parameters from open-circuit and short-circuit tests with consistent referred sides."
         },
         {
           "zh": "估算电压调整率、铜损与效率，并检查近似适用条件。",
-          "en": "Estimate regulation, copper loss, and efficiency and check approximation conditions."
+          "en": "Estimate voltage regulation, copper loss, and efficiency and check approximation conditions."
         }
       ],
       "opening": {
         "zh": "匝数比 a = 10 时，138 kV 的高压线电压一定对应 13.8 kV 低压线电压吗？先比较 Y–Y 和 Δ–Y，再进入试验与损耗。",
-        "en": "Does a turns ratio a = 10 always convert 138 kV high-side line voltage to 13.8 kV low-side line voltage? Compare Y–Y and Δ–Y before studying tests and losses."
+        "en": "Does a turns ratio a = 10 always convert an HV line voltage of 138 kV to an LV line voltage of 13.8 kV? Compare Y–Y and Δ–Y before studying tests and losses."
       },
       "concepts": [
         {
@@ -1757,7 +1757,7 @@
           },
           "body": {
             "zh": "a = <var>N<sub>H</sub></var>/<var>N<sub>L</sub></var> = <var>V<sub>H,winding</sub></var>/<var>V<sub>L,winding</sub></var>；同一理想变压器内绕组电流幅值反比，复功率守恒。将低压阻抗折到高压侧时乘 <var>a</var><sup>2</sup>，电压乘 <var>a</var>、电流除以 a。",
-            "en": "a = <var>N<sub>H</sub></var>/<var>N<sub>L</sub></var> = <var>V<sub>H,winding</sub></var>/<var>V<sub>L,winding</sub></var>. Ideal winding-current magnitudes scale inversely and complex power is conserved. Refer low-side impedance by <var>a</var><sup>2</sup>, voltage by <var>a</var>, and current by 1/a."
+            "en": "a = <var>N<sub>H</sub></var>/<var>N<sub>L</sub></var> = <var>V<sub>H,winding</sub></var>/<var>V<sub>L,winding</sub></var>. Ideal winding-current magnitudes scale inversely and complex power is conserved. Refer LV impedance by <var>a</var><sup>2</sup>, voltage by <var>a</var>, and current by 1/a."
           },
           "formula": "V_H=aV_L,\\quad I_H=I_L/a,\\quad Z_H=a^2Z_L"
         },
@@ -1779,7 +1779,7 @@
           },
           "body": {
             "zh": "Y–Δ 或 Δ–Y 接线可以产生 30° 线量相移，符号取决于端子、同名端和相序约定。这里的接线实验计算幅值；L18 的端子相量推导用于确定相移方向。",
-            "en": "Y–Δ and Δ–Y can produce 30° line-quantity displacement; its sign depends on terminals, dot correspondence, and sequence. This connection experiment calculates magnitudes; the L18 terminal derivation determines the displacement direction."
+            "en": "Y–Δ and Δ–Y can produce a 30° phase displacement of the line quantities; its sign depends on terminals, dot correspondence, and sequence. This connection experiment calculates magnitudes; the L18 terminal derivation determines the displacement direction."
           },
           "formula": ""
         },
@@ -1790,7 +1790,7 @@
           },
           "body": {
             "zh": "开路试验主要识别励磁支路：<var>I<sub>c</sub></var> = <var>P<sub>oc</sub></var>/<var>V<sub>oc</sub></var>，<var>I<sub>m</sub></var> = √(<var>I<sub>oc</sub></var><sup>2</sup>−<var>I<sub>c</sub></var><sup>2</sup>)。短路试验主要识别串联支路：|<var>Z<sub>eq</sub></var>| = <var>V<sub>sc</sub></var>/<var>I<sub>sc</sub></var>，<var>R<sub>eq</sub></var> = <var>P<sub>sc</sub></var>/<var>I<sub>sc</sub></var><sup>2</sup>。读数必须满足 P ≤ VI，且参数必须注明试验侧。",
-            "en": "The open test identifies excitation: <var>I<sub>c</sub></var> = <var>P<sub>oc</sub></var>/<var>V<sub>oc</sub></var> and <var>I<sub>m</sub></var> = √(<var>I<sub>oc</sub></var><sup>2</sup>−<var>I<sub>c</sub></var><sup>2</sup>). The short test identifies series terms: |<var>Z<sub>eq</sub></var>| = <var>V<sub>sc</sub></var>/<var>I<sub>sc</sub></var> and <var>R<sub>eq</sub></var> = <var>P<sub>sc</sub></var>/<var>I<sub>sc</sub></var><sup>2</sup>. Readings require P ≤ VI and parameters need their test side."
+            "en": "The open-circuit test identifies the excitation branch: <var>I<sub>c</sub></var> = <var>P<sub>oc</sub></var>/<var>V<sub>oc</sub></var> and <var>I<sub>m</sub></var> = √(<var>I<sub>oc</sub></var><sup>2</sup>−<var>I<sub>c</sub></var><sup>2</sup>). The short-circuit test identifies the series impedance: |<var>Z<sub>eq</sub></var>| = <var>V<sub>sc</sub></var>/<var>I<sub>sc</sub></var> and <var>R<sub>eq</sub></var> = <var>P<sub>sc</sub></var>/<var>I<sub>sc</sub></var><sup>2</sup>. Readings require P ≤ VI and parameters need their test side."
           },
           "formula": "R_c=V_{oc}^2/P_{oc},\\quad X_m=V_{oc}/I_m,\\quad X_{eq}=\\sqrt{|Z_{eq}|^2-R_{eq}^2}"
         },
@@ -1801,7 +1801,7 @@
           },
           "body": {
             "zh": "绕组电阻产生铜损，漏抗产生串联压降，励磁支路描述磁化与铁损。这里以额定基准上的 <var>r<sub>pu</sub></var>、<var>x<sub>pu</sub></var> 和负载率 λ 估算滞后负荷的电压调整率。",
-            "en": "Resistance gives copper loss, leakage reactance gives series drop, and excitation represents magnetization and core loss. Here rated-base <var>r<sub>pu</sub></var>, <var>x<sub>pu</sub></var> and loading λ estimate regulation at lagging pf."
+            "en": "Resistance gives copper loss, leakage reactance gives series drop, and excitation represents magnetization and core loss. Here rated-base <var>r<sub>pu</sub></var>, <var>x<sub>pu</sub></var> and loading λ estimate voltage regulation at lagging pf."
           },
           "formula": "VR\\approx\\lambda(r_{pu}\\cos\\phi+x_{pu}\\sin\\phi)"
         },
@@ -1822,7 +1822,7 @@
           "key": "h_connection",
           "label": {
             "zh": "高压侧接线",
-            "en": "High-side connection"
+            "en": "HV winding connection"
           },
           "unit": "",
           "step": 1,
@@ -1849,7 +1849,7 @@
           "key": "l_connection",
           "label": {
             "zh": "低压侧接线",
-            "en": "Low-side connection"
+            "en": "LV winding connection"
           },
           "unit": "",
           "step": 1,
@@ -1876,7 +1876,7 @@
           "key": "turns_ratio",
           "label": {
             "zh": "绕组匝数比 a",
-            "en": "Winding turns ratio a"
+            "en": "Turns ratio a"
           },
           "unit": "",
           "step": 0.5,
@@ -1915,7 +1915,7 @@
           "key": "h_kv",
           "label": {
             "zh": "高压线电压",
-            "en": "High-side line voltage"
+            "en": "HV line voltage"
           },
           "unit": "kV",
           "step": 0.1,
@@ -2069,7 +2069,7 @@
           "key": "line_ratio",
           "label": {
             "zh": "高/低线电压比",
-            "en": "H/L line-voltage ratio"
+            "en": "HV/LV line-voltage ratio"
           },
           "unit": "",
           "digits": 3
@@ -2086,8 +2086,8 @@
         {
           "key": "regulation_percent",
           "label": {
-            "zh": "近似调整率",
-            "en": "Approx. regulation"
+            "zh": "近似电压调整率",
+            "en": "Approx. voltage regulation"
           },
           "unit": "%",
           "digits": 3
@@ -2173,7 +2173,7 @@
       "quiz": {
         "question": {
           "zh": "只知道“Δ–Y”，能唯一确定低压线电压相对高压侧是 +30° 还是 −30° 吗？",
-          "en": "Does the label Δ–Y alone uniquely determine +30° or −30° low-side line displacement?"
+          "en": "Does the label Δ–Y alone uniquely determine +30° or −30° phase displacement of the LV line voltage?"
         },
         "choices": [
           {
@@ -2229,7 +2229,7 @@
         },
         {
           "zh": "根据 <var>r<sub>pu</sub></var> = 0.01 和 <var>x<sub>pu</sub></var> = 0.08 估算电压调整率。计算效率时计入铜损和 30 kW 铁损。",
-          "en": "Estimate regulation from <var>r<sub>pu</sub></var> = 0.01 and <var>x<sub>pu</sub></var> = 0.08. Include copper loss and 30 kW of core loss in efficiency.",
+          "en": "Estimate voltage regulation from <var>r<sub>pu</sub></var> = 0.01 and <var>x<sub>pu</sub></var> = 0.08. Include copper loss and 30 kW of core loss in efficiency.",
           "formula": "\\mathrm{VR}\\approx 3.510\\%,\\qquad \\eta\\approx98.983\\%",
           "fallback": "VR ≈ 3.510% · η ≈ 98.983%"
         },
@@ -2252,7 +2252,7 @@
       },
       "challenge": {
         "zh": "切换 Δ–Y，检查线比 a/√3；再提高 OC 有功至超过 VI，观察读数相容性提示，并解释无效测量为何不能推算参数。",
-        "en": "Switch to Δ–Y and check line ratio a/√3. Raise OC watts above VI and inspect the consistency feedback; explain why invalid readings cannot determine parameters."
+        "en": "Switch to Δ–Y and check line ratio a/√3. Raise the OC power above VI and inspect the consistency feedback; explain why invalid readings cannot determine parameters."
       },
       "code_key": "loading",
       "code_values": [
@@ -2265,7 +2265,7 @@
       "plot_titles": [
         {
           "zh": "近似电压调整率与负载率",
-          "en": "Approximate regulation versus loading"
+          "en": "Approximate voltage regulation versus loading"
         },
         {
           "zh": "效率与负载率",
@@ -2451,7 +2451,7 @@
           "key": "v_base_h_kv",
           "label": {
             "zh": "高压电压基准",
-            "en": "High-side voltage base"
+            "en": "HV voltage base"
           },
           "unit": "kV",
           "step": 1,
@@ -2863,7 +2863,7 @@
             "zh": "三角形连接方向与相移"
           },
           "body": {
-            "en": "Supply sequence is positive on both sides. ABC names coil directions AB, BC, CA; ACB names AC, BA, CB. Keep paired dots fixed. The revised L17 table uses Y–Δ with low abc, Δ–Y with high ACB, and Δ–Δ with high ACB/low acb. Both mixed standard connections give <var>δ<sub>LH</sub></var> = −30°. Other joining choices can change the displacement without changing supply sequence or magnitude ratios.",
+            "en": "Supply sequence is positive on both sides. ABC names coil directions AB, BC, CA; ACB names AC, BA, CB. Keep paired dots fixed. The revised L17 table uses Y–Δ with LV abc, Δ–Y with HV ACB, and Δ–Δ with HV ACB and LV acb. Both mixed standard connections give <var>δ<sub>LH</sub></var> = −30°. Other joining choices can change the displacement without changing supply sequence or magnitude ratios.",
             "zh": "两侧均为正相序。ABC 表示线圈方向 AB、BC、CA；ACB 表示 AC、BA、CB，对应同名端保持不变。新版 L17 表格采用低压 abc 的 Y–Δ、高压 ACB 的 Δ–Y，以及高压 ACB／低压 acb 的 Δ–Δ。两种混合标准接法均给出 <var>δ<sub>LH</sub></var> = −30°。其他连接选择可以改变相移，但不改变电源相序或幅值比。"
           },
           "formula": "\\delta_{LH}=\\angle V_{ab,L}-\\angle V_{AB,H},\\quad V_{AB,H}=\\sqrt3e^{j30^\\circ}V_{AN,H}"
@@ -2884,7 +2884,7 @@
         {
           "key": "h_connection",
           "label": {
-            "en": "H connection",
+            "en": "HV winding connection",
             "zh": "高压接线"
           },
           "unit": "",
@@ -2913,7 +2913,7 @@
         {
           "key": "l_connection",
           "label": {
-            "en": "L connection",
+            "en": "LV winding connection",
             "zh": "低压接线"
           },
           "unit": "",
@@ -2955,7 +2955,7 @@
         {
           "key": "h_delta_order",
           "label": {
-            "en": "H coil directions (delta only)",
+            "en": "HV coil directions (delta only)",
             "zh": "高压线圈方向（仅 Δ 有效）"
           },
           "unit": "",
@@ -2984,7 +2984,7 @@
         {
           "key": "l_delta_order",
           "label": {
-            "en": "L coil directions (delta only)",
+            "en": "LV coil directions (delta only)",
             "zh": "低压线圈方向（仅 Δ 有效）"
           },
           "unit": "",
@@ -3050,7 +3050,7 @@
         {
           "key": "line_ratio",
           "label": {
-            "en": "H/L line-voltage ratio",
+            "en": "HV/LV line-voltage ratio",
             "zh": "高／低线电压比"
           },
           "unit": "",
@@ -3196,12 +3196,12 @@
         {
           "key": "delta_lh_deg",
           "label": {
-            "en": "LV displacement <var>δ<sub>LH</sub></var>",
+            "en": "LV phase displacement <var>δ<sub>LH</sub></var>",
             "zh": "低压相移 <var>δ<sub>LH</sub></var>"
           },
           "unit": "°",
           "hint": {
-            "en": "<var>V<sub>AN,H</sub></var> lags <var>V<sub>AB,H</sub></var> by 30°, and the low abc coil is ab.",
+            "en": "<var>V<sub>AN,H</sub></var> lags <var>V<sub>AB,H</sub></var> by 30°, and the LV abc coil is ab.",
             "zh": "<var>V<sub>AN,H</sub></var> 滞后 <var>V<sub>AB,H</sub></var> 30°，低压 abc 的对应线圈是 ab。"
           },
           "tolerance": 0.1
@@ -3229,7 +3229,7 @@
           {
             "value": "0",
             "label": {
-              "en": "The winding turns ratio becomes √3 a",
+              "en": "The turns ratio becomes √3 a",
               "zh": "绕组匝数比变为 √3 a"
             }
           },
@@ -3265,7 +3265,7 @@
         ]
       },
       "challenge": {
-        "en": "Reproduce slide 26: Y–Y; Y–Δ with low abc; Δ–Y with high ACB; Δ–Δ with high ACB and low acb. Verify 0°, −30°, −30°, 0° respectively. Then change one delta joining order and trace the paired red coils to explain the new displacement.",
+        "en": "Reproduce slide 26: Y–Y; Y–Δ with LV abc; Δ–Y with HV ACB; Δ–Δ with HV ACB and LV acb. Verify 0°, −30°, −30°, 0° respectively. Then change one delta joining order and trace the paired red coils to explain the new displacement.",
         "zh": "复现第 26 页：Y–Y；低压 abc 的 Y–Δ；高压 ACB 的 Δ–Y；高压 ACB、低压 acb 的 Δ–Δ。分别核查 0°、−30°、−30°、0°，再改变一个 Δ 的连接方向，从对应红色线圈解释新的相移。"
       },
       "limits": {
@@ -3331,7 +3331,7 @@
             "zh": "实际串联阻抗与端口相等效模型"
           },
           "body": {
-            "en": "Retain both winding resistances and leakage reactances; neglect excitation for the loaded approximation. Refer both winding series effects to H or L, then replace the physical L delta impedance with its equivalent Y value. The transformer remains Y–Δ; the equivalent L neutral is a voltage reference, not a grounding connection.",
+            "en": "Retain both winding resistances and leakage reactances; neglect excitation for the loaded approximation. Refer both winding series effects to the HV or LV side, then replace the physical LV delta impedance with its equivalent Y value. The transformer remains Y–Δ; the equivalent LV neutral is a voltage reference, not a grounding connection.",
             "zh": "保留两侧绕组电阻和漏抗，在带载近似中忽略励磁。将两侧绕组串联效应折算至高压或低压侧，再将低压实际 Δ 阻抗换成等效 Y 值。变压器仍为 Y–Δ；低压等效中性点只是电压参考，不表示接地连接。"
           },
           "formula": "Z_{Y,H}=Z_H+a^2Z_L,\\quad Z_{Y,L}=\\frac{Z_L+Z_H/a^2}{3},\\quad Z_{Y,H}=3a^2Z_{Y,L}"
@@ -3342,7 +3342,7 @@
             "zh": "先定义基准，再进行归一化"
           },
           "body": {
-            "en": "Choose one total three-phase power base and the H line-voltage base. The rated Y–Δ terminal ratio gives <var>V<sub>B,L</sub></var> = <var>V<sub>B,H</sub></var>/(√3a). Derive both terminal-phase voltage bases, line-current bases and phase-impedance bases from these choices. Bases are positive real magnitudes and contain no connection angle.",
+            "en": "Choose one total three-phase power base and the HV line-voltage base. The rated Y–Δ terminal ratio gives <var>V<sub>B,L</sub></var> = <var>V<sub>B,H</sub></var>/(√3a). Derive both terminal-phase voltage bases, line-current bases and phase-impedance bases from these choices. Bases are positive real magnitudes and contain no connection angle.",
             "zh": "选定共同的三相总容量基准与高压线电压基准。额定 Y–Δ 端口变比给出 <var>V<sub>B,L</sub></var> = <var>V<sub>B,H</sub></var>/(√3a)，据此分别推导两侧端口相电压、线电流和相阻抗基准。基准均为正实数幅值，不包含接线相角。"
           },
           "formula": "V_{B,\\phi}=V_{B,LL}/\\sqrt3,\\quad I_B=\\frac{S_B}{\\sqrt3V_{B,LL}},\\quad Z_B=\\frac{V_{B,LL}^2}{S_B}"
@@ -3353,7 +3353,7 @@
             "zh": "固定基准下的分接扩展"
           },
           "body": {
-            "en": "Slides 33–35 introduce physical taps and the off-nominal magnitude τ. This web experiment extends the nominal branch of slide 17 to τ≠1. For Y–Δ abc, <var>δ<sub>LH</sub></var> = −30° and <var>θ<sub>HL</sub></var> = +30°. Keep voltage bases fixed, set <var>t<sub>HL</sub></var> = τ exp(j <var>θ<sub>HL</sub></var>), and use <var>i<sub>L</sub></var> = <var>t<sub>HL</sub></var><sup>∗</sup> <var>i<sub>H</sub></var>. Increasing active H turns raises τ and reduces ideal LV voltage at fixed HV voltage.",
+            "en": "Slides 33–35 introduce physical taps and the off-nominal magnitude τ. This web experiment extends the nominal branch of slide 17 to τ≠1. For Y–Δ abc, <var>δ<sub>LH</sub></var> = −30° and <var>θ<sub>HL</sub></var> = +30°. Keep voltage bases fixed, set <var>t<sub>HL</sub></var> = τ exp(j <var>θ<sub>HL</sub></var>), and use <var>i<sub>L</sub></var> = <var>t<sub>HL</sub></var><sup>∗</sup> <var>i<sub>H</sub></var>. Increasing active HV turns raises τ and reduces ideal LV voltage at fixed HV voltage.",
             "zh": "第 33–35 页介绍实际分接头与非额定幅值 τ。网页实验将第 17 页的额定支路扩展至 τ≠1。对于 Y–Δ abc，<var>δ<sub>LH</sub></var> = −30°、<var>θ<sub>HL</sub></var> = +30°。保持电压基准固定，令 <var>t<sub>HL</sub></var> = τ exp(j <var>θ<sub>HL</sub></var>)，使用 <var>i<sub>L</sub></var> = <var>t<sub>HL</sub></var> 的共轭乘 <var>i<sub>H</sub></var>。增加高压有效匝数会增大 τ，使固定高压电压下的理想低压电压降低。"
           },
           "formula": "v_H=z_{eq}i_H+t_{HL}v_L,\\quad i_L=t_{HL}^*i_H,\\quad t_{HL}=\\tau e^{j\\theta_{HL}}"
@@ -3375,7 +3375,7 @@
             "zh": "相容基准约去幅值变比"
           },
           "body": {
-            "en": "Across the nominal ideal element, divide actual RMS voltages by terminal-phase bases and line currents by line-current bases. The same real √3a factor occurs in each actual ratio and base ratio, so it cancels. The connection displacement <var>δ<sub>LH</sub></var> = −30° remains. With loading, retain the H series drop before transferring the voltage.",
+            "en": "Across the nominal ideal element, divide actual RMS voltages by terminal-phase bases and line currents by line-current bases. The same real √3a factor occurs in each actual ratio and base ratio, so it cancels. The connection displacement <var>δ<sub>LH</sub></var> = −30° remains. With loading, retain the HV series drop before transferring the voltage.",
             "zh": "对额定理想元件，用端口相电压基准归一化实际 RMS 电压，用线电流基准归一化线电流。实际变比和基准比中具有相同的实数因子 √3a，因此能够约消；接线相移 <var>δ<sub>LH</sub></var> = −30° 仍然保留。带载时，传递电压前需要计入高压串联压降。"
           },
           "formula": "\\frac{V_{B,\\phi,H}}{V_{B,\\phi,L}}=\\frac{I_{B,L}}{I_{B,H}}=\\sqrt3a,\\quad v_H=e^{-j\\delta_{LH}}v_L,\\quad i_L=e^{j\\delta_{LH}}i_H"
@@ -3386,7 +3386,7 @@
             "zh": "组装额定标幺支路"
           },
           "body": {
-            "en": "Compatible voltage bases give the same combined per-unit series impedance on either side. Normalizing total three-phase power by the common <var>S<sub>B</sub></var> removes the factor 3: s = <var>vi</var><sup>∗</sup>. H current enters and L current leaves. The ideal element conserves complex power; the full branch input minus output equals its series complex-power loss.",
+            "en": "Compatible voltage bases give the same combined per-unit series impedance on either side. Normalizing total three-phase power by the common <var>S<sub>B</sub></var> removes the factor 3: s = <var>vi</var><sup>∗</sup>. HV current enters and LV current leaves. The ideal element conserves complex power; the full branch input minus output equals its series complex-power loss.",
             "zh": "相容电压基准使两侧折算后的串联标幺阻抗相同。三相总功率除以共同 <var>S<sub>B</sub></var> 后，因子 3 被约去，得到 s = <var>vi</var><sup>∗</sup>。高压电流流入、低压电流流出。理想元件守恒复功率，完整支路的输入减输出则等于串联复功率损耗。"
           },
           "formula": "v_H=z_{eq}i_H+e^{-j\\delta_{LH}}v_L,\\quad i_L=e^{j\\delta_{LH}}i_H,\\quad s_H-s_L=z_{eq}|i_H|^2"
@@ -3396,7 +3396,7 @@
         {
           "key": "tap",
           "label": {
-            "en": "H-side tap magnitude τ",
+            "en": "HV-side tap ratio magnitude τ",
             "zh": "高压侧分接幅值 τ"
           },
           "unit": "",
@@ -3735,7 +3735,7 @@
             "zh": "这里 <var>v<sub>H</sub></var> = <var>t<sub>HL</sub></var> <var>v<sub>L</sub></var>，因此增大 τ 会降低 |<var>v<sub>L</sub></var>|。"
           },
           {
-            "en": "Correct. The magnitude tap changes active H turns while the specified connection displacement stays fixed.",
+            "en": "Correct. The magnitude tap changes active HV turns while the specified connection displacement stays fixed.",
             "zh": "正确：幅值分接改变高压有效匝数，所指定的接线相移保持固定。"
           },
           {
@@ -3749,7 +3749,7 @@
         "zh": "将输入电流负载率设为 1，改变 τ，解释压降并核查功率平衡。再只改变 <var>S<sub>base</sub></var>：实际欧姆值、线电压和线电流应保持不变。"
       },
       "limits": {
-        "en": "Balanced positive sequence, Y–Δ abc with <var>δ<sub>LH</sub></var> = −30°, fixed rated voltage bases and H-side series impedance; excitation neglected. HV voltage is fixed at 1 pu. Loading prescribes HV input-current magnitude and lagging power factor, not a constant-power LV load. Tap changes active H turns. Autotransformer construction is covered in slides and concepts, outside this two-winding numerical branch.",
+        "en": "Balanced positive sequence, Y–Δ abc with <var>δ<sub>LH</sub></var> = −30°, fixed rated voltage bases and HV-side series impedance; excitation neglected. HV voltage is fixed at 1 pu. Loading prescribes HV input-current magnitude and lagging power factor, not a constant-power LV load. Tap changes active HV turns. Autotransformer construction is covered in slides and concepts, outside this two-winding numerical branch.",
         "zh": "平衡正相序，Y–Δ abc、<var>δ<sub>LH</sub></var> = −30°，固定额定电压基准，串联阻抗在高压侧；忽略励磁，高压电压固定为 1 pu。负载率规定高压输入电流幅值与滞后功率因数，不是低压恒功率负荷。分接改变高压有效匝数。自耦结构见课件和概念部分，数值支路采用双绕组模型。"
       },
       "code_key": "tap",
@@ -3762,7 +3762,7 @@
       ],
       "plot_titles": [
         {
-          "en": "LV voltage versus H-side tap",
+          "en": "LV voltage versus HV-side tap ratio",
           "zh": "低压电压与高压分接头"
         },
         {
@@ -3800,7 +3800,7 @@
           "zh": "在明确假设下区分内部与外部磁通链。"
         },
         {
-          "en": "Convert per-length rates to one-conductor and two-wire loop values.",
+          "en": "Convert values per unit length to one-conductor and two-wire loop values.",
           "zh": "将单位长度参数换算为单根导线与双线回路参数。"
         }
       ],
@@ -3855,7 +3855,7 @@
             "zh": "单根导线与回路"
           },
           "body": {
-            "en": "Multiply rates by route length once. An equal two-wire loop includes both conductors, so its R and X are twice the one-conductor values. This factor does not carry into the balanced three-phase formula in L23.",
+            "en": "Multiply values per unit length by the line length once. An equal two-wire loop includes both conductors, so its R and X are twice the one-conductor values. This factor does not carry into the balanced three-phase formula in L23.",
             "zh": "单位长度参数只乘一次线路长度。等量双线回路包含两根导线，因此 R、X 均为单根值的两倍。这一系数不能用于 L23 的平衡三相每相公式。"
           },
           "formula": "Z_{loop}=2(R_{cond}+j\\omega L_{cond})"
@@ -3917,7 +3917,7 @@
         {
           "key": "length_km",
           "label": {
-            "en": "Route length",
+            "en": "Line length",
             "zh": "线路长度"
           },
           "unit": "km",
@@ -3984,8 +3984,8 @@
         {
           "key": "resistance_ohm_km",
           "label": {
-            "en": "Corrected AC resistance rate",
-            "zh": "修正后 AC 电阻率"
+            "en": "Corrected AC resistance per unit length",
+            "zh": "修正后的单位长度交流电阻"
           },
           "unit": "Ω/km",
           "digits": 6
@@ -3993,7 +3993,7 @@
         {
           "key": "resistance_ohm",
           "label": {
-            "en": "One-conductor route resistance",
+            "en": "Total resistance of one conductor",
             "zh": "单根导线线路电阻"
           },
           "unit": "Ω",
@@ -4020,8 +4020,8 @@
         {
           "key": "inductance_mh_km",
           "label": {
-            "en": "One-conductor inductance rate",
-            "zh": "单根导线电感率"
+            "en": "Inductance of one conductor per unit length",
+            "zh": "单根导线单位长度电感"
           },
           "unit": "mH/km",
           "digits": 4
@@ -4029,7 +4029,7 @@
         {
           "key": "reactance_ohm",
           "label": {
-            "en": "One-conductor route reactance",
+            "en": "Total reactance of one conductor",
             "zh": "单根导线线路电抗"
           },
           "unit": "Ω",
@@ -4057,7 +4057,7 @@
       "given": [
         {
           "label": {
-            "en": "Route length",
+            "en": "Line length",
             "zh": "线路长度"
           },
           "value": {
@@ -4132,8 +4132,8 @@
         {
           "key": "resistance_ohm_km",
           "label": {
-            "en": "Corrected resistance rate",
-            "zh": "修正后的电阻率"
+            "en": "Corrected resistance per unit length",
+            "zh": "修正后的单位长度交流电阻"
           },
           "unit": "Ω/km",
           "hint": {
@@ -4145,12 +4145,12 @@
         {
           "key": "reactance_ohm",
           "label": {
-            "en": "One-conductor route reactance",
+            "en": "Total reactance of one conductor",
             "zh": "单根导线线路电抗"
           },
           "unit": "Ω",
           "hint": {
-            "en": "Use L′ = 1.26209 mH/km, route length 120.7008 km and 2π60.",
+            "en": "Use L′ = 1.26209 mH/km, line length 120.7008 km and 2π60.",
             "zh": "使用 L′ = 1.26209 mH/km、120.7008 km 和 2π60。"
           },
           "tolerance": 0.002
@@ -4291,15 +4291,15 @@
             "zh": "为什么使用几何平均？"
           },
           "body": {
-            "en": "Magnetic terms depend on logarithms of distance. Equal-length transposition averages those logarithms. Every phase occupies every position for one third of the route; an arithmetic mean does not preserve the linkage.",
+            "en": "Magnetic terms depend on logarithms of distance. Equal-length transposition averages those logarithms. Every phase occupies every position for one third of the line length; an arithmetic mean does not preserve the linkage.",
             "zh": "磁场项取决于距离的对数。等长度换位对这些对数取平均，每相在每个位置占线路的三分之一；算术平均不能保持磁通链。"
           },
           "formula": "\\ln D_m=\\tfrac13(\\ln D_{12}+\\ln D_{23}+\\ln D_{31})"
         },
         {
           "title": {
-            "en": "GMR is supplied self-distance",
-            "zh": "GMR 是给定的自距离"
+            "en": "GMR is a supplied self geometric mean distance",
+            "zh": "GMR 是给定的自几何均距"
           },
           "body": {
             "en": "Use the conductor GMR <var>D<sub>s</sub></var> from its data. The 0.7788r expression applies only to the ideal solid nonmagnetic conductor of L22; do not multiply a catalog GMR by 0.7788 again.",
@@ -4309,11 +4309,11 @@
         },
         {
           "title": {
-            "en": "Balanced return and route reactance",
+            "en": "Balanced return and total series reactance",
             "zh": "平衡回流与线路电抗"
           },
           "body": {
-            "en": "The other two phase currents sum to the negative of the selected phase current. This is already included in the balanced per-phase formula. Multiply by route length once and by ω to obtain one phase branch reactance.",
+            "en": "The other two phase currents sum to the negative of the selected phase current. This is already included in the balanced per-phase formula. Multiply by line length once and by ω to obtain the per-phase series reactance.",
             "zh": "另外两相电流之和等于所选相电流的负值，该平衡回流已包含在每相公式中。只乘一次线路长度，再乘 ω 得到一相支路电抗。"
           },
           "formula": "I_a+I_b+I_c=0,\\quad X_{\\phi}=2\\pi f L'_{\\phi}\\ell"
@@ -4324,7 +4324,7 @@
             "zh": "平均模型有适用范围"
           },
           "body": {
-            "en": "This scalar positive-sequence rate assumes complete equal-length transposition, identical conductors and balanced operation. Earth and shield wires are omitted. An untransposed line generally requires phase-domain coupling information.",
+            "en": "This scalar positive-sequence value assumes complete equal-length transposition, identical conductors and balanced operation. Earth and shield wires are omitted. An untransposed line generally requires phase-domain coupling information.",
             "zh": "该标量正序参数假设完整等长度换位、相同导线和平衡运行，忽略大地与地线。未换位线路通常需要相域耦合信息。"
           },
           "formula": "D_m=(D_{12}D_{23}D_{31})^{1/3}"
@@ -4386,7 +4386,7 @@
         {
           "key": "length_km",
           "label": {
-            "en": "Route length",
+            "en": "Line length",
             "zh": "线路长度"
           },
           "unit": "km",
@@ -4450,8 +4450,8 @@
         {
           "key": "inductance_mh_km",
           "label": {
-            "en": "Per-phase inductance rate",
-            "zh": "每相电感率"
+            "en": "Per-phase inductance per unit length",
+            "zh": "每相单位长度电感"
           },
           "unit": "mH/km",
           "digits": 6
@@ -4459,8 +4459,8 @@
         {
           "key": "reactance_ohm_km",
           "label": {
-            "en": "Per-phase reactance rate",
-            "zh": "每相电抗率"
+            "en": "Per-phase reactance per unit length",
+            "zh": "每相单位长度电抗"
           },
           "unit": "Ω/km",
           "digits": 6
@@ -4468,7 +4468,7 @@
         {
           "key": "reactance_ohm",
           "label": {
-            "en": "Route phase reactance",
+            "en": "Total per-phase series reactance",
             "zh": "线路每相电抗"
           },
           "unit": "Ω",
@@ -4507,7 +4507,7 @@
         },
         {
           "label": {
-            "en": "Route and frequency",
+            "en": "Line length and frequency",
             "zh": "线路长度与频率"
           },
           "value": {
@@ -4561,8 +4561,8 @@
         {
           "key": "inductance_mh_km",
           "label": {
-            "en": "Per-phase inductance rate",
-            "zh": "每相电感率"
+            "en": "Per-phase inductance per unit length",
+            "zh": "每相单位长度电感"
           },
           "unit": "mH/km",
           "hint": {
@@ -4574,7 +4574,7 @@
         {
           "key": "reactance_ohm",
           "label": {
-            "en": "Route phase reactance",
+            "en": "Total per-phase series reactance",
             "zh": "线路每相电抗"
           },
           "unit": "Ω",
@@ -4651,7 +4651,7 @@
           "zh": "电感与整体间距比例"
         },
         {
-          "en": "Route reactance versus frequency",
+          "en": "Total series reactance versus frequency",
           "zh": "线路电抗与频率"
         }
       ]
@@ -4664,8 +4664,8 @@
         "zh": "电容与充电功率"
       },
       "summary": {
-        "en": "Use physical radius to find capacitance, split a nominal π shunt and check phase current against three-phase reactive supply.",
-        "zh": "用实际半径计算电容，拆分标称 π 的并联电纳，并核对相电流与三相无功供给。"
+        "en": "Use physical radius to find capacitance, split a nominal π shunt and check phase charging current against three-phase charging reactive power.",
+        "zh": "用实际半径计算电容，拆分标称 π 的并联电纳，并核对相充电电流与三相充电无功功率。"
       },
       "sources": [
         "L24"
@@ -4714,7 +4714,7 @@
         },
         {
           "title": {
-            "en": "From a rate to a route shunt",
+            "en": "From capacitance per unit length to total shunt susceptance",
             "zh": "从单位长度参数到线路并联支路"
           },
           "body": {
@@ -4725,12 +4725,12 @@
         },
         {
           "title": {
-            "en": "Current and three-phase reactive supply",
-            "zh": "电流与三相无功供给"
+            "en": "Charging current and three-phase reactive power",
+            "zh": "充电电流与三相充电无功功率"
           },
           "body": {
-            "en": "The phase charging current leads phase voltage by 90°. Under the uniform-voltage estimate, <var>Q<sub>C</sub></var> is positive capacitive supply; the absorbed complex reactive power is −<var>Q<sub>C</sub></var>. The line-voltage formula already includes all three phases.",
-            "zh": "相充电电流超前相电压 90°。全线等电压估算中 <var>Q<sub>C</sub></var> 为正的容性无功供给，吸收无功功率为 −<var>Q<sub>C</sub></var>。线电压公式已包含三相。"
+            "en": "The phase charging current leads phase voltage by 90°. Under the uniform-voltage estimate, <var>Q<sub>C</sub></var> is the reactive power supplied by the line capacitance; the absorbed reactive power is −<var>Q<sub>C</sub></var>. The line-voltage formula already includes all three phases.",
+            "zh": "相充电电流超前相电压 90°。全线等电压估算中 <var>Q<sub>C</sub></var> 为线路电容提供的无功功率，吸收的无功功率为 −<var>Q<sub>C</sub></var>。线电压公式已包含三相。"
           },
           "formula": "|I_{ch,\\phi}|=B_{total}\\frac{V_{LL}}{\\sqrt3},\\quad Q_C=B_{total}V_{LL}^2"
         },
@@ -4740,7 +4740,7 @@
             "zh": "标称 π 与本端电压"
           },
           "body": {
-            "en": "Each π end has j <var>B<sub>total</sub></var>/2. Its current uses the local phase voltage. With equal terminal magnitudes, each end supplies half <var>Q<sub>C</sub></var>; otherwise compute each end separately. IR = 0 means no receiving load, not zero sending charging current.",
+            "en": "Each π end has j <var>B<sub>total</sub></var>/2. Its current uses the local phase voltage. With equal terminal magnitudes, each end supplies half <var>Q<sub>C</sub></var>; otherwise compute each end separately. IR = 0 means no load at the receiving end, not zero charging current at the sending end.",
             "zh": "π 型每端为 j <var>B<sub>total</sub></var>/2，支路电流使用本端相电压。两端幅值相同时各提供 <var>Q<sub>C</sub></var>/2，否则需分别计算。IR = 0 表示受端无负荷，不代表送端充电电流为零。"
           },
           "formula": "I_{sh,S}=j\\frac{B_{total}}2 V_S,\\quad I_{sh,R}=j\\frac{B_{total}}2 V_R"
@@ -4815,7 +4815,7 @@
         {
           "key": "length_km",
           "label": {
-            "en": "Route length",
+            "en": "Line length",
             "zh": "线路长度"
           },
           "unit": "km",
@@ -4865,8 +4865,8 @@
         {
           "key": "capacitance_nf_km",
           "label": {
-            "en": "Phase-to-neutral capacitance rate",
-            "zh": "相对中性参考电容率"
+            "en": "Phase-to-neutral capacitance per unit length",
+            "zh": "相对中性点的单位长度电容"
           },
           "unit": "nF/km",
           "digits": 4
@@ -4874,7 +4874,7 @@
         {
           "key": "capacitance_uf",
           "label": {
-            "en": "Total route phase capacitance",
+            "en": "Total per-phase capacitance",
             "zh": "线路每相总电容"
           },
           "unit": "μF",
@@ -4883,7 +4883,7 @@
         {
           "key": "susceptance_ms",
           "label": {
-            "en": "Total phase shunt susceptance",
+            "en": "Total per-phase shunt susceptance",
             "zh": "每相总并联电纳"
           },
           "unit": "mS",
@@ -4910,8 +4910,8 @@
         {
           "key": "capacitive_mvar",
           "label": {
-            "en": "Three-phase capacitive supply",
-            "zh": "三相容性无功供给"
+            "en": "Three-phase charging reactive power",
+            "zh": "三相充电无功功率"
           },
           "unit": "Mvar",
           "digits": 4
@@ -4959,7 +4959,7 @@
         },
         {
           "label": {
-            "en": "Route and frequency",
+            "en": "Line length and frequency",
             "zh": "线路长度与频率"
           },
           "value": {
@@ -5014,8 +5014,8 @@
         {
           "key": "capacitance_nf_km",
           "label": {
-            "en": "Phase capacitance rate",
-            "zh": "每相电容率"
+            "en": "Phase-to-neutral capacitance per unit length",
+            "zh": "每相单位长度电容"
           },
           "unit": "nF/km",
           "hint": {
@@ -5040,8 +5040,8 @@
         {
           "key": "capacitive_mvar",
           "label": {
-            "en": "Total three-phase capacitive supply",
-            "zh": "三相总容性无功供给"
+            "en": "Three-phase charging reactive power",
+            "zh": "三相充电无功功率"
           },
           "unit": "Mvar",
           "hint": {
@@ -5100,7 +5100,7 @@
         "zh": "先预测线电压降低 5% 后的 <var>Q<sub>C</sub></var>，再移动滑块。然后在 Python 中将长度加倍：C、B、I、<var>Q<sub>C</sub></var> 应加倍，C′ 保持不变。"
       },
       "limits": {
-        "en": "Balanced, equal-spacing or fully transposed overhead line in a uniform dielectric; earth and shield wires omitted. Charging uses uniform line voltage and does not solve sending/receiving voltage rise. The π diagram shows parameter placement; R and X are symbolic in this capacitance-only experiment.",
+        "en": "Balanced, equal-spacing or fully transposed overhead line in a uniform dielectric; earth and shield wires omitted. Charging uses uniform line voltage and does not solve sending/receiving-end voltage rise. The π diagram shows parameter placement; R and X are symbolic in this capacitance-only experiment.",
         "zh": "平衡、等间距或完整换位的架空线路，均匀介质，忽略大地与地线。充电估算采用全线等电压，不求解送受端电压升高。π 图展示参数位置；本电容实验中的 R、X 为符号量。"
       },
       "code_key": "voltage_ll_kv",
@@ -5113,8 +5113,8 @@
       ],
       "plot_titles": [
         {
-          "en": "Charging reactive supply versus voltage",
-          "zh": "充电无功供给与电压"
+          "en": "Charging reactive power versus voltage",
+          "zh": "充电无功功率与电压"
         },
         {
           "en": "Capacitance versus physical radius",
@@ -5130,16 +5130,16 @@
         "zh": "分裂导线、物理回路与标幺支路"
       },
       "summary": {
-        "en": "Model one to four symmetric subconductors, distinguish magnetic/electric self radii and build the circuit branch on a stated system base.",
-        "zh": "模拟每相一至四根对称子导线，区分磁、电自半径，并按给定系统基准建立线路支路。"
+        "en": "Model one to four symmetric subconductors, distinguish the bundle GMR from the equivalent bundle radius and build the circuit branch on a stated system base.",
+        "zh": "模拟每相一至四根对称子导线，区分分裂导线的 GMR 与等效半径，并按给定系统基准建立线路支路。"
       },
       "sources": [
         "L25"
       ],
       "extension": [],
       "opening": {
-        "en": "The 500 kV example has two members in each phase bundle. Which distances describe the phase positions, and which describe one bundle? Prepare the common GMD and the magnetic/electric self-distances before calculating R, X and B.",
-        "zh": "500 kV 例题每相有两根子导线。哪些距离描述相束的位置，哪些距离描述一相内部的分裂几何？先确定共同 GMD 和磁、电自距离，再计算 R、X、B。"
+        "en": "The 500 kV example has two subconductors in each phase bundle. Which distances describe the phase positions, and which describe one bundle? Prepare the common GMD and the bundle GMR and the equivalent bundle radius before calculating R, X and B.",
+        "zh": "500 kV 例题每相有两根子导线。哪些距离描述相束的位置，哪些距离描述一相内部的分裂几何？先确定共同 GMD、分裂导线的 GMR 和等效半径，再计算 R、X、B。"
       },
       "goals": [
         {
@@ -5147,8 +5147,8 @@
           "zh": "由等长换位段推导电感、电容共用的相间 GMD。"
         },
         {
-          "en": "Distinguish member GMR, outside radius and the two bundle self-distances.",
-          "zh": "区分单根 GMR、实际外半径与磁、电两套分裂自距离。"
+          "en": "Distinguish subconductor GMR, outside radius, bundle GMR and equivalent bundle radius.",
+          "zh": "区分单根 GMR、实际外半径，以及分裂导线的 GMR 与等效半径。"
         },
         {
           "en": "Build one circuit’s R/X/B record, then compare base changes and parallel circuits.",
@@ -5162,19 +5162,19 @@
             "zh": "整个分裂导线组属于一相"
           },
           "body": {
-            "en": "Symmetric identical members share phase current and charge equally. <var>R′<sub>phase</sub></var> = R′sub/n. Mutual magnetic coupling means inductance cannot be divided by n as if the members were independent inductors.",
+            "en": "Symmetric identical subconductors share phase current and charge equally. <var>R′<sub>phase</sub></var> = R′sub/n. Mutual magnetic coupling means inductance cannot be divided by n as if the subconductors were independent inductors.",
             "zh": "对称且相同的子导线均分相电流和电荷，<var>R′<sub>phase</sub></var> = R′sub/n。子导线存在磁互耦，不能将它们视为独立电感并把电感除以 n。"
           },
           "formula": "R'_{\\phi}=R'_{sub}/n"
         },
         {
           "title": {
-            "en": "The same bundle geometry, two self-distances",
-            "zh": "同一分裂几何，两套自距离"
+            "en": "One bundle geometry, two self geometric mean distances",
+            "zh": "同一分裂几何，两个自几何均距"
           },
           "body": {
-            "en": "For a two-member phase, equal sharing averages ln(<var>D<sub>m</sub></var>/s) and ln(<var>D<sub>m</sub></var>/d), giving the equivalent self-distance √(sd). Use s = <var>D<sub>s</sub></var> for magnetic flux and s = r for electric potential. The same distance product extends to equilateral triples and square quadruples; d is the adjacent member-center spacing.",
-            "zh": "双分裂均分电流和电荷，因此对 ln(<var>D<sub>m</sub></var>/s) 与 ln(<var>D<sub>m</sub></var>/d) 取平均，得到等效自距离 √(sd)。磁通采用 s = <var>D<sub>s</sub></var>，电势采用 s = r。同一距离乘积法可扩展至等边三分裂与正方形四分裂；d 为相邻子导线中心间距。"
+            "en": "For a two-subconductor bundle, equal sharing averages ln(<var>D<sub>m</sub></var>/s) and ln(<var>D<sub>m</sub></var>/d), giving the self geometric mean distance √(sd). Use s = <var>D<sub>s</sub></var> for magnetic flux and s = r for electric potential. The same distance product extends to equilateral triples and square quadruples; d is the center-to-center spacing of adjacent subconductors.",
+            "zh": "双分裂均分电流和电荷，因此对 ln(<var>D<sub>m</sub></var>/s) 与 ln(<var>D<sub>m</sub></var>/d) 取平均，得到自几何均距 √(sd)。磁通采用 s = <var>D<sub>s</sub></var>，电势采用 s = r。同一距离乘积法可扩展至等边三分裂与正方形四分裂；d 为相邻子导线中心间距。"
           },
           "formula": "\\begin{gathered}F_n(s)=\\begin{cases}s&n=1\\\\(sd)^{1/2}&n=2\\\\(sd^2)^{1/3}&n=3\\\\(\\sqrt2sd^3)^{1/4}&n=4\\end{cases}\\\\D_{sL}=F_n(D_s),\\quad D_{sC}=F_n(r)\\end{gathered}"
         },
@@ -5184,7 +5184,7 @@
             "zh": "正方形对角线不可忽略"
           },
           "body": {
-            "en": "A square member has two neighbors at d and one at √2d. The √2 factor inside the fourth root belongs in both the magnetic and electric bundle radius. The phase-center GMD approximation requires a bundle much smaller than phase spacing.",
+            "en": "Each subconductor of a square bundle has two neighbors at d and one at √2d. The √2 factor inside the fourth root belongs in both the bundle GMR and the equivalent bundle radius. The phase-center GMD approximation requires a bundle much smaller than phase spacing.",
             "zh": "正方形的一根子导线有两个距离 d 的邻居和一个距离 √2d 的邻居。磁、电分裂半径的四次根号内都必须包含 √2。相中心 GMD 近似要求分裂尺寸远小于相间距。"
           },
           "formula": "D_{sL,4}=(\\sqrt2D_s d^3)^{1/4},\\quad D_{sC,4}=(\\sqrt2r d^3)^{1/4}"
@@ -5195,8 +5195,8 @@
             "zh": "一条回路的实际参数"
           },
           "body": {
-            "en": "Calculate per-phase L and C using phase-center GMD and the respective bundle self radii. Multiply each rate by route length once. Three phases are represented by one balanced phase branch, not an extra factor of three in R, X or B.",
-            "zh": "使用相中心 GMD 和各自分裂自半径计算每相 L、C；各单位长度参数只乘一次线路长度。三相采用一条平衡相支路表示，R、X、B 不额外乘 3。"
+            "en": "Calculate per-phase L and C using phase-center GMD and the bundle GMR or the equivalent bundle radius. Multiply each value per unit length by the line length once. Three phases are represented by one balanced phase branch, not an extra factor of three in R, X or B.",
+            "zh": "使用相中心 GMD 和分裂导线的 GMR 或等效半径计算每相 L、C；各单位长度参数只乘一次线路长度。三相采用一条平衡相支路表示，R、X、B 不额外乘 3。"
           },
           "formula": "L'_\\phi=2\\times10^{-7}\\ln(D_m/D_{sL}),\\quad C'_n=2\\pi\\epsilon/\\ln(D_m/D_{sC})"
         },
@@ -5206,7 +5206,7 @@
             "zh": "串联与并联采用互为倒数的基准"
           },
           "body": {
-            "en": "Use line-to-line kV and total three-phase MVA for <var>Z<sub>B</sub></var> in ohms. Divide series ohms by <var>Z<sub>B</sub></var>; multiply shunt siemens by <var>Z<sub>B</sub></var>. <var>b<sub>pu</sub></var> is the total shunt, split into <var>b<sub>pu</sub></var>/2 at each π end.",
+            "en": "Use line-to-line kV and total three-phase MVA for <var>Z<sub>B</sub></var> in ohms. Divide series ohms by <var>Z<sub>B</sub></var>; multiply shunt siemens by <var>Z<sub>B</sub></var>. <var>b<sub>pu</sub></var> is the total shunt susceptance, split into <var>b<sub>pu</sub></var>/2 at each π end.",
             "zh": "使用线电压 kV 和三相总容量 MVA 得到 Ω 单位的 <var>Z<sub>B</sub></var>。串联欧姆值除以 <var>Z<sub>B</sub></var>，并联西门子值乘 <var>Z<sub>B</sub></var>。<var>b<sub>pu</sub></var> 是总并联电纳，π 型每端为 <var>b<sub>pu</sub></var>/2。"
           },
           "formula": "Z_B=V_{B,LL}^2/S_{B,3\\phi},\\quad z_{pu}=Z_\\phi/Z_B,\\quad b_{pu}=B_{total}Z_B"
@@ -5235,12 +5235,12 @@
         },
         {
           "title": {
-            "en": "Start with the self term of one member",
+            "en": "Start with the self term of one subconductor",
             "zh": "从单根子导线的自项开始"
           },
           "body": {
-            "en": "A member’s magnetic self-distance is its supplied GMR <var>D<sub>s</sub></var>. The relation <var>D<sub>s</sub></var> = <var>re</var><sup>−1/4</sup> applies to a solid round nonmagnetic conductor with uniform current; use supplied GMR for stranded conductors. Electric potential is evaluated at the surface, so its self term is the physical radius r = <var>D<sub>out</sub></var>/2. Neither member input is yet the whole bundle’s self-distance.",
-            "zh": "单根的磁自距离为给定 GMR <var>D<sub>s</sub></var>。<var>D<sub>s</sub></var> = <var>re</var><sup>−1/4</sup> 只适用于电流均匀分布的非磁性实心圆导线；绞线应使用给定 GMR。电势在导线表面取值，因此电自项是实际半径 r = <var>D<sub>out</sub></var>/2。两项输入都还不是整个分裂导线组的自距离。"
+            "en": "The magnetic self term of a subconductor is its supplied GMR <var>D<sub>s</sub></var>. The relation <var>D<sub>s</sub></var> = <var>re</var><sup>−1/4</sup> applies to a solid round nonmagnetic conductor with uniform current; use supplied GMR for stranded conductors. Electric potential is evaluated at the surface, so its self term is the physical radius r = <var>D<sub>out</sub></var>/2. Neither subconductor value yet describes the whole bundle.",
+            "zh": "单根子导线的磁自项为给定 GMR <var>D<sub>s</sub></var>。<var>D<sub>s</sub></var> = <var>re</var><sup>−1/4</sup> 只适用于电流均匀分布的非磁性实心圆导线；绞线应使用给定 GMR。电势在导线表面取值，因此电自项是实际半径 r = <var>D<sub>out</sub></var>/2。两项输入都还不能描述整个分裂导线组。"
           },
           "formula": "\\begin{gathered}s_L=D_s,\\quad s_C=r=\\frac{D_{out}}{2}\\\\D_s=re^{-1/4}\\ \\text{(solid, uniform current)}\\end{gathered}"
         }
@@ -5289,7 +5289,7 @@
         {
           "key": "bundle_spacing_m",
           "label": {
-            "en": "Adjacent member center spacing d",
+            "en": "Spacing of adjacent subconductors d",
             "zh": "相邻子导线中心间距 d"
           },
           "unit": "m",
@@ -5380,7 +5380,7 @@
         {
           "key": "length_km",
           "label": {
-            "en": "Route length",
+            "en": "Line length",
             "zh": "线路长度"
           },
           "unit": "km",
@@ -5482,8 +5482,8 @@
         {
           "key": "bundle_gmr_m",
           "label": {
-            "en": "Magnetic bundle self-distance <var>D<sub>s,L</sub></var>",
-            "zh": "磁分裂自距离 <var>D<sub>s,L</sub></var>"
+            "en": "Bundle GMR for inductance <var>D<sub>s,L</sub></var>",
+            "zh": "分裂导线 GMR（用于电感） <var>D<sub>s,L</sub></var>"
           },
           "unit": "m",
           "digits": 6
@@ -5491,8 +5491,8 @@
         {
           "key": "bundle_radius_m",
           "label": {
-            "en": "Electric bundle self-distance <var>D<sub>s,C</sub></var>",
-            "zh": "电分裂自距离 <var>D<sub>s,C</sub></var>"
+            "en": "Equivalent bundle radius for capacitance <var>D<sub>s,C</sub></var>",
+            "zh": "分裂导线等效半径（用于电容） <var>D<sub>s,C</sub></var>"
           },
           "unit": "m",
           "digits": 6
@@ -5500,7 +5500,7 @@
         {
           "key": "resistance_ohm",
           "label": {
-            "en": "One-circuit phase resistance",
+            "en": "Per-phase resistance of one circuit",
             "zh": "单回路每相电阻"
           },
           "unit": "Ω",
@@ -5509,7 +5509,7 @@
         {
           "key": "reactance_ohm",
           "label": {
-            "en": "One-circuit phase reactance",
+            "en": "Per-phase reactance of one circuit",
             "zh": "单回路每相电抗"
           },
           "unit": "Ω",
@@ -5518,8 +5518,8 @@
         {
           "key": "capacitance_nf_km",
           "label": {
-            "en": "One-circuit phase capacitance rate",
-            "zh": "单回路每相电容率"
+            "en": "Per-phase capacitance per unit length of one circuit",
+            "zh": "单回路每相单位长度电容"
           },
           "unit": "nF/km",
           "digits": 4
@@ -5527,7 +5527,7 @@
         {
           "key": "susceptance_ms",
           "label": {
-            "en": "One-circuit total phase shunt",
+            "en": "Per-phase shunt susceptance of one circuit",
             "zh": "单回路每相总并联电纳"
           },
           "unit": "mS",
@@ -5536,8 +5536,8 @@
         {
           "key": "capacitive_mvar",
           "label": {
-            "en": "One-circuit three-phase capacitive supply",
-            "zh": "单回路三相容性无功供给"
+            "en": "Three-phase charging reactive power of one circuit",
+            "zh": "单回路三相充电无功功率"
           },
           "unit": "Mvar",
           "digits": 4
@@ -5572,7 +5572,7 @@
         {
           "key": "equivalent_b_pu",
           "label": {
-            "en": "Equivalent branch total shunt",
+            "en": "Equivalent branch total shunt susceptance",
             "zh": "等效支路总并联电纳"
           },
           "unit": "pu",
@@ -5606,13 +5606,13 @@
             "zh": "分裂导线"
           },
           "value": {
-            "en": "Two members per phase, d = 0.4572 m",
+            "en": "Two subconductors per phase, d = 0.4572 m",
             "zh": "每相两根子导线，d = 0.4572 m"
           }
         },
         {
           "label": {
-            "en": "Member geometry",
+            "en": "Subconductor geometry",
             "zh": "子导线几何参数"
           },
           "value": {
@@ -5622,7 +5622,7 @@
         },
         {
           "label": {
-            "en": "Member AC resistance at 25 °C",
+            "en": "Subconductor AC resistance at 25 °C",
             "zh": "25 °C 子导线交流电阻"
           },
           "value": {
@@ -5643,12 +5643,12 @@
       ],
       "worked": [
         {
-          "en": "Use the revised slide data in SI: phase spacings 9.7536, 9.7536 and 19.5072 m; d = 0.4572 m; member <var>D<sub>s</sub></var> = 0.01792224 m; r = 44.7548/2 mm = 0.0223774 m. Member AC resistance rate is 0.0344488189 Ω/km.",
+          "en": "Use the revised slide data in SI: phase spacings 9.7536, 9.7536 and 19.5072 m; d = 0.4572 m; subconductor <var>D<sub>s</sub></var> = 0.01792224 m; r = 44.7548/2 mm = 0.0223774 m. Subconductor AC resistance is 0.0344488189 Ω/km.",
           "zh": "采用新版课件的 SI 数据：相间距为 9.7536、9.7536、19.5072 m，d = 0.4572 m，单根 <var>D<sub>s</sub></var> = 0.01792224 m，r = 44.7548/2 mm = 0.0223774 m。子导线单位长度 AC 电阻为 0.0344488189 Ω/km。"
         },
         {
-          "en": "Prepare the geometry: <var>D<sub>m</sub></var> = (9.7536<sup>2</sup> × 19.5072)<sup>1/3</sup> ≈ 12.2888 m; <var>D<sub>s,L</sub></var> = √(0.01792224 × 0.4572) ≈ 0.0905210 m; <var>D<sub>s,C</sub></var> = √(0.0223774 × 0.4572) ≈ 0.101148 m. Use the same <var>D<sub>m</sub></var> for L and C, but different self-distances.",
-          "zh": "先确定几何量：<var>D<sub>m</sub></var> = (9.7536<sup>2</sup> × 19.5072)<sup>1/3</sup> ≈ 12.2888 m；<var>D<sub>s,L</sub></var> = √(0.01792224 × 0.4572) ≈ 0.0905210 m；<var>D<sub>s,C</sub></var> = √(0.0223774 × 0.4572) ≈ 0.101148 m。L、C 共用 <var>D<sub>m</sub></var>，但采用不同的自距离。"
+          "en": "Prepare the geometry: <var>D<sub>m</sub></var> = (9.7536<sup>2</sup> × 19.5072)<sup>1/3</sup> ≈ 12.2888 m; <var>D<sub>s,L</sub></var> = √(0.01792224 × 0.4572) ≈ 0.0905210 m; <var>D<sub>s,C</sub></var> = √(0.0223774 × 0.4572) ≈ 0.101148 m. Use the same <var>D<sub>m</sub></var> for L and C, but the bundle GMR for L and the equivalent bundle radius for C.",
+          "zh": "先确定几何量：<var>D<sub>m</sub></var> = (9.7536<sup>2</sup> × 19.5072)<sup>1/3</sup> ≈ 12.2888 m；<var>D<sub>s,L</sub></var> = √(0.01792224 × 0.4572) ≈ 0.0905210 m；<var>D<sub>s,C</sub></var> = √(0.0223774 × 0.4572) ≈ 0.101148 m。L、C 共用 <var>D<sub>m</sub></var>，但电感用分裂导线的 GMR，电容用等效半径。"
         },
         {
           "en": "<var>R′<sub>phase</sub></var> = 0.01722441 Ω/km; <var>L′<sub>phase</sub></var> = 0.98217182 mH/km; <var>X′<sub>phase</sub></var> = 0.37027005 Ω/km. The 80-mile circuit has R = 2.2176 Ω and X ≈ 47.67135 Ω per phase.",
@@ -5671,12 +5671,12 @@
         {
           "key": "resistance_ohm",
           "label": {
-            "en": "One-circuit phase resistance",
+            "en": "Per-phase resistance of one circuit",
             "zh": "单回路每相电阻"
           },
           "unit": "Ω",
           "hint": {
-            "en": "Divide the member rate by 2, then multiply by 128.74752 km.",
+            "en": "Divide the subconductor resistance per kilometer by 2, then multiply by 128.74752 km.",
             "zh": "子导线单位长度电阻除以 2，再乘 128.74752 km。"
           },
           "tolerance": 0.001
@@ -5684,12 +5684,12 @@
         {
           "key": "reactance_pu",
           "label": {
-            "en": "One-circuit reactance on the baseline",
+            "en": "Series reactance of one circuit on the system base",
             "zh": "原基准上的单回路电抗"
           },
           "unit": "pu",
           "hint": {
-            "en": "Divide the route phase reactance by 2500 Ω.",
+            "en": "Divide the per-phase series reactance by 2500 Ω.",
             "zh": "线路每相电抗除以 2500 Ω。"
           },
           "tolerance": 0.0001
@@ -5697,7 +5697,7 @@
         {
           "key": "susceptance_pu",
           "label": {
-            "en": "One-circuit total shunt on the baseline",
+            "en": "Total shunt susceptance of one circuit on the system base",
             "zh": "原基准上的单回路总并联电纳"
           },
           "unit": "pu",
@@ -5717,7 +5717,7 @@
           {
             "value": "0",
             "label": {
-              "en": "Two circuits, so divide route impedance again by two",
+              "en": "Two circuits, so divide line impedance again by two",
               "zh": "两条回路，应将线路阻抗再除以 2"
             }
           },
@@ -5747,17 +5747,17 @@
             "zh": "正确：第二条物理回路是另一条完整三相支路。"
           },
           {
-            "en": "A complete three-phase circuit can contain multiple members in each phase.",
+            "en": "A complete three-phase circuit can contain multiple subconductors in each phase.",
             "zh": "一条完整三相回路的每相可以包含多根子导线。"
           }
         ]
       },
       "challenge": {
-        "en": "Compare 1–4 members while keeping phase positions fixed: which self-distances change and why does <var>D<sub>m</sub></var> stay fixed? Then change a phase-position spacing and compare the L/C response. Finally select two physical circuits and change <var>S<sub>base</sub></var>, distinguishing parallel equivalencing from a base change.",
-        "zh": "保持相束位置不变，比较 1–4 根子导线：哪些自距离改变，为什么 <var>D<sub>m</sub></var> 不变？再改变一个相位置间距，比较 L、C 的响应。最后选择两条物理回路并改变 <var>S<sub>base</sub></var>，区分并联等效与基准变化。"
+        "en": "Compare 1–4 subconductors while keeping phase positions fixed: how do the bundle GMR and the equivalent bundle radius change, and why does <var>D<sub>m</sub></var> stay fixed? Then change a phase-position spacing and compare the L/C response. Finally select two physical circuits and change <var>S<sub>base</sub></var>, distinguishing parallel equivalencing from a base change.",
+        "zh": "保持相束位置不变，比较 1–4 根子导线：分裂导线的 GMR 和等效半径如何改变，为什么 <var>D<sub>m</sub></var> 不变？再改变一个相位置间距，比较 L、C 的响应。最后选择两条物理回路并改变 <var>S<sub>base</sub></var>，区分并联等效与基准变化。"
       },
       "limits": {
-        "en": "Symmetric identical bundles with equal member sharing; complete transposition, balanced operation and phase-center mutual-distance approximation. Air dielectric, no earth/shield wires, corona or inter-circuit mutual coupling. Resistance is supplied AC data at 25 °C. Charging uses uniform voltage. Parameters do not determine a thermal MVA rating.",
+        "en": "Symmetric identical bundles with equal current and charge sharing; complete transposition, balanced operation and phase-center mutual-distance approximation. Air dielectric, no earth/shield wires, corona or inter-circuit mutual coupling. Resistance is supplied AC data at 25 °C. Charging uses uniform voltage. Parameters do not determine a thermal MVA rating.",
         "zh": "对称相同分裂导线且子导线均分电流、电荷；完整换位、平衡运行、相中心互距近似。空气介质，忽略大地、地线、电晕和回路间互耦。电阻采用 25 °C 给定 AC 数据。充电采用全线等电压。参数本身不能确定热稳定 MVA 额定值。"
       },
       "code_key": "bundle_count",
@@ -5818,7 +5818,7 @@
             "zh": "1. 同一母线共享电压"
           },
           "body": {
-            "en": "A one-line retains the physical bus and branch connections of a balanced three-phase network. A bus has one complex RMS voltage. Generator power supplied to a bus and load power withdrawn from it are separately defined; neither is a branch parameter.",
+            "en": "A one-line diagram retains the physical bus and branch connections of a balanced three-phase network. A bus has one complex RMS voltage. Generator power supplied to a bus and load power withdrawn from it are separately defined; neither is a branch parameter.",
             "zh": "单线图保留平衡三相网络的母线和支路连接。每条母线有一个复数 RMS 电压。发电机向母线提供的功率与负荷从母线取走的功率分别定义；它们都不是支路参数。"
           },
           "formula": "V_i=|V_i|e^{j\\theta_i}"
@@ -5840,7 +5840,7 @@
             "zh": "3. 两端电流均以进入支路为正"
           },
           "body": {
-            "en": "For a unity-tap nominal pi line, add each end charging current to its series current. Without charging, the currents at the two ends are negatives. With charging, they generally are not. The L32 three-bus exercise uses the series-only form.",
+            "en": "For a unity-tap nominal pi line, add each end charging current to its series current. Without charging, the currents at the two ends are negatives. With charging, they generally are not. The L32 three-bus exercise uses the series-impedance form.",
             "zh": "对分接为 1 的标称 π 线路，将本端充电电流加入串联电流。没有充电时，两端电流互为相反数；有充电时一般不再成立。L32 三母线练习使用纯串联形式。"
           },
           "formula": "\\begin{gathered}I_{ik}=y_{ik}(V_i-V_k)+j\\frac{b_c}{2}V_i\\\\I_{ki}=y_{ik}(V_k-V_i)+j\\frac{b_c}{2}V_k\\end{gathered}"
@@ -5851,7 +5851,7 @@
             "zh": "4. 端口功率与支路吸收"
           },
           "body": {
-            "en": "Use the voltage at the same terminal and conjugate its current. For transfer i to k, sent power is <var>S<sub>ik</sub></var> and delivered power is −<var>S<sub>ki</sub></var>. Their real parts sum to the resistive loss. Net reactive absorption can be negative when line charging supplies more than the series reactance absorbs.",
+            "en": "Use the voltage at the same terminal and conjugate its current. For transfer i to k, sent power is <var>S<sub>ik</sub></var> and delivered power is −<var>S<sub>ki</sub></var>. Their real parts sum to the resistive loss. Net reactive power absorption can be negative when line charging supplies more than the series reactance absorbs.",
             "zh": "使用同一端口的电压，并对该端电流取共轭。对 i→k 的传输，送出功率是 <var>S<sub>ik</sub></var>，交付功率是 −<var>S<sub>ki</sub></var>。两端有功之和为电阻损耗；若充电提供的无功超过串联电抗吸收，无功净吸收可以为负。"
           },
           "formula": "\\begin{gathered}S_{ik}=V_iI_{ik}^{*},\\quad S_{ki}=V_kI_{ki}^{*}\\\\P_{\\rm loss}=\\Re(S_{ik}+S_{ki})\\end{gathered}"
@@ -6051,7 +6051,7 @@
         {
           "key": "real_loss_mw",
           "label": {
-            "en": "Total branch real loss",
+            "en": "Total branch real power loss",
             "zh": "支路总有功损耗"
           },
           "unit": "MW",
@@ -6060,7 +6060,7 @@
         {
           "key": "reactive_absorption_mvar",
           "label": {
-            "en": "Network reactive absorption",
+            "en": "Network reactive power absorption",
             "zh": "网络无功净吸收"
           },
           "unit": "Mvar",
@@ -6085,7 +6085,7 @@
           "zh": "<var>S<sub>3</sub></var>(V) = −0.318857143 − j0.220698413 pu，因此 <var>ΔP<sub>3</sub></var> = −0.581142857、<var>ΔQ<sub>3</sub></var> = −0.079301587 pu。这组试探电压尚未满足 90 MW 负荷。"
         },
         {
-          "en": "The total branch real loss is 0.646978302 MW. Sum all bus P injections and compare with that loss, without requiring each bus to match its specified device power.",
+          "en": "The total branch real power loss is 0.646978302 MW. Sum all bus P injections and compare with that loss, without requiring each bus to match its specified device power.",
           "zh": "支路总有功损耗为 0.646978302 MW。将各母线 P 注入相加，与该损耗比较；这与逐母线满足指定设备功率是两种不同的核查。"
         }
       ],
@@ -6132,8 +6132,8 @@
         },
         {
           "label": {
-            "en": "Bus 3 load target",
-            "zh": "母线 3 负荷目标"
+            "en": "Bus 3 specified load",
+            "zh": "母线 3 指定负荷"
           },
           "value": {
             "en": "90 MW and 30 Mvar. The trial voltages do not satisfy this load.",
@@ -6348,7 +6348,7 @@
           },
           "body": {
             "en": "For t = τ exp(j<var>θ<sub>t</sub></var>) on the from side, the internal voltage is <var>V<sub>i</sub></var>/t and the external current is the internal current divided by <var>t</var><sup>∗</sup>. The mutual entries generally differ for phase shifting. The internal point adds no network bus. Ordinary reciprocal series networks are complex symmetric, not generally Hermitian.",
-            "zh": "当首端分接 t = τ exp(j<var>θ<sub>t</sub></var>) 时，内部电压为 <var>V<sub>i</sub></var>/t，外部电流为内部电流除以 <var>t</var><sup>∗</sup>。有移相时，两个互元素一般不相同。内部点不增加网络母线。普通互易串联网络是复对称矩阵，一般不是 Hermitian 矩阵。"
+            "zh": "当送端分接 t = τ exp(j<var>θ<sub>t</sub></var>) 时，内部电压为 <var>V<sub>i</sub></var>/t，外部电流为内部电流除以 <var>t</var><sup>∗</sup>。有移相时，两个互元素一般不相同。内部点不增加网络母线。普通互易串联网络是复对称矩阵，一般不是 Hermitian 矩阵。"
           },
           "formula": "\\begin{gathered}Y_{ii}^{(ik)}=y/|t|^2,\\quad Y_{kk}^{(ik)}=y\\\\Y_{ik}^{(ik)}=-y/t^{*},\\quad Y_{ki}^{(ik)}=-y/t\\end{gathered}"
         },
@@ -6691,8 +6691,8 @@
         },
         {
           "label": {
-            "en": "Bus 3 load target",
-            "zh": "母线 3 负荷目标"
+            "en": "Bus 3 specified load",
+            "zh": "母线 3 指定负荷"
           },
           "value": {
             "en": "90 MW and 30 Mvar. The trial voltages do not satisfy this load.",
@@ -6916,7 +6916,7 @@
         },
         {
           "title": {
-            "en": "7. Zero real loss does not mean zero reactive absorption",
+            "en": "7. Zero real power loss does not mean zero reactive power absorption",
             "zh": "7. 无有功损耗不等于无无功吸收"
           },
           "body": {
@@ -6956,7 +6956,7 @@
         {
           "key": "pg2_mw",
           "label": {
-            "en": "PV bus 2 real generation",
+            "en": "PV bus 2 real power generation",
             "zh": "PV 母线 2 发电有功"
           },
           "min": 0,
@@ -6969,8 +6969,8 @@
         {
           "key": "v1_mag",
           "label": {
-            "en": "Slack bus 1 voltage target",
-            "zh": "Slack 母线 1 电压目标"
+            "en": "Slack bus 1 voltage setpoint",
+            "zh": "Slack 母线 1 电压设定值"
           },
           "min": 0.97,
           "max": 1.08,
@@ -6982,8 +6982,8 @@
         {
           "key": "v2_mag",
           "label": {
-            "en": "PV bus 2 voltage target",
-            "zh": "PV 母线 2 电压目标"
+            "en": "PV bus 2 voltage setpoint",
+            "zh": "PV 母线 2 电压设定值"
           },
           "min": 0.97,
           "max": 1.08,
@@ -7089,7 +7089,7 @@
         {
           "key": "pg1_mw",
           "label": {
-            "en": "Slack real generation",
+            "en": "Slack bus real power generation",
             "zh": "Slack 发电有功"
           },
           "unit": "MW",
@@ -7098,7 +7098,7 @@
         {
           "key": "qg1_mvar",
           "label": {
-            "en": "Slack reactive generation",
+            "en": "Slack bus reactive power generation",
             "zh": "Slack 发电无功"
           },
           "unit": "Mvar",
@@ -7107,7 +7107,7 @@
         {
           "key": "qg2_mvar",
           "label": {
-            "en": "PV reactive generation (+ supply)",
+            "en": "PV bus reactive power generation (+ supplied)",
             "zh": "PV 发电无功（正值为供给）"
           },
           "unit": "Mvar",
@@ -7116,7 +7116,7 @@
         {
           "key": "real_loss_mw",
           "label": {
-            "en": "Full network real loss",
+            "en": "Total network real power loss",
             "zh": "全网有功损耗"
           },
           "unit": "MW",
@@ -7125,7 +7125,7 @@
         {
           "key": "max_mismatch_pu",
           "label": {
-            "en": "Largest selected power mismatch",
+            "en": "Largest power mismatch",
             "zh": "选定功率方程的最大不平衡量"
           },
           "unit": "pu",
@@ -7250,11 +7250,11 @@
           "zh": "复算得到 <var>V<sub>2</sub></var> = 1.01000∠0.31081324°、<var>V<sub>3</sub></var> = 0.96441375∠−3.65230906°，与课件的舍入值一致。"
         },
         {
-          "en": "<var>P<sub>1</sub></var> = 37.88547754 MW, <var>Q<sub>1</sub></var> = 54.88714872 Mvar, and <var>Q<sub>2</sub></var> = −16.16487306 Mvar. Negative <var>Q<sub>2</sub></var> is reactive absorption at the regulated generator.",
+          "en": "<var>P<sub>1</sub></var> = 37.88547754 MW, <var>Q<sub>1</sub></var> = 54.88714872 Mvar, and <var>Q<sub>2</sub></var> = −16.16487306 Mvar. Negative <var>Q<sub>2</sub></var> is reactive power absorption at the regulated generator.",
           "zh": "<var>P<sub>1</sub></var> = 37.88547754 MW、<var>Q<sub>1</sub></var> = 54.88714872 Mvar、<var>Q<sub>2</sub></var> = −16.16487306 Mvar。<var>Q<sub>2</sub></var> 为负表示受控发电机吸收无功。"
         },
         {
-          "en": "Total real loss is 37.88547754+55−90 = 2.88547754 MW. Check the same result by summing branch R|I|<sup>2</sup>.",
+          "en": "Total real power loss is 37.88547754+55−90 = 2.88547754 MW. Check the same result by summing branch R|I|<sup>2</sup>.",
           "zh": "总有功损耗为 37.88547754+55−90 = 2.88547754 MW；再将各支路 R|I|<sup>2</sup> 相加独立核对。"
         },
         {
@@ -7300,7 +7300,7 @@
         {
           "key": "qg2_mvar",
           "label": {
-            "en": "PV <var>Q<sub>2</sub></var> (+ supply)",
+            "en": "PV bus <var>Q<sub>2</sub></var> (+ supplied)",
             "zh": "PV <var>Q<sub>2</sub></var>（正值为供给）"
           },
           "unit": "Mvar",
@@ -7313,7 +7313,7 @@
         {
           "key": "real_loss_mw",
           "label": {
-            "en": "Total real network loss",
+            "en": "Total network real power loss",
             "zh": "全网有功损耗"
           },
           "unit": "MW",
@@ -7359,8 +7359,8 @@
             "zh": "电压调节不预先固定 Q 的正负；机组能力限值需要额外模型。"
           },
           {
-            "en": "Correct. This experiment keeps the PV voltage target and calculates Q without a capability-limit switch.",
-            "zh": "正确。本实验保持 PV 电压目标并计算 Q，不包含能力限值触发的母线类型切换。"
+            "en": "Correct. This experiment keeps the PV voltage setpoint and calculates Q without a capability-limit switch.",
+            "zh": "正确。本实验保持 PV 电压设定值并计算 Q，不包含能力限值触发的母线类型切换。"
           },
           {
             "en": "Every bus obeys both P and Q relations; selecting voltage equations does not remove the Q identity.",
@@ -7369,8 +7369,8 @@
         ]
       },
       "challenge": {
-        "en": "Change the load, generator schedule or voltage targets and explain the solved bus 3 voltage, slack P and PV Q. Then expand the independent lossless-line controls: compare delta = 0° and 20°, and test the power-angle maximum. These two-terminal controls do not change the three-bus solution.",
-        "zh": "改变负荷、发电计划或电压目标，解释母线 3 的求解电压、Slack P 和 PV Q。随后展开独立无损线路控件，比较 delta = 0°、20°，并检查功角最大值。该两端线路的控件不改变三母线潮流解。"
+        "en": "Change the load, generator schedule or voltage setpoints and explain the solved bus 3 voltage, slack P and PV Q. Then expand the independent lossless-line controls: compare delta = 0° and 20°, and test the power-angle maximum. These two-terminal controls do not change the three-bus solution.",
+        "zh": "改变负荷、发电计划或电压设定值，解释母线 3 的求解电压、Slack P 和 PV Q。随后展开独立无损线路控件，比较 delta = 0°、20°，并检查功角最大值。该两端线路的控件不改变三母线潮流解。"
       },
       "limits": {
         "en": "Balanced positive-sequence steady state on 100 MVA; fixed three-bus topology, series impedances, unity taps, no charging or shunts. The numerical helper seeks the high-voltage solution from a flat start; it does not enumerate all roots or impose generator Q, thermal or contingency limits. A nonconverged case is not displayed as a solved point. The separate lossless line uses its own stated inputs; its algebraic maximum is not a secure transfer limit.",
@@ -7397,12 +7397,12 @@
       "id": "power-flow-gs",
       "number": 16,
       "title": {
-        "en": "Gauss–Seidel: one sweep at a time",
-        "zh": "高斯—赛德尔：逐轮观察电压更新"
+        "en": "Gauss–Seidel: one iteration at a time",
+        "zh": "高斯—赛德尔：逐次观察迭代更新"
       },
       "summary": {
-        "en": "Trace PQ and PV updates, distinguish intermediate estimates from completed-sweep mismatch, and test generator Q limits.",
-        "zh": "追踪 PQ、PV 更新，区分中间估计与整轮不平衡量，并检验发电机 Q 限值。"
+        "en": "Trace PQ and PV updates, distinguish intermediate estimates from the mismatch after a complete iteration, and test generator Q limits.",
+        "zh": "追踪 PQ、PV 更新，区分中间估计与完整迭代后的不平衡量，并检验发电机 Q 限值。"
       },
       "sources": [
         "L35"
@@ -7426,8 +7426,8 @@
           "zh": "区分 PV 无功估计、临时相角与幅值投影。"
         },
         {
-          "en": "Apply the completed-sweep power test and explain PV-to-PQ switching.",
-          "zh": "使用整轮功率判据，并解释 PV 转 PQ。"
+          "en": "Apply the power mismatch test after each complete iteration and explain PV-to-PQ switching.",
+          "zh": "使用完整迭代后的功率判据，并解释 PV 转 PQ。"
         }
       ],
       "concepts": [
@@ -7444,7 +7444,7 @@
         },
         {
           "title": {
-            "en": "2. A sweep uses the newest stored neighbors",
+            "en": "2. An iteration uses the newest neighbor voltages",
             "zh": "2. 每次访问使用最新存储的邻居电压"
           },
           "body": {
@@ -7460,7 +7460,7 @@
           },
           "body": {
             "en": "Calculate <var>Q<sub>est</sub></var> using the old voltage at this bus and its newest neighbors, including <var>Y<sub>ii</sub></var><var>V<sub>i</sub></var>. This is a mixed-time intermediate estimate. With local reactive load, check generator capability using <var>Q<sub>G,est</sub></var> = <var>Q<sub>net,est</sub></var>+<var>Q<sub>L</sub></var>; this source example has no local load at bus 2.",
-            "zh": "用本母线旧电压和邻居最新电压计算 <var>Q<sub>est</sub></var>，保留 <var>Y<sub>ii</sub></var><var>V<sub>i</sub></var>。它是轮内的混合时刻估计。存在本地无功负荷时，应使用 <var>Q<sub>G,est</sub></var> = <var>Q<sub>net,est</sub></var>+<var>Q<sub>L</sub></var> 检查发电机能力；本课件母线 2 无本地负荷。"
+            "zh": "用本母线旧电压和邻居最新电压计算 <var>Q<sub>est</sub></var>，保留 <var>Y<sub>ii</sub></var><var>V<sub>i</sub></var>。它是一次迭代内的混合时刻估计。存在本地无功负荷时，应使用 <var>Q<sub>G,est</sub></var> = <var>Q<sub>net,est</sub></var>+<var>Q<sub>L</sub></var> 检查发电机能力；本课件母线 2 无本地负荷。"
           },
           "formula": "Q_i^{\\rm est}=\\operatorname{Im}\\!\\left\\{V_i^{(r)}\\left(Y_{ii}V_i^{(r)}+\\sum_{k\\ne i}Y_{ik}\\widehat V_k\\right)^*\\right\\}"
         },
@@ -7478,17 +7478,17 @@
         {
           "title": {
             "en": "5. Test powers from one completed vector",
-            "zh": "5. 用同一个整轮电压向量检验功率"
+            "zh": "5. 用完整迭代后的同一个电压向量检验功率"
           },
           "body": {
-            "en": "Recompute every bus power after all visits. While bus 2 is PV, test <var>ΔP<sub>2</sub></var>, <var>ΔP<sub>3</sub></var> and <var>ΔQ<sub>3</sub></var>, not slack P/Q or PV Q. A small voltage change alone is not the course stopping test. The run accepts only when the infinity norm is within ε and the active voltage/capability constraints hold; otherwise report the iteration cap.",
+            "en": "Recompute every bus power after all visits. While bus 2 is PV, test <var>ΔP<sub>2</sub></var>, <var>ΔP<sub>3</sub></var> and <var>ΔQ<sub>3</sub></var>, not slack P/Q or PV Q. A small voltage change alone is not the course stopping test. The run accepts only when the infinity norm is within ε and the active voltage/capability constraints hold; otherwise report that the maximum number of iterations was reached.",
             "zh": "完成全部访问后，重新计算每条母线功率。母线 2 为 PV 时，检验 <var>ΔP<sub>2</sub></var>、<var>ΔP<sub>3</sub></var>、<var>ΔQ<sub>3</sub></var>，不检验 Slack P/Q 或 PV Q。电压变化小不等于通过本课的停止判据。只有无穷范数不超过 ε 且当前电压和能力约束满足时才接受，否则报告迭代上限。"
           },
           "formula": "\\Delta^{(r)}=(\\Delta P_2,\\Delta P_3,\\Delta Q_3)^T,\\qquad\\|\\Delta^{(r)}\\|_\\infty\\le\\varepsilon"
         },
         {
           "title": {
-            "en": "6. A reactive limit releases voltage magnitude",
+            "en": "6. At a reactive power limit, the PV bus becomes a PQ bus",
             "zh": "6. 无功限值会释放电压幅值约束"
           },
           "body": {
@@ -7499,12 +7499,12 @@
         },
         {
           "title": {
-            "en": "7. Compare the first sweep with the accepted state",
-            "zh": "7. 比较首轮与最终接受状态"
+            "en": "7. Compare the first iteration with the accepted state",
+            "zh": "7. 比较第一次迭代与最终接受状态"
           },
           "body": {
-            "en": "The flat start is [1.03,1.01,1]. Initially the maximum mismatch is 0.834920635 pu. The first complete sweep gives 0.080047480 pu, so it is not solved. With source Q bounds [−25,50] Mvar, sweep 11 is the first state below 10<sup>−8</sup> pu and reproduces L34. <var>Q<sub>2</sub></var> remains negative but within capability.",
-            "zh": "平坦启动为 [1.03,1.01,1]，初始最大不平衡量为 0.834920635 pu。首个完整迭代后为 0.080047480 pu，仍未求解完成。采用课件 Q 限值 [−25,50] Mvar 时，第 11 轮首次低于 10<sup>−8</sup> pu 并复现 L34。<var>Q<sub>2</sub></var> 为负，但仍在能力范围内。"
+            "en": "The flat start is [1.03,1.01,1]. Initially the maximum mismatch is 0.834920635 pu. The first complete iteration gives 0.080047480 pu, so it is not solved. With source Q bounds [−25,50] Mvar, iteration 11 is the first state below 10<sup>−8</sup> pu and reproduces L34. <var>Q<sub>2</sub></var> remains negative but within capability.",
+            "zh": "平坦启动为 [1.03,1.01,1]，初始最大不平衡量为 0.834920635 pu。首个完整迭代后为 0.080047480 pu，仍未求解完成。采用课件 Q 限值 [−25,50] Mvar 时，第 11 次迭代首次低于 10<sup>−8</sup> pu 并复现 L34。<var>Q<sub>2</sub></var> 为负，但仍在能力范围内。"
           },
           "formula": "\\|\\Delta^{(10)}\\|_\\infty\\approx1.50701\\times10^{-8},\\quad\\|\\Delta^{(11)}\\|_\\infty\\approx3.65317\\times10^{-9}"
         }
@@ -7513,13 +7513,13 @@
         {
           "key": "sweep",
           "label": {
-            "en": "Inspect completed sweep",
-            "zh": "查看已完成轮次"
+            "en": "Displayed iteration",
+            "zh": "显示的迭代次数"
           },
           "min": 0,
           "max": 20,
           "step": 1,
-          "unit": "round",
+          "unit": "",
           "advanced": false,
           "type": "range"
         },
@@ -7591,8 +7591,8 @@
         {
           "key": "v2_mag",
           "label": {
-            "en": "Bus 2 voltage target",
-            "zh": "母线 2 电压目标"
+            "en": "Bus 2 voltage setpoint",
+            "zh": "母线 2 电压设定值"
           },
           "min": 0.98,
           "max": 1.05,
@@ -7643,20 +7643,20 @@
         {
           "key": "max_sweeps",
           "label": {
-            "en": "Iteration cap",
+            "en": "Maximum number of iterations",
             "zh": "迭代上限"
           },
           "min": 1,
           "max": 100,
           "step": 1,
-          "unit": "round",
+          "unit": "",
           "advanced": true,
           "type": "range"
         },
         {
           "key": "order",
           "label": {
-            "en": "Bus visit order",
+            "en": "Bus update order",
             "zh": "母线访问顺序"
           },
           "type": "select",
@@ -7710,8 +7710,8 @@
         {
           "key": "selected_sweep",
           "label": {
-            "en": "Displayed completed sweep",
-            "zh": "当前显示的完成轮次"
+            "en": "Displayed iteration",
+            "zh": "当前显示的迭代次数"
           },
           "unit": "",
           "digits": 0
@@ -7746,7 +7746,7 @@
         {
           "key": "visit_q2_mvar",
           "label": {
-            "en": "<var>Q<sub>2</sub></var> estimate at visit",
+            "en": "<var>Q<sub>2</sub></var> estimate at the bus 2 update",
             "zh": "访问时 <var>Q<sub>2</sub></var> 估计"
           },
           "unit": "Mvar",
@@ -7755,8 +7755,8 @@
         {
           "key": "qg2_mvar",
           "label": {
-            "en": "<var>Q<sub>2</sub></var> after complete sweep",
-            "zh": "整轮后 <var>Q<sub>2</sub></var>"
+            "en": "<var>Q<sub>2</sub></var> after the iteration",
+            "zh": "迭代后 <var>Q<sub>2</sub></var>"
           },
           "unit": "Mvar",
           "digits": 6
@@ -7764,8 +7764,8 @@
         {
           "key": "run_sweeps",
           "label": {
-            "en": "Run completed sweeps",
-            "zh": "本次运行完成轮数"
+            "en": "Iterations completed",
+            "zh": "本次运行完成的迭代次数"
           },
           "unit": "",
           "digits": 0
@@ -7847,8 +7847,8 @@
             "zh": "初值与更新顺序"
           },
           "value": {
-            "en": "[1.03, 1.01, 1] pu. Visit bus 3 then bus 2, without relaxation. Compare the first sweep with the full run.",
-            "zh": "[1.03, 1.01, 1] pu。先更新母线 3，再更新母线 2，不加松弛。比较首轮和完整迭代结果。"
+            "en": "[1.03, 1.01, 1] pu. Visit bus 3 then bus 2, without relaxation. Compare the first iteration with the full run.",
+            "zh": "[1.03, 1.01, 1] pu。先更新母线 3，再更新母线 2，不加松弛。比较第一次迭代和完整运行的结果。"
           }
         },
         {
@@ -7857,8 +7857,8 @@
             "zh": "限值与停止条件"
           },
           "value": {
-            "en": "−25 ≤ <var>Q<sub>G,2</sub></var> ≤ 50 Mvar, ε = 10<sup>−8</sup>, up to 100 sweeps",
-            "zh": "−25 ≤ <var>Q<sub>G,2</sub></var> ≤ 50 Mvar，ε = 10<sup>−8</sup>，最多 100 轮"
+            "en": "−25 ≤ <var>Q<sub>G,2</sub></var> ≤ 50 Mvar, ε = 10<sup>−8</sup>, up to 100 iterations",
+            "zh": "−25 ≤ <var>Q<sub>G,2</sub></var> ≤ 50 Mvar，ε = 10<sup>−8</sup>，最多 100 次迭代"
           }
         }
       ],
@@ -7876,12 +7876,12 @@
           "zh": "临时 <var>V<sub>2</sub></var> = 1.011364010 + j0.004398320；投影后 <var>V<sub>2</sub></var> = 1.009990449 + j0.004392346 pu，幅值精确为 1.01。"
         },
         {
-          "en": "After the complete sweep, mismatches are [+0.008681607,+0.019085452,−0.080047480] pu. End-of-sweep <var>Q<sub>2</sub></var> = −20.5197242 Mvar differs from the visit estimate.",
-          "zh": "整轮结束后不平衡量为 [+0.008681607,+0.019085452,−0.080047480] pu；此时 <var>Q<sub>2</sub></var> = −20.5197242 Mvar，与访问时估计不同。"
+          "en": "After the complete iteration, the mismatches are [+0.008681607,+0.019085452,−0.080047480] pu. End-of-iteration <var>Q<sub>2</sub></var> = −20.5197242 Mvar differs from the visit estimate.",
+          "zh": "完整迭代后不平衡量为 [+0.008681607,+0.019085452,−0.080047480] pu；此时 <var>Q<sub>2</sub></var> = −20.5197242 Mvar，与访问时估计不同。"
         },
         {
-          "en": "Sweep 10 still exceeds ε; sweep 11 passes. Final <var>V<sub>3</sub></var> ≈ 0.964414∠−3.652309°, <var>P<sub>1</sub></var> ≈ 37.88548 MW, <var>Q<sub>1</sub></var> ≈ 54.88715 Mvar and <var>Q<sub>2</sub></var> ≈ −16.16487 Mvar.",
-          "zh": "第 10 轮仍超出 ε，第 11 轮通过。最终 <var>V<sub>3</sub></var> ≈ 0.964414∠−3.652309°，<var>P<sub>1</sub></var> ≈ 37.88548 MW、<var>Q<sub>1</sub></var> ≈ 54.88715 Mvar、<var>Q<sub>2</sub></var> ≈ −16.16487 Mvar。"
+          "en": "Iteration 10 still exceeds ε; iteration 11 passes. Final <var>V<sub>3</sub></var> ≈ 0.964414∠−3.652309°, <var>P<sub>1</sub></var> ≈ 37.88548 MW, <var>Q<sub>1</sub></var> ≈ 54.88715 Mvar and <var>Q<sub>2</sub></var> ≈ −16.16487 Mvar.",
+          "zh": "第 10 次迭代仍超出 ε，第 11 次迭代通过。最终 <var>V<sub>3</sub></var> ≈ 0.964414∠−3.652309°，<var>P<sub>1</sub></var> ≈ 37.88548 MW、<var>Q<sub>1</sub></var> ≈ 54.88715 Mvar、<var>Q<sub>2</sub></var> ≈ −16.16487 Mvar。"
         },
         {
           "en": "Set <var>Q<sub>min</sub></var> = 0 Mvar: the first negative reactive estimate triggers PQ-min. Its Q becomes specified at zero and |<var>V<sub>2</sub></var>| is allowed to depart from 1.01. Do not keep both constraints.",
@@ -7892,8 +7892,8 @@
         {
           "key": "selected_mismatch_pu",
           "label": {
-            "en": "First-sweep maximum mismatch",
-            "zh": "首轮最大不平衡量"
+            "en": "Maximum mismatch after the first iteration",
+            "zh": "第一次迭代后的最大不平衡量"
           },
           "unit": "pu",
           "tolerance": 1e-07,
@@ -7905,7 +7905,7 @@
         {
           "key": "visit_q2_mvar",
           "label": {
-            "en": "First PV-visit Q estimate",
+            "en": "Q estimate at the first bus 2 update",
             "zh": "首次 PV 访问 Q 估计"
           },
           "unit": "Mvar",
@@ -7918,8 +7918,8 @@
         {
           "key": "qg2_mvar",
           "label": {
-            "en": "<var>Q<sub>2</sub></var> after the first complete sweep",
-            "zh": "首个整轮后的 <var>Q<sub>2</sub></var>"
+            "en": "<var>Q<sub>2</sub></var> after the first iteration",
+            "zh": "第一次迭代后的 <var>Q<sub>2</sub></var>"
           },
           "unit": "Mvar",
           "tolerance": 0.0001,
@@ -7931,14 +7931,14 @@
         {
           "key": "run_sweeps",
           "label": {
-            "en": "First passing completed sweep",
-            "zh": "首次通过判据的完成轮次"
+            "en": "First iteration that meets the tolerance",
+            "zh": "首次通过判据的迭代次数"
           },
-          "unit": "round",
+          "unit": "",
           "tolerance": 0.01,
           "hint": {
-            "en": "Sweep 10 is still above 10<sup>−8</sup> pu.",
-            "zh": "第 10 轮仍高于 10<sup>−8</sup> pu。"
+            "en": "Iteration 10 is still above 10<sup>−8</sup> pu.",
+            "zh": "第 10 次迭代仍高于 10<sup>−8</sup> pu。"
           }
         }
       ],
@@ -7959,7 +7959,7 @@
             "value": "1",
             "label": {
               "en": "Use a PQ update at Q = 0 and release the magnitude setpoint",
-              "zh": "在 Q = 0 处采用 PQ 更新，释放幅值目标"
+              "zh": "在 Q = 0 处采用 PQ 更新，释放电压设定值"
             }
           },
           {
@@ -7973,7 +7973,7 @@
         "correct": "1",
         "feedback": [
           {
-            "en": "Those are three specifications with P fixed; the reactive limit replaces the voltage-magnitude specification.",
+            "en": "Those are three specifications with P fixed; the reactive power limit replaces the voltage-magnitude specification.",
             "zh": "P 已固定，同时指定这两项会过约束；无功限值取代电压幅值约束。"
           },
           {
@@ -7981,18 +7981,18 @@
             "zh": "正确。限值母线应检验 P、Q，本教学运行在重新启动前保持 PQ。"
           },
           {
-            "en": "The limited bus still obeys both physical power relations and now has a Q target.",
-            "zh": "限值母线仍满足全部物理功率关系，而且现在有 Q 目标。"
+            "en": "The limited bus still obeys both physical power relations and now has a specified Q.",
+            "zh": "限值母线仍满足全部物理功率关系，而且现在有指定的 Q。"
           }
         ]
       },
       "challenge": {
-        "en": "Compare sweeps 0, 1, 10 and 11. Explain the visit-time and end-of-sweep Q difference. Reverse the bus order, then set <var>Q<sub>min</sub></var> = 0 and inspect the changed bus role, voltage magnitude and active mismatch vector. Finally set the cap to one sweep and explain why the run is not accepted.",
-        "zh": "比较第 0、1、10、11 轮，解释访问时与整轮后 Q 的差别。交换访问顺序，再设 <var>Q<sub>min</sub></var> = 0，检查母线类型、幅值及有效不平衡量向量的变化。最后将上限设为一轮，解释为何该运行不能被接受。"
+        "en": "Compare iterations 0, 1, 10 and 11. Explain the visit-time and end-of-iteration Q difference. Reverse the bus order, then set <var>Q<sub>min</sub></var> = 0 and inspect the changed bus role, voltage magnitude and active mismatch vector. Finally set the maximum to one iteration and explain why the run is not accepted.",
+        "zh": "比较第 0、1、10、11 次迭代，解释更新时与迭代后 Q 的差别。交换访问顺序，再设 <var>Q<sub>min</sub></var> = 0，检查母线类型、幅值及有效不平衡量向量的变化。最后将迭代上限设为 1，解释为何该运行不能被接受。"
       },
       "limits": {
-        "en": "Balanced three-bus steady state on 100 MVA; fixed impedances, no shunts/charging, unity taps and no local load at generator buses. Sequential unrelaxed GS; no guarantee of convergence from every start. A Q violation latches that bound as PQ for the remainder of this run; no PV restoration or general capability curve. The displayed sweep is clamped to the completed history when the run stops. Intermediate/capped states remain visible and are labeled unaccepted; failed or invalid updates show an error. Thermal and contingency limits are outside this model. With this latched-limit policy, changing the visit order or starting vector can trigger a different transient bound and lead to a different constrained endpoint.",
-        "zh": "100 MVA 基准上的平衡三母线稳态；固定阻抗，无并联元件、充电或非额定分接，发电母线无本地负荷。采用无松弛的顺序 GS，不保证任意初始值都收敛。Q 越限后在本次运行内保持该边界并作为 PQ，不实现恢复 PV 或完整能力曲线。运行停止后，显示轮次以实际完成历史为上限。中间或达到迭代上限的状态仍可查看，并明确标记未被接受；无效输入或更新失败显示错误。不含热稳定与故障约束。 在本运行内保持限值的策略下，改变访问顺序或初始向量可能触发不同的暂态边界，因而到达不同的受限运行点。"
+        "en": "Balanced three-bus steady state on 100 MVA; fixed impedances, no shunts/charging, unity taps and no local load at generator buses. Sequential unrelaxed GS; no guarantee of convergence from every start. A Q violation latches that bound as PQ for the remainder of this run; no PV restoration or general capability curve. The displayed iteration is clamped to the completed history when the run stops. Intermediate/capped states remain visible and are labeled unaccepted; failed or invalid updates show an error. Thermal and contingency limits are outside this model. With this latched-limit policy, changing the visit order or starting vector can trigger a different transient bound and lead to a different constrained endpoint.",
+        "zh": "100 MVA 基准上的平衡三母线稳态；固定阻抗，无并联元件、充电或非额定分接，发电母线无本地负荷。采用无松弛的顺序 GS，不保证任意初始值都收敛。Q 越限后在本次运行内保持该边界并作为 PQ，不实现恢复 PV 或完整能力曲线。运行停止后，显示的迭代次数以实际完成历史为上限。中间或达到迭代上限的状态仍可查看，并明确标记未被接受；无效输入或更新失败显示错误。不含热稳定与故障约束。 在本运行内保持限值的策略下，改变访问顺序或初始向量可能触发不同的暂态边界，因而到达不同的受限运行点。"
       },
       "code_key": "order",
       "code_values": [
@@ -8001,12 +8001,12 @@
       ],
       "plot_titles": [
         {
-          "en": "Power mismatch after each completed sweep",
+          "en": "Power mismatch after each iteration",
           "zh": "每个完整迭代后的功率不平衡量"
         },
         {
-          "en": "Voltage magnitudes and the active PV target",
-          "zh": "电压幅值与当前 PV 幅值目标"
+          "en": "Voltage magnitudes and the PV voltage setpoint",
+          "zh": "电压幅值与PV 电压设定值"
         }
       ]
     },
@@ -8557,7 +8557,7 @@
             "zh": "还原并检查出力"
           },
           "body": {
-            "en": "Recover generator output at the accepted voltages and check bus 2 against its reactive limits of −25 and 50 Mvar. The calculated injections of 54.99530 MW at bus 2 and −89.98491 MW at bus 3 retain the residual allowed by the stopping rule. Bus types stay fixed in this example.",
+            "en": "Recover generator output at the accepted voltages and check bus 2 against its reactive power limits of −25 and 50 Mvar. The calculated injections of 54.99530 MW at bus 2 and −89.98491 MW at bus 3 retain the residual allowed by the stopping rule. Bus types stay fixed in this example.",
             "zh": "用达到容差的电压计算发电机出力，核对母线 2 是否在 −25 至 50 Mvar 的无功限值内。母线 2 和 3 的有功注入分别为 54.99530 MW 和 −89.98491 MW，与指定值的偏差在容差内。本例采用固定母线类型。"
           },
           "formula": "S_i=V_i(YV)_i^*"
@@ -8593,7 +8593,7 @@
         {
           "key": "max_steps",
           "label": {
-            "en": "Correction cap",
+            "en": "Maximum number of corrections",
             "zh": "修正次数上限"
           },
           "min": 1,
@@ -8819,7 +8819,7 @@
           "fallback": "x⁽²⁾ = (0.005427443, −0.063732955, 0.964430645) · 0.0001508627 pu < 0.001 pu"
         },
         {
-          "en": "Recover generator output at the accepted voltages and check bus 2 against its reactive limits of −25 and 50 Mvar. The calculated injections of 54.99530 MW at bus 2 and −89.98491 MW at bus 3 retain the residual allowed by the stopping rule. Bus types stay fixed in this example.",
+          "en": "Recover generator output at the accepted voltages and check bus 2 against its reactive power limits of −25 and 50 Mvar. The calculated injections of 54.99530 MW at bus 2 and −89.98491 MW at bus 3 retain the residual allowed by the stopping rule. Bus types stay fixed in this example.",
           "zh": "用达到容差的电压计算发电机出力，核对母线 2 是否在 −25 至 50 Mvar 的无功限值内。母线 2 和 3 的有功注入分别为 54.99530 MW 和 −89.98491 MW，与指定值的偏差在容差内。本例采用固定母线类型。",
           "formula": "P_1=37.873990\\ \\mathrm{MW},\\qquad Q_1=54.882232\\ \\mathrm{Mvar},\\qquad Q_2=-16.176200\\ \\mathrm{Mvar}",
           "fallback": "37.873990 MW · 54.882232 Mvar · −16.176200 Mvar"
@@ -8952,7 +8952,7 @@
       "id": "line-terminal",
       "number": 19,
       "title": {
-        "en": "Short, Nominal π and Distributed Lines",
+        "en": "Short-Line, Nominal π and Distributed-Parameter Models",
         "zh": "短线路、标称 π 与分布参数模型"
       },
       "summary": {
@@ -8965,7 +8965,7 @@
       ],
       "extension": [],
       "opening": {
-        "en": "At open circuit the load current is zero. Why can the receiving bus sit above the sending voltage? Use the branch constructed in L25 and change only its length.",
+        "en": "At open circuit the load current is zero. Why can the receiving-end voltage exceed the sending-end voltage? Use the branch constructed in L25 and change only its length.",
         "zh": "受端开路时负荷电流为零，为何受端电压可能高于送端？沿用 L25 的支路，每次只改变线路长度。"
       },
       "goals": [
@@ -8974,7 +8974,7 @@
           "zh": "判断各模型保留哪些串联和并联元件。"
         },
         {
-          "en": "Predict the open-circuit receiving voltage from the same physical line using series-only, nominal π and distributed models.",
+          "en": "Predict the open-circuit receiving-end voltage from the same physical line using the short-line, nominal π and distributed-parameter models.",
           "zh": "对同一条物理线路，分别用纯串联、标称 π 与分布参数模型预测空载受端电压。"
         }
       ],
@@ -8986,7 +8986,7 @@
           },
           "formula": "Z=(R^\\prime+jX^\\prime)\\ell,\\qquad Y=jB^\\prime\\ell",
           "body": {
-            "en": "Use one physical circuit and per-phase route totals. Multiply the per-kilometre rates by length. Convert shunt microsiemens to siemens before forming ZY.",
+            "en": "Use one physical circuit and per-phase totals for the whole line. Multiply the values per kilometer by length. Convert shunt microsiemens to siemens before forming ZY.",
             "zh": "以一条回路的每相量建模。将每千米参数乘以长度，并将微西门子换算为西门子，再求 ZY。"
           }
         },
@@ -8997,18 +8997,18 @@
           },
           "formula": "V_s=A V_r+B_{ABCD}I_r,\\quad Z=(R^\\prime+j\\omega L^\\prime)\\ell,\\quad Y=j\\omega C^\\prime\\ell",
           "body": {
-            "en": "Use per-phase phasors, with receiving current directed into the load. The short-line circuit retains Z alone, giving A = 1. Place Y/2 at each end of Z for the nominal π. The sending voltage then has A = 1 + ZY/2 and the current coefficient is Z.",
+            "en": "Use per-phase phasors, with the receiving-end current directed into the load. The short-line circuit retains Z alone, giving A = 1. Place Y/2 at each end of Z for the nominal π. The sending-end voltage then has A = 1 + ZY/2 and the current coefficient is Z.",
             "zh": "采用每相相量，受端电流指向负荷。短线路只计串联阻抗 Z，故 A = 1。标称 π 将 Y/2 分接在 Z 两端，得到 A = 1 + ZY/2，受端电流的系数为 Z。"
           }
         },
         {
           "title": {
-            "en": "A distributed line at open circuit",
+            "en": "A distributed-parameter line at open circuit",
             "zh": "空载时的分布参数线路"
           },
           "formula": "A=\\cosh(\\sqrt{ZY}),\\qquad I_r=0\\ \\Rightarrow\\ |V_r|=|V_s|/|A|",
           "body": {
-            "en": "For a uniform line the series impedance and shunt admittance act along the entire route. The first two terms of the expansion of cosh(√ZY) give 1 + ZY/2. At fixed sending voltage, line charging can raise the open-circuit receiving voltage. In a balanced system the same voltage ratio applies to line-to-line magnitudes.",
+            "en": "For a uniform line the series impedance and shunt admittance act along the entire line. The first two terms of the expansion of cosh(√ZY) give 1 + ZY/2. At fixed sending-end voltage, line charging can raise the open-circuit receiving-end voltage. In a balanced system the same voltage ratio applies to line-to-line magnitudes.",
             "zh": "均匀线路的串联阻抗与并联导纳沿全长分布。cosh(√ZY) 展开的前两项为 1 + ZY/2。送端电压固定时，充电效应可使空载受端电压升高。平衡三相系统的线电压幅值也服从同一比值。"
           }
         },
@@ -9028,7 +9028,7 @@
         {
           "key": "length_km",
           "label": {
-            "en": "Route length",
+            "en": "Line length",
             "zh": "线路长度"
           },
           "unit": "km",
@@ -9041,7 +9041,7 @@
         {
           "key": "sending_kv",
           "label": {
-            "en": "Sending voltage",
+            "en": "Sending-end voltage",
             "zh": "送端线电压"
           },
           "unit": "kV",
@@ -9095,7 +9095,7 @@
         {
           "key": "resistance_ohm",
           "label": {
-            "en": "Route resistance",
+            "en": "Total series resistance",
             "zh": "线路总电阻"
           },
           "unit": "Ω",
@@ -9104,7 +9104,7 @@
         {
           "key": "reactance_ohm",
           "label": {
-            "en": "Route reactance",
+            "en": "Total series reactance",
             "zh": "线路总电抗"
           },
           "unit": "Ω",
@@ -9113,7 +9113,7 @@
         {
           "key": "susceptance_ms",
           "label": {
-            "en": "Route shunt susceptance",
+            "en": "Total shunt susceptance",
             "zh": "线路总并联电纳"
           },
           "unit": "mS",
@@ -9122,7 +9122,7 @@
         {
           "key": "short_kv",
           "label": {
-            "en": "Short line · no-load receiving voltage",
+            "en": "Short line · no-load receiving-end voltage",
             "zh": "短线路 · 空载受端电压"
           },
           "unit": "kV",
@@ -9131,7 +9131,7 @@
         {
           "key": "nominal_pi_kv",
           "label": {
-            "en": "Nominal π · no-load receiving voltage",
+            "en": "Nominal π · no-load receiving-end voltage",
             "zh": "标称 π · 空载受端电压"
           },
           "unit": "kV",
@@ -9140,7 +9140,7 @@
         {
           "key": "distributed_kv",
           "label": {
-            "en": "Distributed line · no-load receiving voltage",
+            "en": "Distributed parameters · no-load receiving-end voltage",
             "zh": "分布参数线路 · 空载受端电压"
           },
           "unit": "kV",
@@ -9150,7 +9150,7 @@
       "given": [
         {
           "label": {
-            "en": "Per-phase series rates from L25",
+            "en": "Per-phase series impedance per unit length from L25",
             "zh": "L25 每相串联参数"
           },
           "value": {
@@ -9160,7 +9160,7 @@
         },
         {
           "label": {
-            "en": "Shunt susceptance rate",
+            "en": "Shunt susceptance per unit length",
             "zh": "单位长度并联电纳"
           },
           "value": {
@@ -9170,7 +9170,7 @@
         },
         {
           "label": {
-            "en": "Route length",
+            "en": "Line length",
             "zh": "线路长度"
           },
           "value": {
@@ -9180,7 +9180,7 @@
         },
         {
           "label": {
-            "en": "Sending line voltage",
+            "en": "Sending-end line voltage",
             "zh": "送端线电压"
           },
           "value": {
@@ -9190,7 +9190,7 @@
         },
         {
           "label": {
-            "en": "Receiving current",
+            "en": "Receiving-end current",
             "zh": "受端电流"
           },
           "value": {
@@ -9201,11 +9201,11 @@
       ],
       "worked": [
         {
-          "en": "Multiply each rate by 128.74752 km. The per-phase series impedance is approximately 2.218 + j47.671 Ω and the total shunt susceptance is 0.563 mS.",
+          "en": "Multiply each value per kilometer by 128.74752 km. The per-phase series impedance is approximately 2.218 + j47.671 Ω and the total shunt susceptance is 0.563 mS.",
           "zh": "各单位长度参数乘以 128.74752 km，得到每相串联阻抗约 2.218 + j47.671 Ω，总并联电纳约 0.563 mS。"
         },
         {
-          "en": "With <var>I<sub>r</sub></var> = 0, divide the sending voltage magnitude by |A|. The series-only model gives 500.00 kV. The nominal π gives about 506.80 kV and the distributed model about 506.78 kV.",
+          "en": "With <var>I<sub>r</sub></var> = 0, divide the sending-end voltage magnitude by |A|. The short-line model gives 500.00 kV. The nominal π gives about 506.80 kV and the distributed-parameter model about 506.78 kV.",
           "zh": "取 <var>I<sub>r</sub></var> = 0，将送端电压幅值除以 |A|。纯串联模型给出 500.00 kV，标称 π 约为 506.80 kV，分布参数模型约为 506.78 kV。"
         }
       ],
@@ -9213,7 +9213,7 @@
         {
           "key": "short_kv",
           "label": {
-            "en": "Short-line receiving voltage",
+            "en": "Receiving-end voltage, short line",
             "zh": "短线路受端电压"
           },
           "unit": "kV",
@@ -9226,7 +9226,7 @@
         {
           "key": "nominal_pi_kv",
           "label": {
-            "en": "Nominal π receiving voltage",
+            "en": "Receiving-end voltage, nominal π",
             "zh": "标称 π 受端电压"
           },
           "unit": "kV",
@@ -9239,7 +9239,7 @@
         {
           "key": "distributed_kv",
           "label": {
-            "en": "Distributed-line receiving voltage",
+            "en": "Receiving-end voltage, distributed parameters",
             "zh": "分布参数受端电压"
           },
           "unit": "kV",
@@ -9259,7 +9259,7 @@
           {
             "value": "0",
             "label": {
-              "en": "Receiving load current",
+              "en": "Receiving-end load current",
               "zh": "受端负荷电流"
             }
           },
@@ -9281,7 +9281,7 @@
         "correct": "1",
         "feedback": [
           {
-            "en": "The receiving port is open.",
+            "en": "The receiving end is open.",
             "zh": "受端端口开路。"
           },
           {
@@ -9295,11 +9295,11 @@
         ]
       },
       "challenge": {
-        "en": "Vary route length at fixed sending voltage. Explain why the short-line result stays flat and why the nominal π and distributed predictions separate as length increases.",
+        "en": "Vary the line length at fixed sending-end voltage. Explain why the short-line result stays flat and why the nominal π and distributed-parameter predictions separate as length increases.",
         "zh": "保持送端电压，改变线路长度。解释短线路曲线为何保持水平，以及标称 π 与分布参数结果为何随长度增加逐渐分离。"
       },
       "limits": {
-        "en": "Balanced sinusoidal steady state, uniform line, fixed sending voltage, open receiving port and zero shunt conductance. Compare the three models at the same frequency and length.",
+        "en": "Balanced sinusoidal steady state, uniform line, fixed sending-end voltage, open receiving end and zero shunt conductance. Compare the three models at the same frequency and length.",
         "zh": "采用平衡正弦稳态、均匀线路、固定送端电压、受端开路，并忽略并联电导。在相同频率与线路长度下比较三种模型。"
       },
       "code_key": "length_km",
@@ -9310,11 +9310,11 @@
       ],
       "plot_titles": [
         {
-          "en": "Open-circuit receiving voltage versus length",
+          "en": "Open-circuit receiving-end voltage versus length",
           "zh": "空载受端电压与线路长度"
         },
         {
-          "en": "Approximation error relative to the distributed line",
+          "en": "Approximation error relative to the distributed-parameter line",
           "zh": "相对于分布参数模型的电压偏差"
         }
       ]

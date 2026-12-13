@@ -66,7 +66,7 @@
     const avg=geometry.distances.reduce((a,b)=>a+b,0)/3,wrong=2*Math.PI*p.frequency_hz*2e-7*Math.log(avg/(p.gmr_mm/1000))*p.length_km*1000;
     return{geometry,metrics:{gmd_m:geometry.gmd_m,d_ab_m:geometry.distances[0],d_bc_m:geometry.distances[1],d_ca_m:geometry.distances[2],inductance_mh_km:s.l_mh_km,inductance_h:L,reactance_ohm_km:s.x_ohm_km,reactance_ohm:X,arithmetic_error_percent:100*(wrong/X-1)},
       checks:{transposition_log_identity:Math.log(geometry.gmd_m)-geometry.distances.reduce((v,d)=>v+Math.log(d),0)/3,reactance_identity:X-2*Math.PI*p.frequency_hz*L},
-      plots:[plot(scales,{'Per-phase inductance':scales.map(k=>.2*Math.log(k*geometry.gmd_m/(p.gmr_mm/1000)))},'all phase spacings / baseline','mH/km'),plot(freq,{'Route phase reactance':freq.map(f=>2*Math.PI*f*L)},'frequency / Hz','Ω')]};
+      plots:[plot(scales,{'Per-phase inductance':scales.map(k=>.2*Math.log(k*geometry.gmd_m/(p.gmr_mm/1000)))},'all phase spacings / baseline','mH/km'),plot(freq,{'Per-phase series reactance':freq.map(f=>2*Math.PI*f*L)},'frequency / Hz','Ω')]};
   }
   function lineCapacitance(p){
     positive(p,['radius_mm','voltage_ll_kv','epsilon_r']);const geometry=lineGeometry(p),s=lineRates(p,geometry,0,p.radius_mm/1000);
@@ -74,10 +74,10 @@
     const voltages=Array.from({length:41},(_,i)=>p.voltage_ll_kv*(.7+i*.01)),radii=Array.from({length:41},(_,i)=>5+i*.625);
     return{geometry,metrics:{gmd_m:geometry.gmd_m,capacitance_nf_km:s.c_nf_km,susceptance_us_km:s.b_us_km,capacitance_uf:C,susceptance_ms:B,pi_end_ms:B/2,phase_voltage_kv:p.voltage_ll_kv/Math.sqrt(3),charging_current_a:I,capacitive_mvar:Q,absorbed_mvar:-Q},
       checks:{three_phase_power_identity:Q-Math.sqrt(3)*p.voltage_ll_kv*I/1000,pi_shunt_sum:B/2+B/2-B},
-      plots:[plot(voltages,{'Capacitive supply QC':voltages.map(V=>B*V*V/1000)},'line voltage / kV','Mvar'),plot(radii,{'Phase-to-neutral capacitance':radii.map(r=>2*Math.PI*8.8541878e-12*p.epsilon_r/Math.log(geometry.gmd_m/(r/1000))*1e12)},'physical radius / mm','nF/km')]};
+      plots:[plot(voltages,{'Charging reactive power QC':voltages.map(V=>B*V*V/1000)},'line voltage / kV','Mvar'),plot(radii,{'Phase-to-neutral capacitance':radii.map(r=>2*Math.PI*8.8541878e-12*p.epsilon_r/Math.log(geometry.gmd_m/(r/1000))*1e12)},'physical radius / mm','nF/km')]};
   }
   function bundleSelf(radius,d,n){return n===1?radius:n===2?Math.sqrt(radius*d):n===3?Math.cbrt(radius*d*d):(Math.SQRT2*radius*d**3)**.25;}
-  // At open circuit Ir = 0, hence Vr = Vs/A. The route totals Z and Y
+  // At open circuit Ir = 0, hence Vr = Vs/A. The total Z and Y of the line
   // enter A through their product, also for identical parallel circuits.
   function openCircuitVoltages(resistance, reactance, susceptance, sendingKV) {
     const product = {re: -reactance * susceptance, im: resistance * susceptance};
@@ -103,7 +103,7 @@
     const voltagePlot = plot(lengths, {
       'Short line': sweep.map(v => v.short_kv),
       'Nominal π': sweep.map(v => v.nominal_pi_kv),
-      'Distributed line': sweep.map(v => v.distributed_kv)
+      'Distributed parameters': sweep.map(v => v.distributed_kv)
     }, 'km', 'kV');
     voltagePlot.zero_base = false;
     return {
@@ -120,7 +120,7 @@
     positive(p,['gmr_mm','radius_mm','bundle_spacing_m','voltage_ll_kv','voltage_base_kv','s_base_mva']);nonnegative(p,['resistance_sub_ohm_km']);
     if(!Number.isInteger(p.bundle_count)||p.bundle_count<1||p.bundle_count>4)throw Error('bundle_count must be an integer from 1 to 4');
     if(![1,2].includes(p.circuits))throw Error('circuits must be 1 or 2');
-    if(p.bundle_spacing_m<=2*p.radius_mm/1000)throw Error('Bundle members must not overlap');
+    if(p.bundle_spacing_m<=2*p.radius_mm/1000)throw Error('Subconductors must not overlap');
     const geometry=lineGeometry(p);if(p.bundle_spacing_m*Math.SQRT2>=Math.min(...geometry.distances)/5)throw Error('Bundle size must be small relative to phase spacing');
     const ds=bundleSelf(p.gmr_mm/1000,p.bundle_spacing_m,p.bundle_count),rc=bundleSelf(p.radius_mm/1000,p.bundle_spacing_m,p.bundle_count),s=lineRates(p,geometry,ds,rc);
     const R=p.resistance_sub_ohm_km/p.bundle_count*p.length_km,X=s.x_ohm_km*p.length_km,B=s.b_us_km*p.length_km/1000,zb=p.voltage_base_kv**2/p.s_base_mva,nc=p.circuits;
@@ -163,7 +163,7 @@
     return{metrics:{winding_ratio:a*p.tap,rated_line_ratio:ratio,actual_ideal_line_ratio:ratio*p.tap,theta_hl_deg:30,delta_lh_deg:-30,z_pu_re:z.re,z_pu_im:z.im,z_base_h_ohm:zbH,z_base_l_ohm:zbL,z_h_re_ohm:z.re*zbH,z_h_im_ohm:z.im*zbH,z_l_delta_re_ohm:3*z.re*zbL,z_l_delta_im_ohm:3*z.im*zbL,l_voltage_pu:v.rms,l_line_kv:v.rms*p.l_rated_kv,l_angle_deg:v.angle_deg,h_line_a:Math.hypot(ih.re,ih.im)*p.s_base_mva*1000/(Math.sqrt(3)*p.h_kv),l_line_a:Math.hypot(il.re,il.im)*p.s_base_mva*1000/(Math.sqrt(3)*p.l_rated_kv),input_p_mw:sh.re*p.s_base_mva,output_p_mw:sl.re*p.s_base_mva,series_loss_mw:loss.re*p.s_base_mva},
       phasors:{VH_pu:describe({re:1,im:0}),VL_pu:v,IH_pu:describe(ih),IL_pu:describe(il)},
       checks:{voltage_equation:Math.hypot(...Object.values(sub({re:1,im:0},add(mul(z,ih),mul(t,vl))))),real_power_balance:sh.re-sl.re-loss.re,reactive_power_balance:sh.im-sl.im-loss.im,ohmic_base_invariance:z.re*zbH-p.r_pu*p.h_kv**2/p.s_mva},
-      plots:[plot(taps,{'LV line voltage':taps.map(tau=>Math.hypot(drop.re,drop.im)/tau*p.l_rated_kv)},'H-side tap magnitude tau','kV'),plot(loading,{'LV terminal voltage':loading.map(loadV)},'rated input-current loading','pu')]};
+      plots:[plot(taps,{'LV line voltage':taps.map(tau=>Math.hypot(drop.re,drop.im)/tau*p.l_rated_kv)},'HV-side tap ratio magnitude tau','kV'),plot(loading,{'LV terminal voltage':loading.map(loadV)},'rated input-current loading','pu')]};
   }
   // L32/L33: evaluate the physical network at trial voltages. No bus control
   // specification or nonlinear voltage solve is implied. All data use 100 MVA.
@@ -268,8 +268,8 @@
       limit_policy:'A violated generator Q bound is latched as PQ for the rest of this run; changing an input starts a new run. No PV restoration or relaxation.'};
     const xs=history.map(s=>s.sweep);if(xs.length===1)xs.push(1);
     const extend=values=>values.length===1?[values[0],values[0]]:values;
-    r.plots=[{...plot(xs,{'Power mismatch':extend(history.map(s=>Math.log10(Math.max(s.norm,1e-16)))),'Tolerance':xs.map(()=>p.tolerance_exp)},'completed sweeps','log10(max mismatch / pu)'),markers:[{x:selected.sweep,y:Math.log10(Math.max(selected.norm,1e-16)),label:'Selected completed sweep'}]},
-      plot(xs,{'Bus 3 magnitude':extend(history.map(s=>s.voltages[2].rms)),'Bus 2 magnitude':extend(history.map(s=>s.voltages[1].rms)),'PV target (released at limit)':xs.map(()=>p.v2_mag)},'completed sweeps','pu')];
+    r.plots=[{...plot(xs,{'Power mismatch':extend(history.map(s=>Math.log10(Math.max(s.norm,1e-16)))),'Tolerance':xs.map(()=>p.tolerance_exp)},'iterations','log10(max mismatch / pu)'),markers:[{x:selected.sweep,y:Math.log10(Math.max(selected.norm,1e-16)),label:'Selected iteration'}]},
+      plot(xs,{'Bus 3 magnitude':extend(history.map(s=>s.voltages[2].rms)),'Bus 2 magnitude':extend(history.map(s=>s.voltages[1].rms)),'PV setpoint (released at limit)':xs.map(()=>p.v2_mag)},'iterations','pu')];
     r.plots[1].zero_base=false;
     return r;
   }
@@ -456,7 +456,7 @@
       const inputMW=outputMW+copper+core;
       return{metrics:{h_winding_kv:hW,l_winding_kv:lW,l_line_kv:lLine,line_ratio:p.h_kv/lLine,h_line_a:iH,l_line_a:iL,h_winding_a:iH/(p.h_connection==='delta'?Math.sqrt(3):1),l_winding_a:iL/(p.l_connection==='delta'?Math.sqrt(3):1),output_mw:outputMW,copper_loss_mw:copper,efficiency_percent:inputMW===0?null:100*outputMW/inputMW,regulation_percent:reg*100,loaded_l_line_kv:lLine*(1-reg),rc_lv_ohm:rc,xm_lv_ohm:xm,req_hv_ohm:r,xeq_hv_ohm:x,rc_hv_ohm:100*rc,xm_hv_ohm:100*xm},
         checks:{ideal_bank_power:S-Math.sqrt(3)*lLine*iL/1000,ampere_turn_ratio:p.turns_ratio*(iH/(p.h_connection==='delta'?Math.sqrt(3):1))-(iL/(p.l_connection==='delta'?Math.sqrt(3):1))},
-        plots:[plot(fractions,{'approx. regulation':fractions.map(v=>100*v*(p.r_pu*p.power_factor+p.x_pu*sin))},'loading pu','%'),plot(efficiencyLoads,{'efficiency':efficiencyLoads.map(v=>{const out=p.s_mva*v*p.power_factor;return out===0?0:100*out/(out+p.r_pu*p.s_mva*v*v+core);})},'loading pu','%')]};
+        plots:[plot(fractions,{'approx. voltage regulation':fractions.map(v=>100*v*(p.r_pu*p.power_factor+p.x_pu*sin))},'loading pu','%'),plot(efficiencyLoads,{'efficiency':efficiencyLoads.map(v=>{const out=p.s_mva*v*p.power_factor;return out===0?0:100*out/(out+p.r_pu*p.s_mva*v*v+core);})},'loading pu','%')]};
     },
     'per-unit'(p){
       positive(p,['s_base_mva','v_base_h_kv','turns_ratio','v_actual_l_kv']);nonnegative(p,['current_a']);range(p,'power_factor',0.01,1);choice(p,'system',['single-phase','three-phase']);

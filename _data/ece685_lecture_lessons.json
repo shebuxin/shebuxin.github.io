@@ -15,8 +15,8 @@
       2
     ],
     "focus": {
-      "zh": "设备、单线图与功率账本",
-      "en": "Equipment, one-lines, and power accounting"
+      "zh": "设备、单线图与功率平衡",
+      "en": "Equipment, one-line diagrams, and power balance"
     },
     "source_note": {
       "en": "Slide 9 compares two reporting periods. The U.S. chart uses preliminary calendar-year 2025 generation. The Kansas chart covers August 2023 through July 2024. Wind supplied 50.7% of Kansas generation over those twelve months.",
@@ -124,7 +124,7 @@
     ],
     "focus": {
       "zh": "试验参数、损耗与调整率",
-      "en": "Test parameters, losses, and regulation"
+      "en": "Test parameters, losses, and voltage regulation"
     }
   },
   "L13": {
@@ -235,8 +235,8 @@
       5
     ],
     "focus": {
-      "en": "One phase GMD, two bundle self-distances",
-      "zh": "一个相间 GMD，两套分裂自距离"
+      "en": "One phase GMD, the bundle GMR and the equivalent bundle radius",
+      "zh": "一个相间 GMD，分裂导线的 GMR 与等效半径"
     }
   },
   "L32": {
@@ -294,8 +294,8 @@
       6
     ],
     "focus": {
-      "en": "Gauss–Seidel: one sweep at a time",
-      "zh": "高斯—赛德尔：逐轮观察电压更新"
+      "en": "Gauss–Seidel: one iteration at a time",
+      "zh": "高斯—赛德尔：逐次观察迭代更新"
     }
   },
   "L36": {
@@ -333,7 +333,7 @@
       3
     ],
     "focus": {
-      "en": "Short, Nominal π and Distributed Lines",
+      "en": "Short-Line, Nominal π and Distributed-Parameter Models",
       "zh": "短线路、标称 π 与分布参数模型"
     }
   }

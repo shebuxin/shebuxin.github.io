@@ -260,11 +260,11 @@
       "group": "transformers",
       "title_zh": "变压器建模 III",
       "summary": {
-        "en": "Infer transformer parameters from open- and short-circuit tests; calculate regulation and efficiency.",
+        "en": "Infer transformer parameters from open- and short-circuit tests; calculate voltage regulation and efficiency.",
         "zh": "从开路与短路试验确定模型参数，计算电压调整率和效率。"
       },
       "lab_focus": {
-        "en": "Enter test readings and inspect the inferred parameters, regulation, and loss balance.",
+        "en": "Enter test readings and inspect the inferred parameters, voltage regulation, and loss balance.",
         "zh": "输入试验读数，检验推算参数、电压调整率与损耗平衡。"
       },
       "lesson": "integrated",
@@ -375,12 +375,12 @@
       "group": "transmission-lines",
       "title_zh": "输电线路建模 IV · 分裂导线与标幺支路",
       "summary": {
-        "en": "Combine bundle geometry, route length and system bases to build the branch used in the next lecture.",
+        "en": "Combine bundle geometry, line length and system bases to build the branch used in the next lecture.",
         "zh": "将分裂导线几何、线路长度和系统基准组合成下一讲使用的线路支路。"
       },
       "lab_focus": {
-        "en": "One phase GMD, two bundle self-distances",
-        "zh": "一个相间 GMD，两套分裂自距离"
+        "en": "One phase GMD, the bundle GMR and the equivalent bundle radius",
+        "zh": "一个相间 GMD，分裂导线的 GMR 与等效半径"
       },
       "released": true,
       "frozen_source": true,
@@ -428,8 +428,8 @@
         "zh": "给定 Slack/PV/PQ 运行约束，复现三母线潮流解，并分析独立的无损线路示例。"
       },
       "lab_focus": {
-        "en": "Change the load, generator schedule or voltage targets and explain the solved bus 3 voltage, slack P and PV Q. Then expand the independent lossless-line controls: compare delta=0° and 20°, and test the power-angle maximum. These two-terminal controls do not change the three-bus solution.",
-        "zh": "改变负荷、发电计划或电压目标，解释母线 3 的求解电压、Slack P 和 PV Q。随后展开独立无损线路控件，比较 delta=0°、20°，并检查功角最大值。该两端线路的控件不改变三母线潮流解。"
+        "en": "Change the load, generator schedule or voltage setpoints and explain the solved bus 3 voltage, slack P and PV Q. Then expand the independent lossless-line controls: compare delta=0° and 20°, and test the power-angle maximum. These two-terminal controls do not change the three-bus solution.",
+        "zh": "改变负荷、发电计划或电压设定值，解释母线 3 的求解电压、Slack P 和 PV Q。随后展开独立无损线路控件，比较 delta=0°、20°，并检查功角最大值。该两端线路的控件不改变三母线潮流解。"
       },
       "released": true,
       "frozen_source": true,
@@ -440,12 +440,12 @@
       "group": "power-flow",
       "title_zh": "潮流分析 IV",
       "summary": {
-        "en": "Trace PQ and PV updates, distinguish intermediate estimates from completed-sweep mismatch, and test generator Q limits.",
-        "zh": "追踪 PQ、PV 更新，区分中间估计与整轮不平衡量，并检验发电机 Q 限值。"
+        "en": "Trace PQ and PV updates, distinguish intermediate estimates from the mismatch after a complete iteration, and test generator Q limits.",
+        "zh": "追踪 PQ、PV 更新，区分中间估计与完整迭代后的不平衡量，并检验发电机 Q 限值。"
       },
       "lab_focus": {
-        "en": "Compare sweeps 0, 1, 10 and 11. Explain the visit-time and end-of-sweep Q difference. Reverse the bus order, then set Qmin=0 and inspect the changed bus role, voltage magnitude and active mismatch vector. Finally set the cap to one sweep and explain why the run is not accepted.",
-        "zh": "比较第 0、1、10、11 轮，解释访问时与整轮后 Q 的差别。交换访问顺序，再设 Qmin=0，检查母线类型、幅值及有效不平衡量向量的变化。最后将上限设为一轮，解释为何该运行不能被接受。"
+        "en": "Compare iterations 0, 1, 10 and 11. Explain the visit-time and end-of-iteration Q difference. Reverse the bus order, then set Qmin=0 and inspect the changed bus role, voltage magnitude and active mismatch vector. Finally set the maximum to one iteration and explain why the run is not accepted.",
+        "zh": "比较第 0、1、10、11 次迭代，解释更新时与迭代后 Q 的差别。交换访问顺序，再设 Qmin=0，检查母线类型、幅值及有效不平衡量向量的变化。最后将迭代上限设为 1，解释为何该运行不能被接受。"
       },
       "released": true,
       "frozen_source": true,
@@ -533,7 +533,7 @@
         "zh": "在同一条 500 kV 线路上比较三种端口模型，沿并联充电支路解释空载受端电压升高。"
       },
       "lab_focus": {
-        "en": "Short, Nominal π and Distributed Lines",
+        "en": "Short-Line, Nominal π and Distributed-Parameter Models",
         "zh": "短线路、标称 π 与分布参数模型"
       },
       "released": true,
@@ -596,7 +596,7 @@
           ]
         }
       ],
-      "title_en": "Transmission Line Modeling V · Short, Nominal π and Distributed Lines"
+      "title_en": "Transmission Line Modeling V · Short-Line, Nominal π and Distributed-Parameter Models"
     }
   },
   "excluded_lectures": [
